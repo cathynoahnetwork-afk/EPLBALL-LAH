@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每周功课 · 英超同学会</title>
+<meta name="description" content="英超同学会 × Ball-lah 球迷社区：每周课题、球迷区、预测与排行榜。開波啦！">
+<link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Long+Cang&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFE000}
+a{color:inherit}a:hover{color:inherit}
+.bl-app sc-for,.bl-app sc-if{display:contents}
+.bl-app.y{background:#FFE000;color:#101114;overflow-x:hidden}
+.bl-app.y :focus-visible{outline:3px solid #101114;outline-offset:3px}
+.y-site{position:relative}
+/* hero entrance after the intro (individual transform props so hover/ring transforms still work) */
+.play .y-hills{animation:hHills .9s cubic-bezier(.22,1,.36,1) 4.15s both}
+.play .bl-top{animation:hIn .6s cubic-bezier(.22,1,.36,1) 4.45s both}
+@keyframes hHills{from{translate:0 100%}to{translate:0 0}}
+.play .y-ttl-s{animation:hPop .55s cubic-bezier(.34,1.6,.64,1) 4.55s both}
+.play .y-ttl-b .ch{animation:hRise .75s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(4.65s + var(--i) * .08s)}
+.play .y-hero .y-cta{animation:hUp .5s cubic-bezier(.22,1,.36,1) 5s both}
+.play .y-tag.l{animation:hPop .5s cubic-bezier(.34,1.6,.64,1) 5.45s both}
+.play .y-tag.r{animation:hPop .5s cubic-bezier(.34,1.6,.64,1) 5.55s both}
+.play .y-match{animation:hUp2 .7s cubic-bezier(.22,1,.36,1) 5.1s both}
+.play .y-replay{animation:hUp .4s ease 5.25s both}
+@keyframes hIn{from{opacity:0;translate:0 -100%}to{opacity:1;translate:0 0}}
+@keyframes hPop{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes hRise{from{opacity:0;translate:0 90px;rotate:8deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes hUp{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes hUp2{from{opacity:0;translate:0 80px}to{opacity:1;translate:0 0}}
+
+/* nav on yellow */
+.y .bl-top{background:#FFE000;border-bottom:0}
+.y .bl-lock-x{color:#101114}
+.y .bl-lock-disc{box-shadow:0 0 0 2px #101114}
+.y .bl-nav a{color:#101114;font-weight:700;font-size:15px;border-radius:999px;padding:0 18px}
+.y .bl-nav a:hover{background:rgba(16,17,20,.08);color:#101114}
+.y .bl-nav a.on{background:#101114;color:#FFE000}
+.y .bl-pts{background:#101114;border-color:#101114;border-radius:999px}
+.y .bl-pts .bl-stat-sm{color:#FFE000}
+.y .bl-icon-btn{color:#101114;border-radius:999px}
+.y .bl-icon-btn:hover{background:rgba(16,17,20,.08);color:#101114}
+.y .bl-dot{border-color:#FFE000}
+.y .bl-me{border-radius:999px;color:#101114}
+.y .bl-me:hover{background:rgba(16,17,20,.08)}
+
+/* shared bits */
+.y-it{font-family:"Barlow Condensed","Noto Sans SC",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase}
+.y .y-pill{height:52px;padding:0 26px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.6,.64,1),box-shadow .2s ease}
+.y-pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.y-pill:hover{transform:translateY(-2px)}
+.y-pill:active{transform:translateY(2px)}
+.y-pill.k{background:#101114;color:#FFE000;box-shadow:0 5px 0 #E31B23}
+.y-pill.k:active{box-shadow:0 2px 0 #E31B23}
+.y-pill.w{background:#FFFFFF;color:#101114;box-shadow:0 5px 0 #101114}
+.y-pill.w:active{box-shadow:0 2px 0 #101114}
+.y-pill.y{background:#FFE000;color:#101114;box-shadow:0 5px 0 #FFFFFF}
+.y-pill.o{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.y-pill.sm{height:40px;padding:0 16px;font-size:14px;position:relative}
+.y-pill.sm::after{content:"";position:absolute;inset:-4px 0}
+.y-pill.dis{background:rgba(16,17,20,.35);color:rgba(255,255,255,.75);box-shadow:none;cursor:not-allowed;transform:none}
+.y-kick{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.y-h3{margin:2px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:22px;line-height:30px;font-weight:900}
+.y-grain{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(150,60,0,.2) 1px,transparent 1.4px);background-size:5px 5px}
+
+/* hero */
+.y-hero{position:relative;min-height:840px;overflow:hidden;isolation:isolate;padding:0 32px;--px:0;--py:0;display:flex;flex-direction:column;justify-content:center}
+.y-hills{position:absolute;left:0;right:0;bottom:0;height:560px;z-index:0;pointer-events:none}
+.y-hills svg{position:absolute;inset:0;width:100%;height:100%}
+.y-hills .y-grain{-webkit-mask:linear-gradient(to top,#000 0%,rgba(0,0,0,.5) 40%,transparent 75%);mask:linear-gradient(to top,#000 0%,rgba(0,0,0,.5) 40%,transparent 75%)}
+.y-hero-in{position:relative;z-index:3;width:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 0 96px}
+.y-ttl{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;color:#101114}
+.y-ttl-s{position:relative;z-index:1;display:inline-flex;align-items:center;height:64px;padding:0 28px 0 calc(28px + .14em);border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:38px;line-height:1;font-weight:900;letter-spacing:.14em;transform:rotate(-4deg);box-shadow:0 5px 0 #E31B23}
+/* 3D headline: stacked extrusion layers in a preserve-3d box that turns with the cursor (--px/--py from the hero) */
+.y-ttl-b{display:block;margin-top:-4px;font-family:"Noto Sans SC",sans-serif;font-size:224px;line-height:1.04;font-weight:900;letter-spacing:-.04em;white-space:nowrap;transform:rotate(-3deg) skewX(-6deg);perspective:1100px}
+.y-3d{position:relative;display:inline-block;transform-style:preserve-3d;transform:rotateX(calc(12deg - var(--py) * 20deg)) rotateY(calc(-10deg + var(--px) * 28deg));transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.y-l{display:block;transform-style:preserve-3d}
+.y-l.x{position:absolute;left:0;top:0;transform:translateZ(calc(var(--k) * -.0095em));pointer-events:none}
+.y-ttl-b .ch{display:inline-block}
+.y-l.f .a{color:#101114}
+.y-l.f .b{color:#E31B23}
+.y-l.x .a{color:var(--ca)}
+.y-l.x .b{color:var(--cb)}
+.y-ttl-b .ch.bang{margin-right:-.3em}
+@keyframes ySway{0%,100%{transform:rotateX(12deg) rotateY(-18deg)}50%{transform:rotateX(4deg) rotateY(14deg)}}
+@media (hover:none){.y-3d{animation:ySway 6s ease-in-out infinite}}
+.y-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.y-hero .y-cta{margin-top:40px;gap:18px}
+.y-hero .y-cta .y-pill{height:66px;padding:0 38px;font-size:20px}
+.y-hero .y-cta .y-pill svg{width:22px;height:22px}
+.y .y-replay{position:absolute;right:32px;top:20px;z-index:4;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(16,17,20,.08);color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.y-replay:hover{background:rgba(16,17,20,.14)}
+.y-replay svg{width:14px;height:14px;fill:currentColor}
+
+/* hero IPs: entrance → lean to cursor → idle bob → hover hop → click jump + banter */
+.y-ip{position:absolute;bottom:92px;z-index:2;height:640px}
+.y-ip.l{left:max(8px,calc(50% - 712px));--tilt:-2deg;animation:chL .9s cubic-bezier(.34,1.5,.64,1) .15s both}
+.y-ip.r{right:max(8px,calc(50% - 712px));--tilt:2deg;animation:chR .9s cubic-bezier(.34,1.5,.64,1) .27s both}
+.play .y-ip.l{animation-name:chL2;animation-delay:4.8s}
+.play .y-ip.r{animation-name:chR2;animation-delay:4.92s}
+@keyframes chL2{from{opacity:0;transform:translate(-180px,70px) rotate(-14deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes chR2{from{opacity:0;transform:translate(180px,70px) rotate(14deg)}to{opacity:1;transform:rotate(3deg)}}
+@keyframes chL{from{opacity:0;transform:translate(-180px,70px) rotate(-14deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes chR{from{opacity:0;transform:translate(180px,70px) rotate(14deg)}to{opacity:1;transform:rotate(3deg)}}
+.y-ip-lean{position:relative;height:100%;transform:translate(calc(var(--px) * 18px),calc(var(--py) * 10px)) rotate(calc(var(--px) * 3deg));transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.y-ip-sh{position:absolute;left:14%;right:14%;bottom:-12px;height:28px;border-radius:50%;background:rgba(140,60,0,.3);animation:ipSh 3.4s ease-in-out infinite}
+.y-ip.r .y-ip-sh,.y-ip.r .y-ip-bob{animation-delay:-1.7s}
+.y-ip-bob{height:100%;animation:ipBob 3.4s ease-in-out infinite}
+@keyframes ipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes ipSh{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.7}}
+.y .y-ip-btn{display:block;height:100%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.y-ip-btn img{display:block;height:100%;width:auto;pointer-events:none;user-select:none;-webkit-user-drag:none;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.34,1.6,.64,1)}
+.y-ip-btn:hover img{transform:translateY(-16px) rotate(var(--tilt)) scale(1.03)}
+.y-ip-btn:focus-visible{outline:3px solid #101114;outline-offset:6px;border-radius:28px}
+.y-ip-btn.ja{animation:ipJumpA .72s cubic-bezier(.3,.7,.4,1)}
+.y-ip-btn.jb{animation:ipJumpB .72s cubic-bezier(.3,.7,.4,1)}
+@keyframes ipJumpA{0%{transform:none}14%{transform:scale(1.08,.9)}44%{transform:translateY(-90px) rotate(var(--tilt)) scale(.95,1.07)}72%{transform:scale(1.07,.92)}86%{transform:translateY(-10px)}100%{transform:none}}
+@keyframes ipJumpB{0%{transform:none}14%{transform:scale(1.08,.9)}44%{transform:translateY(-90px) rotate(var(--tilt)) scale(.95,1.07)}72%{transform:scale(1.07,.92)}86%{transform:translateY(-10px)}100%{transform:none}}
+.y-say{position:absolute;top:-6px;z-index:4;padding:12px 20px;border-radius:22px;background:#FFFFFF;border:3px solid #101114;box-shadow:0 5px 0 #101114;font-family:"Noto Sans SC",sans-serif;font-size:19px;line-height:26px;font-weight:900;color:#101114;white-space:nowrap;pointer-events:none}
+.y-say::after{content:"";position:absolute;bottom:-14px;width:22px;height:22px;background:#FFFFFF;border-right:3px solid #101114;border-bottom:3px solid #101114}
+.y-ip.l .y-say{left:52%;transform-origin:0 100%}
+.y-ip.l .y-say::after{left:26px;transform:rotate(45deg) skewX(12deg)}
+.y-ip.r .y-say{right:52%;transform-origin:100% 100%}
+.y-ip.r .y-say::after{right:26px;transform:rotate(45deg) skewY(12deg)}
+.y-ip.r .y-say{background:#E31B23;color:#FFFFFF}
+.y-ip.r .y-say::after{background:#E31B23}
+.y-say.pa{animation:sayA .45s cubic-bezier(.34,1.6,.64,1) both}
+.y-say.pb{animation:sayB .45s cubic-bezier(.34,1.6,.64,1) both}
+@keyframes sayA{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes sayB{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+.y-poke{position:absolute;bottom:330px;z-index:4;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;pointer-events:none;animation:pokeW 1.6s ease-in-out infinite}
+.y-ip.l .y-poke{right:-36px;transform-origin:0 50%}
+.y-ip.r .y-poke{left:-36px;animation-delay:-.8s}
+@keyframes pokeW{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+.y-tag{position:absolute;bottom:230px;z-index:3;display:inline-block;height:68px;line-height:62px;white-space:nowrap;padding:0 28px;border-radius:22px;border:3px solid #101114;font-family:"Noto Sans SC",sans-serif;font-size:36px;font-weight:900;letter-spacing:.08em;box-shadow:0 6px 0 #101114;pointer-events:none}
+.y-tag small{margin-left:4px;font-size:26px;letter-spacing:.04em}
+.y-tag.l{left:max(12px,calc(50% - 677px));background:#FFFFFF;color:#101114;transform:rotate(-5deg)}
+.y-tag.r{right:max(12px,calc(50% - 692px));background:#E31B23;color:#FFFFFF;transform:rotate(5deg)}
+
+/* featured match */
+.y-match{position:relative;z-index:5;max-width:1216px;margin:-86px auto 0;background:#101114;color:#F5F5F5;border-radius:32px;padding:44px 44px 32px;box-shadow:0 12px 0 rgba(140,70,0,.25)}
+.y-stk{position:absolute;top:-20px;left:44px;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;background:#E31B23;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;transform:rotate(-4deg);box-shadow:0 4px 0 #FFE000}
+.y-stk2{position:absolute;top:-16px;right:48px;height:34px;padding:0 16px;border-radius:999px;background:#FFE000;color:#101114;display:inline-flex;align-items:center;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:16px;letter-spacing:.06em;transform:rotate(3deg);box-shadow:0 4px 0 #FFFFFF}
+.y-m-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+.y-team{display:flex;align-items:center;gap:22px;min-width:0}
+.y-team.r{flex-direction:row-reverse;text-align:right}
+.y-team b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:38px;line-height:46px;font-weight:900}
+.y-team small{display:block;font-size:14px;color:#A1A1AA;font-family:"Noto Sans SC",sans-serif;margin-top:2px}
+.y-team .bl-crest.xl{background:#202227;border-width:4px;width:120px;height:120px;font-size:38px}
+.y-logo{display:grid;place-items:center;flex:none;width:120px;height:120px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 4px #FFE000;transition:transform .35s cubic-bezier(.34,1.6,.64,1)}
+.y-logo img{width:72%;height:72%;object-fit:contain}
+.y-team:hover .y-logo{transform:rotate(-8deg) scale(1.06)}
+.y-m-mid{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 12px}
+.y-m-mid .vs{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:.1em;color:#E31B23}
+.y-m-mid .t{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:76px;line-height:68px;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.y-m-mid .d{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-m-bot{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:32px;padding-top:26px;border-top:2px dashed rgba(255,255,255,.14);flex-wrap:wrap}
+.y-cd{display:flex;flex-direction:column;gap:2px}
+.y-cd span{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-cd b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:48px;line-height:46px;color:#FFE000;font-variant-numeric:tabular-nums}
+.y-split{flex:1;min-width:260px;max-width:440px}
+.y-split-h{display:flex;justify-content:space-between;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA;margin-bottom:8px}
+.y-split-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px}
+.y-split-bar i{display:block;height:100%}
+.y-split-l{display:flex;justify-content:space-between;margin-top:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px}
+.y-split-l b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:18px;margin-left:4px}
+
+/* section titles */
+.y-sec{max-width:1280px;margin:0 auto;padding:104px 32px 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.y-sh{display:flex;flex-direction:column;transform:rotate(-3deg);transform-origin:left bottom}
+.y-sh small{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:28px;text-transform:uppercase}
+.y-sh b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:96px;line-height:84px;text-transform:uppercase;letter-spacing:-.01em}
+.y-sh-zh{font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:26px;font-weight:700;margin-top:14px}
+.y-squig{display:block;width:120px;height:22px;margin:0 auto}
+.y-squig path{fill:none;stroke:#101114;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* bento */
+.y-bento{max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"off off fx fx" "lb lb ms hub";gap:16px}
+.y-card{position:relative;border-radius:28px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px;transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.y-card:hover{transform:translateY(-4px)}
+.y-card.k{background:#101114;color:#F5F5F5}
+.y-card.w{background:#FFFFFF;color:#101114;box-shadow:0 8px 0 rgba(140,70,0,.16)}
+.y-card.r{background:#E31B23;color:#FFFFFF;box-shadow:0 8px 0 rgba(120,0,0,.2)}
+.y-card.o{background:#FFC21A;color:#101114;box-shadow:inset 0 0 0 2px #101114}
+.y-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ga-off{grid-area:off}.ga-fx{grid-area:fx}.ga-ms{grid-area:ms}.ga-lb{grid-area:lb}.ga-form{grid-area:form}.ga-hub{grid-area:hub}
+.y-av{width:40px;height:40px;border-radius:999px;overflow:hidden;background:#101114;flex:none;display:grid;place-items:center}
+.y-av img{width:100%;height:100%;object-fit:cover}
+.y-offq{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:24px;line-height:34px;font-weight:900}
+.y-opts{display:flex;flex-direction:column;gap:8px}
+.ga-off .y-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ga-off .y-offq{font-size:30px;line-height:40px}
+.y-opt-etc{width:30px;height:30px;flex:none;border-radius:999px;display:grid;place-items:center;background:#101114;color:#FFE000;font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:14px}
+.y-opt .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.y-opt .nm small{display:none}
+.y-offtip{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.45)}
+.y-offtip img{width:44px;height:44px;flex:none;border-radius:999px;object-fit:cover;object-position:50% 0;background:#FFE000;border:2px solid #FFFFFF}
+.y-offtip p{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:21px;color:#FFFFFF}
+.y-offfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.y-offdone{display:flex;align-items:center;gap:12px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;color:#FFFFFF}
+.y .y-opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:999px;border:0;background:#FFFFFF;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:800;text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-opt:hover{transform:translateX(4px)}
+.y-opt.sel{background:#101114;color:#FFFFFF}
+.y-opt-fill{position:absolute;left:0;top:0;bottom:0;background:rgba(227,27,35,.16);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.y-opt.sel .y-opt-fill{background:rgba(255,255,255,.16)}
+.y-opt > *{position:relative}
+.y-opt i{width:10px;height:10px;border-radius:999px;flex:none}
+.y-opt-logo{width:30px;height:30px;flex:none;object-fit:contain;padding:2px;border-radius:999px;background:#FFFFFF}
+.ga-off .y-opt{height:auto;min-height:86px;padding:12px 18px 12px 12px;border-radius:22px;gap:14px}
+.ga-off .y-opt:hover{transform:translateY(-3px)}
+.ga-off .y-opt-logo,.ga-off .y-opt-etc{width:52px;height:52px}
+.ga-off .y-opt-etc{font-size:18px}
+.ga-off .y-opt .nm b{font-size:18px;font-weight:900}
+.ga-off .y-opt .nm small{display:block;margin-top:2px;font-size:14px;font-weight:600;color:#55565C}
+.ga-off .y-opt.sel .nm small{color:#C9CAD0}
+.y-opt .pct{margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:19px}
+.y-opt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-left:auto}
+.y-opt .pct + svg{margin-left:8px}
+.y-meta-w{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:rgba(255,255,255,.88)}
+.y-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.y-tabs button{position:relative;height:36px;padding:0 14px;border-radius:999px;border:0;background:#FFF5B8;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.y-tabs button::after{content:"";position:absolute;inset:-4px 0}
+.y-tabs button:hover{background:#FFEC6B}
+.y-tabs button.on{background:#101114;color:#FFE000}
+.y-fx{display:grid;grid-template-columns:64px minmax(0,1fr) 28px minmax(0,1fr) 110px;align-items:center;gap:10px;min-height:58px;padding:6px 12px;border-radius:16px;text-decoration:none;color:#101114;transition:background .15s ease-out}
+.y-fx + .y-fx{box-shadow:inset 0 1px 0 rgba(16,17,20,.08)}
+.y-fx:hover{background:#FFF8D1}
+.y-fx-time b{display:block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:22px;font-variant-numeric:tabular-nums}
+.y-fx-time small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#5C5D63;margin-top:2px}
+.y-fx-t{display:flex;align-items:center;gap:8px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:800}
+.y-fx-t.h{justify-content:flex-end;text-align:right}
+.y-fx-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-fx-t .bl-crest{background:#101114}
+.y-fx-logo{width:32px;height:32px;flex:none;object-fit:contain}
+.y-fx-vs{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:15px;color:#E31B23;text-align:center}
+.y-fx-st{justify-self:end;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;white-space:nowrap}
+.y-fx-st.go{background:#101114;color:#FFE000}
+.y-fx-st.done{background:#FFF5B8;color:#101114}
+.y-fx-st.live{background:#E31B23;color:#FFFFFF;font-family:"Barlow Condensed",sans-serif;font-style:italic;letter-spacing:.04em}
+.y-fx-st.live i{width:6px;height:6px;border-radius:999px;background:#FFFFFF;animation:blPulse 1.6s ease-in-out infinite}
+.y-big{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:72px;line-height:62px;color:#FFE000;font-variant-numeric:tabular-nums}
+.y-big em{font-style:italic;color:#75777F;font-size:40px}
+.y-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.y-step{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 14px;border-radius:14px;background:#1D1E22;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.y-step .st{width:22px;height:22px;border-radius:999px;flex:none;display:grid;place-items:center;border:2px dashed #5C5D63}
+.y-step.done .st{border:0;background:#FFE000;color:#101114}
+.y-step.doing .st{border:2px solid #FFE000}
+.y-step .st svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.y-step.done .nm{color:#A1A1AA;text-decoration:line-through;text-decoration-color:rgba(161,161,170,.6)}
+.y-step .pg{margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;color:#A1A1AA}
+.y-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#FFF5B8;flex:none}
+.y-seg button{position:relative;height:32px;padding:0 14px;border-radius:999px;border:0;background:none;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;cursor:pointer}
+.y-seg button::after{content:"";position:absolute;inset:-6px 0}
+.y-seg button.on{background:#101114;color:#FFE000}
+.y-lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.y-lb-row{display:flex;align-items:center;gap:12px;height:44px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700}
+.y-lb-row + .y-lb-row{box-shadow:inset 0 1px 0 rgba(16,17,20,.07)}
+.y-rk{width:34px;height:30px;border-radius:999px;flex:none;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:19px;color:#5C5D63}
+.y-rk.top{background:#FFE000;color:#101114}
+.y-lb-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-lb-v{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.y-lb-v small{font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:14px;font-weight:600;color:#5C5D63;margin-left:2px}
+.y-lb-me{display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;border-radius:999px;background:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900}
+.y-plot{position:relative;height:120px;touch-action:pan-y;cursor:crosshair}
+.y-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.y-ch-area{fill:rgba(255,224,0,.16)}
+.y-ch-line{fill:none;stroke:#FFE000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.y-scrub{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.3);opacity:0;transition:opacity .15s ease;pointer-events:none}
+.y-scrub.on{opacity:1}
+.y-scrub i{position:absolute;left:-5px;width:12px;height:12px;margin-top:-6px;border-radius:999px;background:#FFE000;box-shadow:0 0 0 3px #101114}
+.y-fig{display:flex;align-items:baseline;gap:10px}
+.y-fig b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:50px;color:#FFE000;font-variant-numeric:tabular-nums}
+.y-fig small{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-fig small.ok{color:#34D399}
+.y-bub{position:relative;height:150px}
+.y-bub span{position:absolute;display:grid;place-items:center;border-radius:999px;background:#FFFFFF;border:3px solid #101114;transition:transform .3s cubic-bezier(.34,1.6,.64,1)}
+.y-bub img{width:68%;height:68%;object-fit:contain}
+.y-card.o:hover .y-bub span{transform:scale(1.08) rotate(-6deg)}
+.y-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900;text-decoration:none}
+.y-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* tapes */
+.y-tapes{position:relative;height:230px;margin-top:88px;overflow:hidden}
+.y-tape{position:absolute;left:-6%;width:112%;height:76px;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.y-tape.a{top:56px;background:#101114;color:#FFE000;transform:rotate(-3deg);z-index:2}
+.y-tape.b{top:96px;background:#E31B23;color:#FFFFFF;transform:rotate(2.5deg)}
+.y-track{display:flex;flex:none;animation:tape 26s linear infinite}
+.y-tape.b .y-track{animation-direction:reverse;animation-duration:30s}
+.y-track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:"Barlow Condensed","Noto Sans SC",sans-serif;font-style:italic;font-weight:900;font-size:46px;letter-spacing:.02em;text-transform:uppercase}
+.y-track span i{width:14px;height:14px;transform:rotate(45deg);background:currentColor;display:inline-block}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+.y-pic{position:relative;aspect-ratio:4/3.3;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.pic-ph{background:repeating-linear-gradient(90deg,#FFD000 0 16.66%,#FFC21A 16.66% 33.33%);}
+.pic-ph .y-grain{opacity:.8}
+.pic-img{background:#101114}
+.pic-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pic-ph em{position:relative;font-style:normal;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(16,17,20,.85);color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.pic-k{background:#101114;color:#FFFFFF}
+.pic-sc{background:#FFF6C7;color:#101114}
+.pic-sc .pv-sc b{color:#101114}
+.pic-sc .pv-cap{color:#55565C}
+.pv-logo{width:72px;height:72px;object-fit:contain}
+.y-who .cl img{width:20px;height:20px;object-fit:contain}
+.pic-y{background:#FFE000;color:#101114}
+.pic-r{background:#E31B23;color:#FFFFFF}
+.pic-c{background:#FFF3C4;color:#101114;padding:20px;align-items:flex-start;text-align:left}
+.pv-sc{display:flex;align-items:center;gap:14px}
+.pv-sc b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:64px;line-height:56px;color:#FFE000}
+.pv-sc .bl-crest{width:52px;height:52px;font-size:17px;background:#202227}
+.pv-cap{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.pv-rank{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:120px;line-height:96px}
+.pv-rank-s{display:flex;gap:16px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.pv-rank-s b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:20px;margin-left:4px}
+.pv-topic{font-family:"Noto Sans SC",sans-serif;font-size:26px;line-height:34px;font-weight:900;padding:0 12px}
+.pv-q{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:72px;line-height:40px;color:#E31B23;height:36px}
+.pv-qt{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:19px;line-height:29px;font-weight:900}
+.y-cap{padding:14px 4px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.y-who{display:flex;align-items:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#5C5D63;min-width:0}
+.y-who .bl-av{width:28px;height:28px;font-size:14px}
+.y-who b{color:#101114;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-who .cl{display:inline-flex;align-items:center;gap:4px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;color:#5C5D63}
+.y-who .cl i{width:7px;height:7px;border-radius:999px}
+.y-who .tm{margin-left:auto;white-space:nowrap}
+.y-cat{align-self:flex-start;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;background:#FFF5B8;color:#101114}
+.y-cat.r{background:#E31B23;color:#FFFFFF}
+.y-cat.k{background:#101114;color:#FFE000}
+.y-ptxt{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:23px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.y-pmeta{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px;color:#5C5D63;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.y-pmeta span{display:inline-flex;align-items:center;gap:4px}
+.y-pmeta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.y-pmeta .bo{color:#101114;font-weight:800}
+
+/* from the stands — swipe carousel, colour follows the slide */
+.y-stands{position:relative;margin:104px 16px 0;padding:80px 0 64px;border-radius:48px;overflow:visible;isolation:isolate;transition:background-color .6s ease,color .6s ease}
+.y-st-mq{position:absolute;left:0;right:0;z-index:0;display:flex;white-space:nowrap;pointer-events:none;user-select:none}
+.y-st-mq.a{top:210px}
+.y-st-mq.b{top:470px}
+.y-st-trk{display:flex;flex:none;animation:tape 46s linear infinite}
+.y-st-mq.b .y-st-trk{animation-direction:reverse;animation-duration:54s}
+.y-st-trk span{padding-right:.3em;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:250px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;color:var(--mq);transition:color .6s ease}
+.y-st-mq.b .y-st-trk span{color:transparent !important;-webkit-text-stroke:3px var(--mq)}
+.y-st-head{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.y-pill.y-st-pill{box-shadow:0 5px 0 #101114,inset 0 0 0 3px #101114}
+.y-st-stage{position:relative;z-index:1;height:600px;margin-top:28px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--dx:0px}
+.y-st-stage:focus-visible{outline:3px solid currentColor;outline-offset:-12px;border-radius:32px}
+.y-st-stage.drag{cursor:grabbing}
+.y-st-card{position:absolute;left:50%;top:14px;width:420px;margin-left:-210px;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease;will-change:transform}
+.y-st-stage.drag .y-st-card{transition:none}
+.y-st-card.c{z-index:5;transform:perspective(1400px) translateX(var(--dx)) translateY(0px) rotateY(0deg) rotate(-2deg) scale(1)}
+.y-st-card.p1{z-index:4;cursor:pointer;transform:perspective(1400px) translateX(calc(-445px + var(--dx))) translateY(36px) rotateY(26deg) rotate(-4deg) scale(.82)}
+.y-st-card.n1{z-index:4;cursor:pointer;transform:perspective(1400px) translateX(calc(445px + var(--dx))) translateY(36px) rotateY(-26deg) rotate(4deg) scale(.82)}
+.y-st-card.p2{z-index:3;cursor:pointer;transform:perspective(1400px) translateX(calc(-700px + var(--dx))) translateY(70px) rotateY(42deg) rotate(-8deg) scale(.8)}
+.y-st-card.n2{z-index:3;cursor:pointer;transform:perspective(1400px) translateX(calc(700px + var(--dx))) translateY(70px) rotateY(-42deg) rotate(8deg) scale(.8)}
+.y-st-card.h{z-index:1;opacity:0;pointer-events:none;transform:perspective(1400px) translateX(0px) translateY(180px) rotateY(0deg) rotate(0deg) scale(.45);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.y-st-card.p1 .y-stp,.y-st-card.n1 .y-stp{box-shadow:0 34px 50px -20px rgba(0,0,0,.5),0 0 0 4px #101114}
+.y-st-card.p2 .y-stp,.y-st-card.n2 .y-stp{box-shadow:0 44px 70px -18px rgba(0,0,0,.6),0 0 0 4px #101114}
+.y-st-bg{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.y-stp{display:flex;flex-direction:column;background:#FFFFFF;color:#101114;padding:14px 14px 18px;border-radius:12px;box-shadow:0 28px 44px -20px rgba(0,0,0,.5)}
+.y-st-card.c .y-stp{box-shadow:0 30px 50px -18px rgba(0,0,0,.55),0 0 0 4px #101114}
+.y .y-st-arr{position:absolute;top:236px;z-index:6;width:64px;height:64px;border-radius:999px;border:3px solid #101114;display:grid;place-items:center;background:#FFFFFF;color:#101114;box-shadow:0 5px 0 #101114;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-st-arr:hover{transform:scale(1.1)}
+.y-st-arr:active{transform:scale(.94)}
+.y-st-arr svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.y-st-arr.p{left:calc(50% - 300px)}
+.y-st-arr.n{right:calc(50% - 300px)}
+.y-st-ctl{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+.y-st-num{display:flex;align-items:baseline;gap:8px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900}
+.y-st-num b{font-size:64px;line-height:56px;font-variant-numeric:tabular-nums}
+.y-st-num span{font-size:24px;opacity:.7}
+.y-st-num small{margin-left:12px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:16px;font-weight:800}
+.y-st-dots{display:flex;align-items:center;gap:6px}
+.y .y-st-dot{position:relative;width:12px;height:12px;padding:0;border:0;border-radius:999px;background:currentColor;opacity:.35;cursor:pointer;transition:width .35s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.y-st-dot::after{content:"";position:absolute;inset:-14px -4px}
+.y-st-dot:hover{opacity:.7}
+.y-st-dot.on{width:36px;opacity:1}
+.y-st-go{justify-self:end}
+
+/* footer */
+.y-foot{position:relative;margin-top:150px;background:#101114;color:#F5F5F5;padding:96px 32px 40px}
+.y-foot::before{content:"";position:absolute;left:-8%;right:-8%;top:-96px;height:200px;background:#101114;border-radius:50% 50% 0 0/100% 100% 0 0}
+.y-foot-in{position:relative;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.y-foot-big{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:124px;line-height:1.08;letter-spacing:-.03em;color:#FFE000;transform:rotate(-3deg) skewX(-6deg);transform-origin:left bottom}
+.y-foot-big em{font-style:normal;color:#E31B23}
+.y-foot-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end}
+.y-foot-l{display:flex;flex-direction:column;gap:28px;min-width:0}
+.y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.y-soc{display:flex;flex-direction:column;gap:12px}
+.y-soc-card{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;border-radius:22px;background:#1D1E22;color:#F5F5F5}
+.y-ig-av{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:#101114;box-shadow:0 0 0 2px #FFE000}
+.y-ig-av.w{background:#FFFFFF}
+.y-ig-av img{width:100%;height:100%;object-fit:cover}
+.y-ig-av.w img{width:82%;height:82%;object-fit:contain}
+.y-soc-t{min-width:0}
+.y-soc-t b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:24px;font-weight:900}
+.y-soc-t small{display:block;margin-top:2px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-soc-btns{margin-left:auto;display:flex;gap:8px;flex:none}
+.y-soc-b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-soc-b:hover{transform:translateY(-3px) rotate(-6deg)}
+.y-soc-b.ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 85%,#4F5BD5)}
+.y-soc-b.fb{background:#1877F2}
+.y-soc-b svg{width:24px;height:24px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.y-soc-b svg .f{fill:#FFFFFF;stroke:none}
+.y-foot-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #32343A}
+.y-foot-links{display:flex;gap:6px;flex-wrap:wrap}
+.y-foot-links a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#F5F5F5;text-decoration:none}
+.y-foot-links a:hover{background:#202227}
+
+/* intro — stadium line-draw → arcade HUD → fighters dash in → V/S collide → KICK OFF → site opens from centre */
+.it{position:fixed;inset:0;z-index:200;background:#FFE000;overflow:hidden;animation:itOut .6s ease 4.1s forwards}
+@keyframes itOut{to{opacity:0}}
+.it-stage{position:absolute;inset:0;animation:itShake .42s linear 2.3s both,itShake2 .32s linear 3.5s both}
+.it-std{position:absolute;inset:0;width:100%;height:100%}
+.it-ln{fill:none;stroke:#101114;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:itDraw .9s cubic-bezier(.65,0,.35,1) forwards}
+.it-pl{fill:none;stroke:#FFF7CC;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:itDraw .8s cubic-bezier(.65,0,.35,1) forwards}
+.it-fill{opacity:0;animation:itFade .5s ease forwards}
+.it-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,154,31,0) 45%,rgba(255,130,20,.35) 100%);pointer-events:none}
+.it-stage > .y-grain{opacity:.5;animation:itFade .6s ease .2s both}
+
+.it-hud{position:absolute;top:4vh;left:50%;z-index:6;width:min(92vw,1180px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:20px;transform:translateX(-50%);animation:itHudIn .5s cubic-bezier(.34,1.6,.64,1) 1.3s both,itHudOut .35s ease-in 3.15s forwards}
+.it-bar{position:relative;height:34px;border:4px solid #101114;background:#E31B23;overflow:hidden;box-shadow:0 5px 0 #101114}
+.it-side.l .it-bar{transform:skewX(-20deg)}
+.it-side.r .it-bar{transform:skewX(20deg)}
+.it-bar i{position:absolute;top:0;bottom:0;width:100%;background:linear-gradient(#FFF38A,#FFE000 45%,#FFC21A);animation:itHp .65s cubic-bezier(.22,1,.36,1) 1.6s both}
+.it-side.l .it-bar i{right:0;transform-origin:100% 50%}
+.it-side.r .it-bar i{left:0;transform-origin:0 50%}
+.it-bar::after{content:"";position:absolute;left:0;right:0;top:4px;height:5px;background:rgba(255,255,255,.55)}
+.it-side{display:flex;flex-direction:column;align-items:flex-start}
+.it-side.r{align-items:flex-end}
+.it-side .it-bar{align-self:stretch}
+.it-nm{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:6px 20px 6px 6px;border-radius:16px;background:#FFFFFF;border:3px solid #101114;box-shadow:0 5px 0 #101114}
+.it-side.r .it-nm{padding:6px 6px 6px 20px;background:#E31B23}
+.it-nm b{font-family:"Noto Sans SC",sans-serif;font-size:clamp(24px,2.5vw,36px);line-height:1.15;font-weight:900;letter-spacing:.06em;color:#101114}
+.it-side.r .it-nm b{color:#FFFFFF}
+.it-nm small{font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#45464C}
+.it-side.r .it-nm small{color:#FFE7E8}
+.it-p{display:inline-grid;place-items:center;height:36px;padding:0 12px;border-radius:10px;background:#101114;color:#FFE000;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:22px}
+.it-side.r .it-p{background:#FFE000;color:#101114}
+.it-time{width:96px;height:96px;margin-top:-8px;border-radius:22px;background:#101114;color:#FFE000;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 #E31B23}
+.it-time small{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:14px;letter-spacing:.24em;color:#FFFFFF;padding-left:.24em}
+.it-time b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:60px;line-height:52px;animation:itBlink .5s steps(1) 1.9s 2}
+
+.it-f{position:absolute;bottom:5vh;z-index:3;height:min(74vh,700px)}
+.it-f.l{left:max(0px,calc(50% - 640px));animation:itInL .55s cubic-bezier(.2,1.25,.4,1) 1.5s both,itLuOut .5s cubic-bezier(.55,0,.8,.3) 3.58s forwards}
+.it-f.r{right:max(0px,calc(50% - 640px));animation:itInR .55s cubic-bezier(.2,1.25,.4,1) 1.62s both,itQiAtk .3s cubic-bezier(.3,0,.6,1) 3.22s forwards,itQiOut .6s cubic-bezier(.15,.6,.35,1) 3.52s forwards}
+.it-f .p1{position:relative;display:block;height:100%;width:auto;transform-origin:50% 100%;animation:itIdle .44s ease-in-out 2.1s infinite alternate,itHide .05s linear 3.2s forwards}
+.it-f .p2{position:absolute;bottom:0;width:auto;max-width:none;opacity:0}
+.it-f.l .p2{left:-6%;height:74%;transform-origin:30% 100%;animation:itShow .05s linear 3.2s forwards,itBrace .07s linear 3.25s 6 alternate}
+.it-f.r .p2{right:-4%;bottom:20%;height:88%;animation:itShow .05s linear 3.2s forwards}
+.it-puff{position:absolute;left:15%;top:30%;width:70%;aspect-ratio:1;border-radius:50%;background:#FFFFFF;border:4px solid #101114;opacity:0;pointer-events:none;animation:itPuff .45s ease-out 3.12s both}
+.it-pow{position:absolute;left:31%;top:58%;z-index:6;width:clamp(110px,13vw,190px);aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%) scale(0);animation:itPow .4s cubic-bezier(.2,1.6,.4,1) 3.48s forwards,itPowOut .2s ease-in 3.86s forwards}
+.it-pow svg{position:absolute;inset:0;width:100%;height:100%}
+.it-pow b{position:relative;font-family:"Noto Sans SC",sans-serif;font-size:clamp(28px,3vw,46px);font-weight:900;color:#101114;transform:rotate(-10deg)}
+.it-ping{position:absolute;right:7%;top:7%;z-index:6;width:clamp(56px,6vw,90px);aspect-ratio:1;opacity:0;animation:itPing .55s ease-out 4.02s both}
+.it-ping svg{width:100%;height:100%}
+.it-say{position:absolute;z-index:6;padding:10px 20px;border-radius:20px;background:#FFFFFF;border:3px solid #101114;box-shadow:0 5px 0 #101114;font-family:"Noto Sans SC",sans-serif;font-size:clamp(20px,2.2vw,32px);font-weight:900;color:#101114;white-space:nowrap;opacity:0;transform:scale(0)}
+.it-say.q1{right:12%;top:24%;animation:itSay .3s cubic-bezier(.34,1.6,.64,1) 3.2s forwards,itFadeOut .15s ease 3.5s forwards}
+.it-say.l1{left:14%;top:38%;animation:itSay .3s cubic-bezier(.34,1.6,.64,1) 3.48s forwards,itFadeOut .15s ease 3.85s forwards}
+.it-say.q2{right:16%;top:13%;background:#E31B23;color:#FFFFFF;animation:itSay .3s cubic-bezier(.34,1.6,.64,1) 3.6s forwards,itFadeOut .2s ease 4.05s forwards}
+.it-f-sh{position:absolute;left:10%;right:10%;bottom:-1.5%;height:5%;border-radius:50%;background:rgba(120,50,0,.32)}
+
+.it-burst{position:absolute;left:50%;top:50%;z-index:4;width:min(46vw,560px);aspect-ratio:1;transform:translate(-50%,-50%) scale(0);animation:itBurst .5s cubic-bezier(.2,1.6,.4,1) 2.28s forwards,itBurstOut .4s cubic-bezier(.5,0,.75,0) 3.15s forwards}
+.it-burst svg{width:100%;height:100%;animation:itSpin 8s linear infinite}
+.it-speed{position:absolute;inset:-25%;z-index:2;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(16,17,20,.16) 0deg 1.4deg,rgba(16,17,20,0) 1.4deg 6deg);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 16%,#000 52%);mask:radial-gradient(circle at 50% 50%,transparent 16%,#000 52%);opacity:0;animation:itSpeed .95s ease-out 2.28s both}
+
+.it-vs{position:absolute;left:50%;top:50%;z-index:5;display:flex;align-items:center;justify-content:center;width:clamp(150px,22vw,320px);height:clamp(104px,14vw,200px);transform:translate(-50%,-50%) rotate(-6deg);animation:itVsOut .4s cubic-bezier(.5,0,.75,0) 3.15s forwards}
+.it-vs-bg{position:absolute;inset:0;border-radius:28px;background:#101114;box-shadow:0 0 0 6px #FFFFFF,12px 12px 0 6px #E31B23;transform:skewX(-10deg) scale(0);animation:itBadge .5s cubic-bezier(.2,1.6,.4,1) 2.28s forwards}
+.it-v,.it-s{position:relative;display:block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:clamp(78px,11vw,160px);line-height:1;letter-spacing:0}
+.it-v{animation:itVin .3s cubic-bezier(.55,0,.8,.2) 2s both}
+.it-s{margin-left:.04em;animation:itSin .3s cubic-bezier(.55,0,.8,.2) 2s both}
+.it-flash{position:absolute;inset:0;z-index:7;background:#FFFFFF;opacity:0;pointer-events:none;animation:itFlash .4s ease-out 2.27s both}
+
+.it-ko{position:absolute;left:-10%;right:-10%;top:calc(50% + clamp(84px,10vw,150px));z-index:6;height:clamp(60px,7vw,92px);display:flex;align-items:center;justify-content:center;gap:20px;background:#E31B23;box-shadow:0 6px 0 #101114;transform:rotate(-4deg);animation:itKo .4s cubic-bezier(.2,1.2,.4,1) 2.72s both,itKoOut .4s cubic-bezier(.5,0,.75,0) 3.05s forwards}
+.it-ko b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,5.2vw,76px);letter-spacing:.04em;color:#FFFFFF}
+.it-ko span{font-family:"Noto Sans SC",sans-serif;font-size:clamp(24px,3vw,40px);font-weight:900;color:#FFE000}
+
+.it-cap{position:absolute;left:50%;bottom:2.4vh;z-index:6;display:flex;align-items:center;gap:10px;transform:translateX(-50%);white-space:nowrap;animation:itFade .4s ease 1.4s both,itFadeOut .3s ease 3.05s forwards}
+.it-cap .bl-lock-disc{box-shadow:0 0 0 2px #101114}
+.it-cap .x{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;color:#101114}
+.it-cap img.e{width:48px;height:48px;object-fit:contain}
+.it-cap em{font-style:italic;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#101114;margin-left:6px}
+.y .it-skip{position:absolute;right:24px;top:24px;z-index:8;height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(16,17,20,.85);color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+.it-skip:hover{background:#101114}
+
+@keyframes itDraw{to{stroke-dashoffset:0}}
+@keyframes itFade{from{opacity:0}to{opacity:1}}
+@keyframes itFadeOut{to{opacity:0}}
+@keyframes itHudIn{from{opacity:0;transform:translate(-50%,-120px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes itHudOut{to{opacity:0;transform:translate(-50%,-120px)}}
+@keyframes itHp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes itBlink{0%{color:#FFE000}50%{color:#E31B23}}
+@keyframes itInL{0%{opacity:0;transform:translateX(-75vw) skewX(18deg)}70%{opacity:1;transform:translateX(3vw) skewX(-6deg)}100%{opacity:1;transform:none}}
+@keyframes itInR{0%{opacity:0;transform:translateX(75vw) skewX(-18deg)}70%{opacity:1;transform:translateX(-3vw) skewX(6deg)}100%{opacity:1;transform:none}}
+@keyframes itHide{to{opacity:0}}
+@keyframes itShow{to{opacity:1}}
+@keyframes itBrace{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes itPuff{0%{opacity:0;transform:scale(.2)}30%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes itLuOut{0%{transform:none}25%{transform:translateX(3vw) scale(.96,1.04)}100%{transform:translateX(-95vw) skewX(20deg) scale(1.15,.9)}}
+@keyframes itQiAtk{0%{transform:none}45%{transform:translate(-8vw,-6vh)}100%{transform:translate(-22vw,13vh)}}
+@keyframes itQiOut{0%{transform:translate(-22vw,13vh) rotate(0)}100%{transform:translate(55vw,-95vh) rotate(600deg)}}
+@keyframes itPow{to{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}}
+@keyframes itPowOut{to{opacity:0;transform:translate(-50%,-50%) scale(1.5) rotate(-8deg)}}
+@keyframes itPing{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.25) rotate(60deg)}100%{opacity:0;transform:scale(.4) rotate(120deg)}}
+@keyframes itSay{to{opacity:1;transform:scale(1)}}
+@keyframes itShake2{0%,100%{transform:none}20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+@keyframes itIdle{from{transform:translateY(0) scale(1,1)}to{transform:translateY(6px) scale(1.012,.985)}}
+@keyframes itVin{0%{transform:translateX(-62vw) rotate(-24deg);color:#101114}99%{color:#101114}100%{transform:none;color:#FFE000}}
+@keyframes itSin{0%{transform:translateX(62vw) rotate(24deg);color:#101114}99%{color:#101114}100%{transform:none;color:#FFFFFF}}
+@keyframes itBadge{from{transform:skewX(-10deg) scale(0) rotate(-30deg)}to{transform:skewX(-10deg) scale(1)}}
+@keyframes itVsOut{to{opacity:0;transform:translate(-50%,-50%) rotate(-40deg) scale(0)}}
+@keyframes itKoOut{to{transform:rotate(-4deg) translateX(-125%)}}
+@keyframes itBurst{0%{transform:translate(-50%,-50%) scale(0) rotate(-40deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes itBurstOut{to{transform:translate(-50%,-50%) scale(0) rotate(90deg);opacity:0}}
+@keyframes itSpin{to{transform:rotate(360deg)}}
+@keyframes itSpeed{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes itFlash{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+@keyframes itKo{from{transform:rotate(-4deg) translateX(110%)}to{transform:rotate(-4deg)}}
+@keyframes itShake{0%,100%{transform:none}10%{transform:translate(-12px,7px)}20%{transform:translate(10px,-8px)}30%{transform:translate(-8px,-6px)}40%{transform:translate(7px,8px)}50%{transform:translate(-6px,3px)}60%{transform:translate(4px,-4px)}70%{transform:translate(-3px,2px)}85%{transform:translate(2px,-1px)}}
+
+
+/* weekly quiz — exam paper pop-up */
+.qz{position:fixed;inset:0;z-index:300;display:flex;justify-content:center;align-items:flex-start;padding:40px 24px;overflow-y:auto}
+.y .qz-bg{position:fixed;inset:0;border:0;background:rgba(16,17,20,.62);cursor:pointer}
+.qz-paper{position:relative;width:min(800px,100%);background-color:#FFFDF4;background-image:linear-gradient(rgba(27,79,216,.10) 1px,transparent 1px);background-size:100% 36px;background-position:0 22px;border-radius:6px;box-shadow:0 34px 70px -24px rgba(0,0,0,.6);padding:46px 52px 40px 92px;transform:rotate(-.6deg);animation:qzIn .5s cubic-bezier(.34,1.4,.64,1) both}
+.qz-paper::before{content:"";position:absolute;left:66px;top:0;bottom:0;width:2px;background:rgba(227,27,35,.45)}
+@keyframes qzIn{from{opacity:0;transform:translateY(60px) rotate(-5deg)}to{opacity:1;transform:rotate(-.6deg)}}
+.qz-holes{position:absolute;left:22px;top:60px;bottom:60px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.qz-holes i{display:block;width:20px;height:20px;border-radius:999px;background:#6B6C72;box-shadow:inset 0 3px 4px rgba(0,0,0,.45)}
+.y .qz-x{position:absolute;right:14px;top:10px;width:44px;height:44px;border:0;border-radius:999px;background:none;color:#55565C;font-family:"Inter",sans-serif;font-size:30px;line-height:1;cursor:pointer}
+.y .qz-x:hover{background:rgba(16,17,20,.06);color:#101114}
+.qz-seal{position:absolute;right:78px;top:30px;width:96px;height:96px;border-radius:999px;border:5px double #E31B23;color:#E31B23;display:grid;place-items:center;text-align:center;font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:19px;line-height:23px;letter-spacing:.1em;transform:rotate(14deg);opacity:.78;pointer-events:none}
+.hw{font-family:"Long Cang","Noto Sans SC",cursive;font-weight:400}
+.qz-school{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#55565C}
+.qz-title{margin:4px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:34px;line-height:44px;font-weight:900;letter-spacing:.06em;color:#101114}
+.qz-fields{display:grid;grid-template-columns:1fr 1.3fr .9fr;gap:12px 22px;margin-top:22px;padding-right:40px}
+.qz-f{display:flex;align-items:flex-end;gap:8px;min-height:50px;border-bottom:2px solid #101114}
+.qz-f em{font-style:normal;padding-bottom:7px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#45464C;white-space:nowrap}
+.qz-f .hw{font-size:34px;line-height:44px;color:#1B4FD8;white-space:nowrap;transform:rotate(-2deg)}
+.qz-f .hw.red{color:#E31B23}
+.qz-rule{margin:14px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#55565C}
+.qz-sec{margin-top:30px}
+.qz-sec h3{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900;color:#101114}
+.qz-sec h3 small{font-size:14px;font-weight:700;color:#55565C}
+.qz-q{margin:10px -12px 0;padding:8px 12px;border-radius:12px;transition:background .2s ease}
+.qz-q.miss{background:rgba(227,27,35,.08)}
+.qz-q.miss .qz-qt > b{color:#E31B23}
+.qz-qt{margin:0;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:30px;font-weight:700;color:#101114}
+.qz-qt > b{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:800}
+.qz-opts{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:8px;padding-left:26px}
+.y .qz-opt{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;border:0;background:none;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:700;cursor:pointer;border-radius:10px}
+.y .qz-opt:hover{background:rgba(27,79,216,.06)}
+.y .qz-opt:disabled{cursor:default;background:none}
+.qz-l{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px}
+.y .qz-opt.on{color:#1B4FD8}
+.qz-opt.on .qz-l::after{content:"";position:absolute;inset:-7px -8px;border:3px solid #1B4FD8;border-radius:52% 46% 55% 44%;transform:rotate(-12deg);animation:qzCircle .3s ease-out both}
+@keyframes qzCircle{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.y .qz-blank{width:64px;height:46px;padding:0;border:0;border-bottom:2.5px solid #101114;border-radius:0;background:transparent;font-family:"Long Cang",cursive;font-size:36px;line-height:46px;color:#1B4FD8;text-align:center;outline:none}
+.y .qz-blank.w{width:250px;font-size:30px}
+.y .qz-blank::placeholder{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:rgba(27,79,216,.45)}
+.y .qz-blank:focus{border-bottom-color:#1B4FD8;background:rgba(27,79,216,.05)}
+.qz-colon{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:800}
+.qz-score{display:flex;align-items:flex-end;gap:14px;margin-top:14px;padding-left:26px;flex-wrap:wrap}
+.qz-team{display:inline-flex;align-items:center;gap:10px;padding-bottom:8px;font-family:"Noto Sans SC",sans-serif;font-size:20px;font-weight:900;color:#101114}
+.qz-team img{width:40px;height:40px;object-fit:contain}
+.qz-score .qz-blank{width:84px;height:62px;font-size:50px;line-height:62px}
+.y .qz-reason{display:block;width:100%;min-height:118px;margin-top:6px;padding:4px 2px;border:0;border-radius:0;resize:vertical;background-color:transparent;background-image:linear-gradient(transparent 35px,rgba(16,17,20,.55) 35px,rgba(16,17,20,.55) 37px);background-size:100% 37px;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:37px;font-weight:500;color:#1B4FD8;outline:none}
+.y .qz-reason::placeholder{color:rgba(27,79,216,.45)}
+.y .qz-reason:focus{background-color:rgba(27,79,216,.04)}
+.qz-count{display:block;margin-top:4px;text-align:right;font-family:"Inter",sans-serif;font-size:14px;color:#55565C}
+.qz-tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
+.qz-note{position:relative;padding:26px 20px 14px;box-shadow:0 12px 20px -12px rgba(0,0,0,.4)}
+.qz-note.y{background:#FFF27A;transform:rotate(-2deg)}
+.qz-note.p{background:#FFD6E3;transform:rotate(1.6deg)}
+.qz-tape{position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(255,255,255,.7);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.qz-note p{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:30px;font-weight:700;color:#22201C}
+.qz-by{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;color:#45464C}
+.qz-by img{width:38px;height:38px;border-radius:999px;object-fit:cover;object-position:50% 0;background:#FFE000;border:2px solid #101114}
+.qz-demo{margin:12px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#55565C}
+.qz-foot{margin-top:32px;padding-top:20px;border-top:2px dashed rgba(16,17,20,.2);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qz-err{margin:0;font-size:28px;line-height:34px;color:#E31B23;transform:rotate(-2deg)}
+.qz-btns{display:flex;gap:12px;margin-left:auto}
+.y-pill.qz-submit{height:60px;padding:0 36px;font-size:19px}
+.qz-sec.s1{position:relative}
+.qz-stamp{position:absolute;right:-6px;top:-26px;z-index:2;width:156px;height:156px;pointer-events:none;mix-blend-mode:multiply;opacity:.9;transform:rotate(-14deg);animation:qzStamp .45s cubic-bezier(.2,1.6,.4,1) both}
+.qz-stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.qz-stamp text{font-family:"Noto Sans SC",sans-serif;font-weight:900;fill:#E31B23}
+.qz-stamp .dt{font-family:"Barlow Condensed",sans-serif;font-weight:800}
+@keyframes qzStamp{from{opacity:0;transform:scale(2.6) rotate(-30deg)}to{opacity:.85;transform:rotate(-14deg)}}
+@media (max-width:640px){
+.qz{padding:12px 8px}
+.qz-paper{padding:34px 18px 24px 46px}
+.qz-paper::before{left:34px}
+.qz-holes{left:9px}
+.qz-holes i{width:14px;height:14px}
+.qz-seal{width:66px;height:66px;font-size:14px;line-height:17px;right:14px;top:40px;border-width:4px}
+.qz-title{font-size:24px;line-height:32px}
+.qz-fields{grid-template-columns:1fr 1fr;padding-right:0}
+.qz-score{padding-left:0;gap:10px}
+.qz-score .qz-blank{width:64px;height:54px;font-size:42px}
+.qz-team{font-size:16px}
+.qz-team img{width:30px;height:30px}
+.qz-f .hw{font-size:28px}
+.qz-opts{padding-left:6px;gap:4px 18px}
+.y .qz-blank.w{width:180px}
+.qz-tips{grid-template-columns:minmax(0,1fr)}
+.qz-btns{width:100%;margin-left:0}
+.qz-btns .y-pill{flex:1}
+.qz-stamp{width:104px;height:104px;right:-10px;top:-34px}
+}
+@media (max-width:1100px){
+.y-ttl-b{font-size:160px}
+.y-ttl-s{font-size:32px;height:56px}
+.y-ip{height:500px}
+.y-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"off off" "fx fx" "lb lb" "ms hub"}
+.y-st-card.p2,.y-st-card.n2{opacity:0;pointer-events:none}
+.y-foot-big{font-size:96px}
+.y-foot-top{grid-template-columns:minmax(0,1fr) 340px;gap:32px}
+}
+@media (max-width:640px){
+.y-hero{min-height:780px;padding:0 16px;justify-content:flex-start}
+.y-hills{height:400px}
+.y-hero-in{padding:28px 0 0}
+.y-ttl-s{font-size:22px;height:42px;padding:0 18px 0 calc(18px + .14em);box-shadow:0 4px 0 #E31B23}
+.y-ttl-b{font-size:92px;margin-top:-2px}
+.y-cta{margin-top:24px}
+.y .y-pill{height:48px;padding:0 20px;font-size:15px}
+.y-hero .y-cta{margin-top:26px;gap:12px}
+.y-hero .y-cta .y-pill{height:54px;padding:0 22px;font-size:16px}
+.y-ip{height:300px;bottom:60px}
+.y-ip.l{left:-10px}.y-ip.r{right:-10px}
+.y-ip-btn:hover img{transform:none}
+.y-say{font-size:15px;line-height:22px;padding:8px 12px;border-radius:16px;top:-30px}
+.y-ip.l .y-say{left:30%}.y-ip.r .y-say{right:30%}
+.y-poke{bottom:165px;height:30px;font-size:14px;padding:0 10px}
+.y-ip.l .y-poke{right:-24px}.y-ip.r .y-poke{left:-24px}
+.y-tag{bottom:119px;height:44px;line-height:38px;padding:0 14px;border-radius:14px;font-size:22px;box-shadow:0 4px 0 #101114}
+.y-tag small{font-size:16px;margin-left:2px}
+.y-tag.l{left:2px}.y-tag.r{right:4px}
+.y .y-replay{display:none}
+.y-match{margin:-40px 16px 0;padding:36px 18px 22px;border-radius:24px}
+.y-stk{left:18px}.y-stk2{right:18px}
+.y-m-grid{gap:8px}
+.y-team{flex-direction:column;gap:8px;text-align:center}
+.y-team.r{flex-direction:column;text-align:center}
+.y-team .bl-crest.xl{width:64px;height:64px;font-size:20px}
+.y-logo{width:64px;height:64px;box-shadow:0 0 0 3px #FFE000}
+.y-team b{font-size:20px;line-height:26px}
+.y-team small{display:none}
+.y-m-mid .t{font-size:44px;line-height:40px}
+.y-m-bot{flex-direction:column;align-items:stretch;gap:18px}
+.y-m-bot .y-cta{margin-top:0}
+.y-m-bot .y-pill{flex:1}
+.y-sec{padding:72px 16px 24px}
+.y-sh b{font-size:64px;line-height:58px}
+.y-sh small{font-size:22px}
+.y-bento{padding:0 16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"off" "fx" "lb" "ms" "hub"}
+.ga-off .y-opts{grid-template-columns:minmax(0,1fr)}
+.y-fx{grid-template-columns:52px minmax(0,1fr) 20px minmax(0,1fr) 64px;gap:6px;padding:6px 8px}
+.y-fx-t .bl-crest,.y-fx-t .y-fx-logo{display:none}
+.y-fx-st .tx{display:none}
+.y-lb{grid-template-columns:minmax(0,1fr)}
+.y-stands{margin:72px 8px 0;padding:56px 0 40px;border-radius:32px}
+.y-st-head{padding:0 20px}
+.y-st-head .y-st-pill{display:none}
+.y-st-mq.a{top:180px}.y-st-mq.b{top:380px}
+.y-st-trk span{font-size:150px}
+.y-st-stage{height:500px;margin-top:20px}
+.y-st-card{width:290px;margin-left:-145px}
+.y-st-card.p1{transform:perspective(1400px) translateX(calc(-250px + var(--dx))) translateY(50px) rotateY(22deg) rotate(-6deg) scale(.7)}
+.y-st-card.n1{transform:perspective(1400px) translateX(calc(250px + var(--dx))) translateY(50px) rotateY(-22deg) rotate(6deg) scale(.7)}
+.y-stp{padding:10px 10px 14px}
+.y .y-st-arr{top:auto;bottom:6px;width:52px;height:52px}
+.y-st-arr.p{left:calc(50% - 120px)}
+.y-st-arr.n{right:calc(50% - 120px)}
+.y-st-ctl{padding:0 20px;grid-template-columns:minmax(0,1fr) auto;gap:16px}
+.y-st-num b{font-size:48px;line-height:44px}
+.y-st-num small{display:none}
+.y-st-dots{display:none}
+.y-foot-big{font-size:54px}
+.y-foot-top{grid-template-columns:minmax(0,1fr);gap:28px}
+.y-foot{padding:72px 16px 96px}
+.it-hud{gap:10px;top:5vh}
+.it-bar{height:24px;border-width:3px}
+.it-nm small{display:none}
+.it-p{height:26px;font-size:16px;padding:0 7px}
+.it-nm{gap:6px;margin-top:10px;padding:4px 10px 4px 4px;border-radius:12px;border-width:2px;box-shadow:0 3px 0 #101114}
+.it-side.r .it-nm{padding:4px 4px 4px 10px}
+.it-nm b{font-size:18px}
+.it-time{width:60px;height:60px;border-radius:14px;margin-top:-4px}
+.it-time small{display:none}
+.it-time b{font-size:38px;line-height:36px}
+.it-f{height:44vh;bottom:9vh}
+.it-say{padding:6px 12px;border-radius:14px;border-width:2px;box-shadow:0 3px 0 #101114}
+.it-say.q1{right:6%;top:30%}.it-say.l1{left:6%;top:44%}.it-say.q2{right:8%;top:20%}
+.it-f.l{left:-6vw}.it-f.r{right:-6vw}
+.it-burst{width:84vw}
+.it-cap em{display:none}
+.y .it-skip{top:auto;bottom:20px;right:16px}
+}
+@media (prefers-reduced-motion:reduce){.y-site *,.it *{animation:none !important;transition:none !important}.y-track,.y-st-trk{transform:none}}
+</style>
+</head>
+<body>
+<template id="dc-template" data-props='{"view":{"editor":"enum","options":["none","missions","quiz"],"default":"none"},"intro":{"editor":"enum","options":["auto","always","off"],"default":"auto"},"$preview":{"width":1440,"height":4600}}'>
+<div class="bl-app y" style="background:#FFE000;color:#101114">
+
+<sc-if value="{{ intro }}" hint-placeholder-val="{{ false }}">
+<div class="it" role="presentation">
+<div class="it-stage">
+<svg class="it-std" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1600" height="900" fill="#FFE000"></rect>
+<path class="it-fill" d="M51.3,568.5 L134.5,575.1 L-1040,900 L-1270,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M134.5,575.1 L217.7,580.9 L-810,900 L-1040,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M217.7,580.9 L300.9,586.0 L-580,900 L-810,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M300.9,586.0 L384.0,590.3 L-350,900 L-580,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M384.0,590.3 L467.2,593.8 L-120,900 L-350,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M467.2,593.8 L550.4,596.5 L110,900 L-120,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M550.4,596.5 L633.6,598.4 L340,900 L110,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M633.6,598.4 L716.8,599.6 L570,900 L340,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M716.8,599.6 L800.0,600.0 L800,900 L570,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M800.0,600.0 L883.2,599.6 L1030,900 L800,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M883.2,599.6 L966.4,598.4 L1260,900 L1030,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M966.4,598.4 L1049.6,596.5 L1490,900 L1260,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M1049.6,596.5 L1132.8,593.8 L1720,900 L1490,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M1132.8,593.8 L1216.0,590.3 L1950,900 L1720,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M1216.0,590.3 L1299.1,586.0 L2180,900 L1950,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M1299.1,586.0 L1382.3,580.9 L2410,900 L2180,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M1382.3,580.9 L1465.5,575.1 L2640,900 L2410,900 Z" fill="#FFD000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M1465.5,575.1 L1548.7,568.5 L2870,900 L2640,900 Z" fill="#FFE000" style="animation-delay:1.15s"></path>
+<path class="it-fill" d="M-120,552.4 Q800,647.6 1720,552.4 L1720,373.6 Q800,770.4 -120,373.6 Z" fill="#FFB01E" style="animation-delay:1.2s"></path>
+<path class="it-fill" d="M-120,552.4 Q800,647.6 1720,552.4 L1720,533.4 Q800,636.6 -120,533.4 Z" fill="#101114" style="animation-delay:1.22s"></path>
+<path class="it-fill" d="M-120,373.6 Q800,770.4 1720,373.6 L1720,171.3 Q800,734.7 -120,171.3 Z" fill="#FFC21A" style="animation-delay:1.25s"></path>
+<path class="it-fill" d="M-120,161.3 Q800,732.7 1720,161.3 L1720,161.5 Q800,698.5 -120,161.5 Z" fill="#FF9A1F" style="animation-delay:1.3s"></path>
+<path class="it-fill" d="M-120,152.9 Q800,695.1 1720,152.9 L1720,-149.0 Q800,655.0 -120,-149.0 Z" fill="#FFB01E" style="animation-delay:1.35s"></path>
+<path class="it-fill" d="M-120,-222.4 Q800,650.4 1720,-222.4 L1720,-253.0 Q800,641.0 -120,-253.0 Z" fill="#101114" style="animation-delay:1.45s"></path>
+<path class="it-ln" d="M-120,373.6 Q800,770.4 1720,373.6" pathLength="1" style="stroke-width:2.2;animation-delay:0.15s"></path>
+<path class="it-ln" d="M-120,344.7 Q800,765.3 1720,344.7" pathLength="1" style="stroke-width:1.3;animation-delay:0.20s"></path>
+<path class="it-ln" d="M-120,315.8 Q800,760.2 1720,315.8" pathLength="1" style="stroke-width:1.3;animation-delay:0.25s"></path>
+<path class="it-ln" d="M-120,286.9 Q800,755.1 1720,286.9" pathLength="1" style="stroke-width:1.3;animation-delay:0.30s"></path>
+<path class="it-ln" d="M-120,258.0 Q800,750.0 1720,258.0" pathLength="1" style="stroke-width:1.3;animation-delay:0.35s"></path>
+<path class="it-ln" d="M-120,229.1 Q800,744.9 1720,229.1" pathLength="1" style="stroke-width:1.3;animation-delay:0.40s"></path>
+<path class="it-ln" d="M-120,200.2 Q800,739.8 1720,200.2" pathLength="1" style="stroke-width:1.3;animation-delay:0.45s"></path>
+<path class="it-ln" d="M-120,171.3 Q800,734.7 1720,171.3" pathLength="1" style="stroke-width:2.2;animation-delay:0.50s"></path>
+<path class="it-ln" d="M-120,152.9 Q800,695.1 1720,152.9" pathLength="1" style="stroke-width:2.2;animation-delay:0.45s"></path>
+<path class="it-ln" d="M-120,119.3 Q800,690.7 1720,119.3" pathLength="1" style="stroke-width:1.3;animation-delay:0.49s"></path>
+<path class="it-ln" d="M-120,85.8 Q800,686.2 1720,85.8" pathLength="1" style="stroke-width:1.3;animation-delay:0.54s"></path>
+<path class="it-ln" d="M-120,52.2 Q800,681.8 1720,52.2" pathLength="1" style="stroke-width:1.3;animation-delay:0.58s"></path>
+<path class="it-ln" d="M-120,18.7 Q800,677.3 1720,18.7" pathLength="1" style="stroke-width:1.3;animation-delay:0.63s"></path>
+<path class="it-ln" d="M-120,-14.8 Q800,672.8 1720,-14.8" pathLength="1" style="stroke-width:1.3;animation-delay:0.68s"></path>
+<path class="it-ln" d="M-120,-48.4 Q800,668.4 1720,-48.4" pathLength="1" style="stroke-width:1.3;animation-delay:0.72s"></path>
+<path class="it-ln" d="M-120,-81.9 Q800,663.9 1720,-81.9" pathLength="1" style="stroke-width:1.3;animation-delay:0.77s"></path>
+<path class="it-ln" d="M-120,-115.5 Q800,659.5 1720,-115.5" pathLength="1" style="stroke-width:1.3;animation-delay:0.81s"></path>
+<path class="it-ln" d="M-120,-149.0 Q800,655.0 1720,-149.0" pathLength="1" style="stroke-width:2.2;animation-delay:0.85s"></path>
+<path class="it-ln" d="M-120,-222.4 Q800,650.4 1720,-222.4" pathLength="1" style="stroke-width:2.6;animation-delay:0.85s"></path>
+<path class="it-ln" d="M-120,-253.0 Q800,641.0 1720,-253.0" pathLength="1" style="stroke-width:2.6;animation-delay:0.93s"></path>
+<path class="it-ln" d="M-40.0,406.6 L-107.2,179.1" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M-107.2,160.4 L-197.9,-220.0" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M-237.8,-341.4 L-237.8,-258.6" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M140.0,469.9 L87.2,283.9" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M87.2,261.3 L15.9,-39.0" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M-15.4,-128.9 L-15.4,-62.9" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M320.0,518.0 L281.6,363.6" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M281.6,337.9 L229.8,98.5" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M207.0,32.7 L207.0,85.9" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M480.0,548.0 L454.4,413.2" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M454.4,385.7 L419.8,184.4" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M404.6,133.4 L404.6,178.8" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M640.0,566.0 L627.2,443.1" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M627.2,414.4 L609.9,235.8" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M602.3,193.9 L602.3,234.4" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M800.0,572.0 L800.0,453.0" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M800.0,424.0 L800.0,253.0" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M800.0,214.0 L800.0,253.0" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M960.0,566.0 L972.8,443.1" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M972.8,414.4 L990.1,235.8" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M997.7,193.9 L997.7,234.4" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M1120.0,548.0 L1145.6,413.2" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M1145.6,385.7 L1180.2,184.4" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M1195.4,133.4 L1195.4,178.8" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M1280.0,518.0 L1318.4,363.6" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M1318.4,337.9 L1370.2,98.5" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M1393.0,32.7 L1393.0,85.9" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M1460.0,469.9 L1512.8,283.9" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M1512.8,261.3 L1584.1,-39.0" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M1615.4,-128.9 L1615.4,-62.9" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M1640.0,406.6 L1707.2,179.1" pathLength="1" style="stroke-width:1.6;animation-delay:0.95s"></path>
+<path class="it-ln" d="M1707.2,160.4 L1797.9,-220.0" pathLength="1" style="stroke-width:1.6;animation-delay:1.02s"></path>
+<path class="it-ln" d="M1837.8,-341.4 L1837.8,-258.6" pathLength="1" style="stroke-width:1.4;animation-delay:1.1s"></path>
+<path class="it-ln" d="M196.0,474.3 L196.0,409.6 L264.0,408.6 L264.0,473.3" pathLength="1" style="stroke-width:1.8;animation-delay:1.05s"></path>
+<path class="it-ln" d="M526.0,540.7 L526.0,487.3 L594.0,486.3 L594.0,539.7" pathLength="1" style="stroke-width:1.8;animation-delay:1.05s"></path>
+<path class="it-ln" d="M1006.0,540.7 L1006.0,487.3 L1074.0,486.3 L1074.0,539.7" pathLength="1" style="stroke-width:1.8;animation-delay:1.05s"></path>
+<path class="it-ln" d="M1336.0,474.3 L1336.0,409.6 L1404.0,408.6 L1404.0,473.3" pathLength="1" style="stroke-width:1.8;animation-delay:1.05s"></path>
+<path class="it-pl" d="M-120,552.4 Q800,647.6 1720,552.4" pathLength="1" style="animation-delay:0.55s"></path>
+<path class="it-pl" d="M800,600 L800,900" pathLength="1" style="animation-delay:0.75s"></path>
+<ellipse class="it-pl" cx="800" cy="712" rx="250" ry="66" pathLength="1" style="animation-delay:0.85s"></ellipse>
+<path class="it-pl" d="M40,580 L40,536 L140,532 L140,576 M40,536 L58,548 L150,543 L140,532" pathLength="1" style="animation-delay:1.0s"></path>
+<path class="it-pl" d="M1560,580 L1560,536 L1460,532 L1460,576 M1560,536 L1542,548 L1450,543 L1460,532" pathLength="1" style="animation-delay:1.0s"></path>
+</svg>
+<div class="it-vig"></div>
+<div class="y-grain"></div>
+<div class="it-speed" aria-hidden="true"></div>
+<div class="it-hud" aria-hidden="true">
+<div class="it-side l"><div class="it-bar"><i></i></div><div class="it-nm"><span class="it-p">P1</span><b>阿碌</b><small>英超同学会</small></div></div>
+<div class="it-time"><small>TIME</small><b>90</b></div>
+<div class="it-side r"><div class="it-bar"><i></i></div><div class="it-nm"><small>英超同学会</small><b>阿柒</b><span class="it-p">P2</span></div></div>
+</div>
+<div class="it-f l"><div class="it-f-sh"></div><img class="p1" src="assets/img/fight-left.webp" alt="阿碌"><img class="p2" src="assets/img/duel-lu.webp" alt=""><span class="it-puff"></span></div>
+<div class="it-f r"><div class="it-f-sh"></div><img class="p1" src="assets/img/fight-right.webp" alt="阿柒"><img class="p2" src="assets/img/duel-qi.webp" alt=""><span class="it-puff"></span></div>
+<span class="it-say q1" aria-hidden="true">看招！</span>
+<span class="it-say l1" aria-hidden="true">嘿！</span>
+<span class="it-say q2" aria-hidden="true">哎哟～</span>
+<div class="it-pow" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="98,50 72,60 84,84 60,72 50,98 40,72 16,84 28,60 2,50 28,40 16,16 40,28 50,2 60,28 84,16 72,40" fill="#FFE000" stroke="#101114" stroke-width="3" stroke-linejoin="round"></polygon></svg><b>啪！</b></div>
+<div class="it-ping" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 2 C54 38 62 46 98 50 C62 54 54 62 50 98 C46 62 38 54 2 50 C38 46 46 38 50 2Z" fill="#FFFFFF" stroke="#101114" stroke-width="4" stroke-linejoin="round"></path></svg></div>
+<div class="it-burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="99.0,50.0 85.5,56.3 96.0,66.8 81.2,68.0 87.5,81.5 73.1,77.6 74.5,92.4 62.3,83.8 58.5,98.3 50.0,86.0 41.5,98.3 37.7,83.8 25.5,92.4 26.9,77.6 12.5,81.5 18.8,68.0 4.0,66.8 14.5,56.3 1.0,50.0 14.5,43.7 4.0,33.2 18.8,32.0 12.5,18.5 26.9,22.4 25.5,7.6 37.7,16.2 41.5,1.7 50.0,14.0 58.5,1.7 62.3,16.2 74.5,7.6 73.1,22.4 87.5,18.5 81.2,32.0 96.0,33.2 85.5,43.7" fill="#E31B23" stroke="#101114" stroke-width="1.6" stroke-linejoin="round"></polygon><polygon points="89.4,56.9 78.2,60.3 84.6,70.0 73.0,69.3 75.7,80.6 65.0,76.0 63.7,87.6 55.2,79.5 50.0,90.0 44.8,79.5 36.3,87.6 35.0,76.0 24.3,80.6 27.0,69.3 15.4,70.0 21.8,60.3 10.6,56.9 20.0,50.0 10.6,43.1 21.8,39.7 15.4,30.0 27.0,30.7 24.3,19.4 35.0,24.0 36.3,12.4 44.8,20.5 50.0,10.0 55.2,20.5 63.7,12.4 65.0,24.0 75.7,19.4 73.0,30.7 84.6,30.0 78.2,39.7 89.4,43.1 80.0,50.0" fill="#FFE000"></polygon></svg></div>
+<div class="it-vs" aria-hidden="true"><span class="it-vs-bg"></span><span class="it-v">V</span><span class="it-s">S</span></div>
+<div class="it-ko" aria-hidden="true"><b>KICK OFF!</b><span>开球！</span></div>
+<div class="it-cap"><span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span><span class="x">×</span><img class="e" src="assets/img/epl-classmate-logo.png" alt="英超同学会"><em>Matchday 15</em></div>
+<div class="it-flash"></div>
+</div>
+<button class="it-skip" onClick="{{ skipIntro }}">跳过动画</button>
+</div>
+</sc-if>
+
+<div class="{{ siteCls }}">
+
+<header class="bl-top">
+<div class="bl-top-in">
+<a class="bl-lock" href="index.html" aria-label="Ball-lah × 英超同学会 首页">
+<span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
+<span class="bl-lock-x">×</span>
+<img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
+</a>
+<nav class="bl-nav" aria-label="主导航">
+<a class="on" href="index.html" aria-current="page">首页</a>
+<a href="community.html">球迷区</a>
+<a href="predictions.html">预测</a>
+<a href="leaderboard.html">排行榜</a>
+<a href="profile.html">我的</a>
+</nav>
+<div class="bl-top-r">
+<div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16" style="color:#FFE000" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
+<button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ openNotice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
+<a class="bl-me" href="profile.html" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:700">阿凯</span></a>
+</div>
+</div>
+</header>
+
+<main>
+<section class="y-hero" aria-label="英超同学会 開波啦" onPointerMove="{{ heroMove }}" onPointerLeave="{{ heroLeave }}">
+<div class="y-hills" aria-hidden="true">
+<svg viewBox="0 0 1440 560" preserveAspectRatio="none"><defs>
+<linearGradient id="yh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEC5C"></stop><stop offset="1" stop-color="#FFE000"></stop></linearGradient>
+<linearGradient id="yh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD91A"></stop><stop offset="1" stop-color="#FFC800"></stop></linearGradient>
+<linearGradient id="yh3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC21A"></stop><stop offset="1" stop-color="#FFB414"></stop></linearGradient>
+<linearGradient id="yh4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB01E"></stop><stop offset="1" stop-color="#FFA21C"></stop></linearGradient>
+<linearGradient id="yh5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A1F"></stop><stop offset="1" stop-color="#FF8C1A"></stop></linearGradient>
+</defs>
+<path d="M0,118 C230,56 430,38 650,96 C870,154 1090,66 1440,52 L1440,560 L0,560 Z" fill="url(#yh1)"></path>
+<path d="M0,236 C210,172 410,152 630,210 C850,268 1100,172 1440,184 L1440,560 L0,560 Z" fill="url(#yh2)"></path>
+<path d="M0,338 C260,276 520,292 720,330 C920,368 1180,288 1440,306 L1440,560 L0,560 Z" fill="url(#yh3)"></path>
+<path d="M0,420 C300,380 560,396 760,416 C980,438 1220,392 1440,404 L1440,560 L0,560 Z" fill="url(#yh4)"></path>
+<path d="M0,486 C320,460 600,472 780,482 C1000,494 1240,466 1440,472 L1440,560 L0,560 Z" fill="url(#yh5)"></path>
+<path d="M560,560 A160,64 0 0 1 880,560" fill="none" stroke="#FFF7CC" stroke-width="4" stroke-opacity=".7"></path>
+</svg>
+<div class="y-grain"></div>
+</div>
+<div class="y-ip l">
+<div class="y-ip-lean">
+<div class="y-ip-sh"></div>
+<div class="y-ip-bob"><button class="y-ip-btn {{ jLCls }}" aria-label="戳一下阿碌" onClick="{{ pokeL }}"><img src="assets/img/char-left.webp" alt="阿碌" draggable="false"></button></div>
+<sc-if value="{{ sayL }}" hint-placeholder-val="{{ false }}"><span class="y-say {{ sayLCls }}" role="status">{{ sayL }}</span></sc-if>
+<sc-if value="{{ hint }}" hint-placeholder-val="{{ true }}"><span class="y-poke" aria-hidden="true">戳我！</span></sc-if>
+</div>
+</div>
+<div class="y-ip r">
+<div class="y-ip-lean">
+<div class="y-ip-sh"></div>
+<div class="y-ip-bob"><button class="y-ip-btn {{ jRCls }}" aria-label="戳一下阿柒" onClick="{{ pokeR }}"><img src="assets/img/char-right.webp" alt="阿柒" draggable="false"></button></div>
+<sc-if value="{{ sayR }}" hint-placeholder-val="{{ false }}"><span class="y-say {{ sayRCls }}" role="status">{{ sayR }}</span></sc-if>
+<sc-if value="{{ hint }}" hint-placeholder-val="{{ true }}"><span class="y-poke" aria-hidden="true">也戳我！</span></sc-if>
+</div>
+</div>
+<span class="y-tag l">阿碌<small>学长</small></span>
+<span class="y-tag r">阿柒<small>学长</small></span>
+<div class="y-hero-in">
+<h1 class="y-ttl"><span class="y-ttl-s">英超同学会</span><span class="y-ttl-b"><span class="y-3d"><span class="y-l x" aria-hidden="true" style="--k:14;--ca:#E87500;--cb:#36040A"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:13;--ca:#FF8E00;--cb:#65090E"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:12;--ca:#FF9100;--cb:#6C0A0F"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:11;--ca:#FF9500;--cb:#730B10"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:10;--ca:#FF9800;--cb:#7A0C12"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:9;--ca:#FF9C00;--cb:#810D13"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:8;--ca:#FF9F00;--cb:#880E14"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:7;--ca:#FFA300;--cb:#8E0E15"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:6;--ca:#FFA600;--cb:#950F16"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:5;--ca:#FFAA00;--cb:#9C1017"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:4;--ca:#FFAD00;--cb:#A31119"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:3;--ca:#FFB100;--cb:#AA121A"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:2;--ca:#FFB400;--cb:#B1131B"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:1;--ca:#FFB800;--cb:#B8141C"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l f"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span></span></span></h1>
+<div class="y-cta">
+<button class="y-pill k" onClick="{{ openQuiz }}">{{ heroQuizLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+<a class="y-pill w" href="community.html">进入球迷区</a>
+</div>
+</div>
+<button class="y-replay" onClick="{{ replayIntro }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>重播开场</button>
+</section>
+
+<section class="y-match" aria-label="本周焦点课题">
+<span class="y-stk">本周焦点课题</span>
+<span class="y-stk2">Premier League · MW15</span>
+<div class="y-m-grid">
+<div class="y-team"><span class="y-logo"><img src="assets/logos/MUN.webp" alt="曼联队徽"></span><div><b>曼联</b><small>主场 · 联赛第 6</small></div></div>
+<div class="y-m-mid"><span class="vs">VS</span><span class="t">00:30</span><span class="d">12月7日 周日 · 老特拉福德</span></div>
+<div class="y-team r"><span class="y-logo"><img src="assets/logos/LIV.webp" alt="利物浦队徽"></span><div><b>利物浦</b><small>客场 · 联赛第 2</small></div></div>
+</div>
+<div class="y-m-bot">
+<div class="y-cd" role="timer" aria-label="预测截止倒计时"><span>预测截止倒计时</span><b>{{ cd }}</b></div>
+<div class="y-split" role="img" aria-label="球迷预测：曼联胜 46%，平局 22%，利物浦胜 32%">
+<div class="y-split-h"><span>12,408 位球迷怎么看</span><span>球迷预测比例，不是赔率</span></div>
+<div class="y-split-bar"><i style="width:46%;background:#FFE000"></i><i style="width:22%;background:#F5F5F5"></i><i style="width:32%;background:#E31B23"></i></div>
+<div class="y-split-l"><span>曼联胜<b style="color:#FFE000">46%</b></span><span>平<b>22%</b></span><span>利物浦胜<b style="color:#FF777D">32%</b></span></div>
+</div>
+<div class="y-cta" style="margin-top:0">
+<a class="y-pill y" href="match.html">立即预测</a>
+<a class="y-pill o" href="match.html">比赛详情</a>
+</div>
+</div>
+</section>
+
+<div class="y-sec">
+<div><div class="y-sh"><small>This week on</small><b>Matchday</b></div><p class="y-sh-zh">本周比赛日 · 赛程、学长考考你、每周功课和排行榜</p></div>
+<svg class="y-squig" viewBox="0 0 120 22" aria-hidden="true" style="margin:0 0 12px"><path d="M4 11 L14 3 L24 19 L34 3 L44 19 L54 3 L64 19 L74 3 L84 19 L94 3 L104 19 L116 9"></path></svg>
+</div>
+
+<div class="y-bento">
+
+<article class="y-card r ga-off" aria-label="学长考考你">
+<div class="y-card-h">
+<div style="display:flex;align-items:center;gap:12px"><span class="y-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><div><div class="y-kick" style="opacity:.9">Official challenge</div><h3 class="y-h3" style="font-size:19px;line-height:26px">学长考考你</h3></div></div>
+<span class="y-cat" style="background:#FFFFFF;color:#E31B23;transform:rotate(4deg)">{{ offStatus }}</span>
+</div>
+<p class="y-offq">本轮英超，哪支球队会取得最多进球？</p>
+<div class="y-opts" role="radiogroup" aria-label="选项">
+<sc-for list="{{ offOpts }}" as="o" hint-placeholder-count="4">
+<button class="y-opt {{ o.cls }}" role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}"><span class="y-opt-fill" style="width: {{ o.fill }}"></span><sc-if value="{{ o.logo }}" hint-placeholder-val="{{ true }}"><img class="y-opt-logo" src="{{ o.logo }}" alt=""></sc-if><sc-if value="{{ o.noLogo }}" hint-placeholder-val="{{ false }}"><i class="y-opt-etc">{{ o.badge }}</i></sc-if><span class="nm"><b>{{ o.name }}</b><small>{{ o.sub }}</small></span><sc-if value="{{ showPct }}" hint-placeholder-val="{{ false }}"><span class="pct">{{ o.pct }}%</span></sc-if><sc-if value="{{ o.sel }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button>
+</sc-for>
+</div>
+<div class="y-offtip"><img src="assets/img/char-right.webp" alt=""><p><b>阿柒学长：</b>曼城近 3 场场均 3 球，阿森纳主场也很猛，这题别想太多～</p></div>
+<div class="y-offfoot">
+<p class="y-meta-w">截止 周日 00:15 · {{ offCount }} 人已参与<br>答对 +30 积分（演示规则）</p>
+<sc-if value="{{ offOpen }}" hint-placeholder-val="{{ true }}"><button class="y-pill w {{ offBtnCls }}" disabled="{{ offNoPick }}" onClick="{{ submitOff }}">{{ offBtnLabel }}</button></sc-if>
+<sc-if value="{{ offSubmitted }}" hint-placeholder-val="{{ false }}"><div class="y-offdone"><span>✓ 已提交，截止前可修改</span><button class="y-pill sm w" onClick="{{ editOff }}">修改</button></div></sc-if>
+</div>
+</article>
+
+<article class="y-card w ga-fx" aria-label="近期赛程">
+<div class="y-card-h"><div><div class="y-kick">Fixtures</div><h3 class="y-h3">近期赛程</h3></div><a class="y-link" href="predictions.html">全部赛程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+<div class="y-tabs" role="tablist" aria-label="赛事筛选"><sc-for list="{{ comps }}" as="c" hint-placeholder-count="7"><button class="{{ c.cls }}" role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div>
+<sc-for list="{{ fx }}" as="f" hint-placeholder-count="5">
+<a class="y-fx" href="predictions.html" aria-label="{{ f.aria }}">
+<span class="y-fx-time"><b>{{ f.time }}</b><small>{{ f.day }}</small></span>
+<span class="y-fx-t h"><span>{{ f.hn }}</span><sc-if value="{{ f.hl }}" hint-placeholder-val="{{ true }}"><img class="y-fx-logo" src="{{ f.hl }}" alt=""></sc-if><sc-if value="{{ f.noHl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest xs" style="border-color: {{ f.hc }}">{{ f.h }}</span></sc-if></span>
+<span class="y-fx-vs">VS</span>
+<span class="y-fx-t"><sc-if value="{{ f.al }}" hint-placeholder-val="{{ true }}"><img class="y-fx-logo" src="{{ f.al }}" alt=""></sc-if><sc-if value="{{ f.noAl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest xs" style="border-color: {{ f.ac }}">{{ f.a }}</span></sc-if><span>{{ f.an }}</span></span>
+<sc-if value="{{ f.isOpen }}" hint-placeholder-val="{{ true }}"><span class="y-fx-st go"><span class="tx">去预测</span>→</span></sc-if>
+<sc-if value="{{ f.isDone }}" hint-placeholder-val="{{ false }}"><span class="y-fx-st done"><span class="tx">已预测</span>{{ f.mine }}</span></sc-if>
+<sc-if value="{{ f.isLive }}" hint-placeholder-val="{{ false }}"><span class="y-fx-st live"><i></i>LIVE</span></sc-if>
+</a>
+</sc-for>
+<sc-if value="{{ fxEmpty }}" hint-placeholder-val="{{ false }}"><p class="bl-zh" style="text-align:center;padding:40px 0;font-weight:700">这个联赛本周暂无比赛，换个联赛看看</p></sc-if>
+</div>
+</article>
+
+<article class="y-card k ga-ms" aria-label="每周功课">
+<div class="y-card-h"><div><div class="y-kick">Weekly homework</div><h3 class="y-h3">每周功课</h3></div><span class="y-cat k">剩 1 天</span></div>
+<div><div class="y-big">{{ misDone }}<em> / 4</em></div><p class="bl-zh" style="font-size:14px;color:#A1A1AA;margin-top:6px">本周可得 <b style="color:#FFE000">80</b> 积分 · 已获得 {{ misPts }}</p></div>
+<ol class="y-steps">
+<sc-for list="{{ missions }}" as="m" hint-placeholder-count="4">
+<li class="y-step {{ m.stepCls }}"><span class="st"><sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-label="已完成" role="img"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span class="nm">{{ m.short }}</span><span class="pg">{{ m.prog }}</span></li>
+</sc-for>
+</ol>
+<button class="y-pill y" style="margin-top:auto;box-shadow:none" onClick="{{ openMissions }}">查看功课</button>
+</article>
+
+<article class="y-card w ga-lb" aria-label="预测排行榜 Top 10">
+<div class="y-card-h"><div><div class="y-kick">Top 10 · December</div><h3 class="y-h3">预测排行榜</h3></div>
+<div class="y-seg" role="tablist" aria-label="榜单类别"><button class="{{ lbStreakCls }}" role="tab" aria-selected="{{ lbIsStreak }}" onClick="{{ setStreak }}">连胜</button><button class="{{ lbAccCls }}" role="tab" aria-selected="{{ lbIsAcc }}" onClick="{{ setAcc }}">胜率</button></div></div>
+<div class="y-lb">
+<div><sc-for list="{{ lbA }}" as="u" hint-placeholder-count="5"><div class="y-lb-row"><span class="y-rk {{ u.rankCls }}">{{ u.rank }}</span><span class="bl-av sm {{ u.avc }}">{{ u.ini }}</span><span class="y-lb-n">{{ u.name }}</span><span class="y-lb-v">{{ u.val }}<small>{{ u.unit }}</small></span></div></sc-for></div>
+<div><sc-for list="{{ lbB }}" as="u" hint-placeholder-count="5"><div class="y-lb-row"><span class="y-rk {{ u.rankCls }}">{{ u.rank }}</span><span class="bl-av sm {{ u.avc }}">{{ u.ini }}</span><span class="y-lb-n">{{ u.name }}</span><span class="y-lb-v">{{ u.val }}<small>{{ u.unit }}</small></span></div></sc-for></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<div class="y-lb-me" style="flex:1;min-width:240px"><span class="y-rk" style="width:auto;color:#101114">#128</span><span class="bl-av sm av5">凯</span><span class="y-lb-n">阿凯（我）</span><span class="y-lb-v">{{ meVal }}<small>{{ meUnit }}</small></span></div>
+<a class="y-link" href="leaderboard.html">完整排行榜<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+</article>
+
+<a class="y-card o ga-hub" href="team.html" style="text-decoration:none" aria-label="球队社群">
+<div><div class="y-kick">Club communities</div><h3 class="y-h3">36 个球队社群</h3></div>
+<div class="y-bub" aria-hidden="true">
+<span style="left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;z-index:2"><img src="assets/logos/MUN.webp" alt=""></span>
+<span style="left:6%;top:4%;width:60px;height:60px"><img src="assets/logos/ARS.webp" alt=""></span>
+<span style="right:4%;top:0;width:64px;height:64px"><img src="assets/logos/LIV.webp" alt=""></span>
+<span style="left:2%;bottom:0;width:56px;height:56px"><img src="assets/logos/MCI.webp" alt=""></span>
+<span style="right:8%;bottom:2%;width:58px;height:58px"><img src="assets/logos/CHE.webp" alt=""></span>
+</div>
+<span class="y-link">加入你的主队<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+</a>
+
+</div>
+
+<div class="y-tapes" aria-hidden="true">
+<div class="y-tape a"><div class="y-track"><span>英超 <i></i> Premier League <i></i> 西甲 <i></i> LaLiga <i></i> 德甲 <i></i> Bundesliga <i></i> 意甲 <i></i> Serie A <i></i> 法甲 <i></i> Ligue 1 <i></i> 欧冠 <i></i> Champions League <i></i></span><span>英超 <i></i> Premier League <i></i> 西甲 <i></i> LaLiga <i></i> 德甲 <i></i> Bundesliga <i></i> 意甲 <i></i> Serie A <i></i> 法甲 <i></i> Ligue 1 <i></i> 欧冠 <i></i> Champions League <i></i></span></div></div>
+<div class="y-tape b"><div class="y-track"><span>预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i> 预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i></span><span>预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i> 预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i></span></div></div>
+</div>
+
+<section class="y-stands" aria-label="From the Stands 球迷区精选" aria-roledescription="carousel" style="background-color: {{ stBg }}; color: {{ stInk }}; --mq: {{ stMq }}">
+<div class="y-st-bg" aria-hidden="true">
+<div class="y-st-mq a" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
+<div class="y-st-mq b" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
+</div>
+<div class="y-st-head">
+<div><div class="y-sh"><small>From the</small><b>Stands</b></div><p class="y-sh-zh">球迷区精选 · 左右滑动，看看大家在聊什么</p></div>
+<a class="y-pill w y-st-pill" href="community.html" style="margin-bottom:8px">进入球迷区<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+<div class="y-st-stage {{ stDragCls }}" tabindex="0" aria-label="球迷帖子轮播，可左右滑动或用方向键切换" onPointerDown="{{ stDown }}" onPointerMove="{{ stMove }}" onPointerUp="{{ stUp }}" onPointerCancel="{{ stUp }}" onKeyDown="{{ stKey }}">
+<sc-for list="{{ posts }}" as="p" hint-placeholder-count="8">
+<div class="y-st-card {{ p.pos }}" role="group" aria-roledescription="slide" aria-label="{{ p.aria }}" aria-hidden="{{ p.hidden }}" onClick="{{ p.go }}">
+<div class="y-stp">
+<sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ true }}"><div class="y-pic pic-img"><img src="{{ p.img }}" alt="{{ p.imgAlt }}" style="object-position: {{ p.imgPos }}" draggable="false"></div></sc-if>
+<sc-if value="{{ p.isPh }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-ph" style="background: {{ p.phBg }}"><div class="y-grain"></div><em>球迷照片占位</em></div></sc-if>
+<sc-if value="{{ p.isSc }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-sc"><div class="pv-sc"><sc-if value="{{ p.hl }}" hint-placeholder-val="{{ true }}"><img class="pv-logo" src="{{ p.hl }}" alt="{{ p.h }}"></sc-if><sc-if value="{{ p.noHl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest" style="border-color: {{ p.hc }}">{{ p.h }}</span></sc-if><b>{{ p.score }}</b><sc-if value="{{ p.al }}" hint-placeholder-val="{{ true }}"><img class="pv-logo" src="{{ p.al }}" alt="{{ p.a }}"></sc-if><sc-if value="{{ p.noAl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest" style="border-color: {{ p.ac }}">{{ p.a }}</span></sc-if></div><span class="pv-cap">{{ p.scCap }}</span></div></sc-if>
+<sc-if value="{{ p.isRank }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-y"><span class="pv-rank">#3</span><div class="pv-rank-s"><span>连胜<b>9</b></span><span>胜率<b>74%</b></span></div></div></sc-if>
+<sc-if value="{{ p.isTopic }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-r"><span class="pv-topic">#本轮最大冷门#</span><span class="bl-zh" style="font-size:14px;font-weight:700;opacity:.9">2,451 位球迷参与讨论</span></div></sc-if>
+<sc-if value="{{ p.isQ }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-c"><span class="pv-q" aria-hidden="true">“</span><p class="pv-qt">{{ p.quote }}</p></div></sc-if>
+<div class="y-cap">
+<div class="y-who"><sc-if value="{{ p.isOrg }}" hint-placeholder-val="{{ false }}"><span class="bl-av" style="background:#101114"><img src="assets/img/epl-classmate-badge.png" alt=""></span></sc-if><sc-if value="{{ p.notOrg }}" hint-placeholder-val="{{ true }}"><span class="bl-av {{ p.avc }}">{{ p.ini }}</span></sc-if><b>{{ p.name }}</b><sc-if value="{{ p.club }}" hint-placeholder-val="{{ true }}"><span class="cl"><sc-if value="{{ p.clubLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ p.clubLogo }}" alt=""></sc-if><sc-if value="{{ p.noClubLogo }}" hint-placeholder-val="{{ false }}"><i style="background: {{ p.clubC }}"></i></sc-if>{{ p.club }}</span></sc-if><span class="tm">{{ p.time }}</span></div>
+<span class="y-cat {{ p.catCls }}">{{ p.cat }}</span>
+<p class="y-ptxt">{{ p.text }}</p>
+<div class="y-pmeta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{{ p.likes }}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>{{ p.cmts }}</span><sc-if value="{{ p.boost }}" hint-placeholder-val="{{ false }}"><span class="bo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>助力 {{ p.boost }}</span></sc-if><sc-if value="{{ p.share }}" hint-placeholder-val="{{ true }}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>{{ p.share }}</span></sc-if></div>
+</div>
+</div>
+</div>
+</sc-for>
+<button class="y-st-arr p" aria-label="上一条帖子" onClick="{{ stPrev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button class="y-st-arr n" aria-label="下一条帖子" onClick="{{ stNext }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div class="y-st-ctl">
+<div class="y-st-num" aria-live="polite"><b>{{ stNo }}</b><span>/ 08</span><small>{{ stLabel }}</small></div>
+<div class="y-st-dots" role="tablist" aria-label="选择帖子"><sc-for list="{{ stDots }}" as="d" hint-placeholder-count="8"><button class="y-st-dot {{ d.cls }}" role="tab" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"></button></sc-for></div>
+<a class="y-pill w y-st-go y-st-pill" href="post.html">查看这条帖子<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+</section>
+</main>
+
+<footer class="y-foot">
+<div class="y-foot-in">
+<div class="y-foot-top">
+<div class="y-foot-l">
+<div class="y-foot-big">英超同学会<br><em>開波啦！</em></div>
+<p class="bl-zh" style="font-size:18px;line-height:28px;font-weight:700">足球不止于90分钟。<span style="color:#A1A1AA;font-weight:500">Ball-lah × 英超同学会</span></p>
+</div>
+<div class="y-foot-r">
+<p class="y-ig-h">Follow us</p>
+<div class="y-soc">
+<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+<div class="y-soc-card"><span class="y-ig-av w"><img src="assets/img/ball-lah-mark.png" alt=""></span><span class="y-soc-t"><b>開波啦</b><small>@ball_lah</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/ball_lah/" target="_blank" rel="noopener" aria-label="開波啦 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/footballlah" target="_blank" rel="noopener" aria-label="開波啦 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+</div>
+</div>
+</div>
+<div class="y-foot-row">
+<nav class="y-foot-links" aria-label="页脚导航"><a href="index.html">首页</a><a href="community.html">球迷区</a><a href="predictions.html">预测</a><a href="leaderboard.html">排行榜</a><a href="profile.html">我的</a></nav>
+<p class="bl-cap bl-zh" style="color:#A1A1AA">免费参与 · 无投注、无赔率、无现金奖励 · 原型演示数据</p>
+</div>
+</div>
+</footer>
+
+<nav class="bl-bnav" aria-label="底部导航">
+<a class="on" href="index.html" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="community.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="mid-a" href="predictions.html"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
+<a href="leaderboard.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="profile.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+</nav>
+
+<sc-if value="{{ missionsOpen }}" hint-placeholder-val="{{ false }}">
+<div class="bl-modal" role="dialog" aria-modal="true" aria-label="每周功课">
+<button class="bl-backdrop" aria-label="关闭" onClick="{{ closeMissions }}"></button>
+<div class="bl-dialog md" style="border-radius:28px;background:#101114;color:#F5F5F5">
+<div class="bl-dlg-h" style="background:#101114">
+<div class="bl-ch-t"><span class="bl-kicker">Weekly homework · 12.01 – 12.07</span><h2 class="bl-zh-h3">每周功课</h2></div>
+<button class="bl-icon-btn" aria-label="关闭" onClick="{{ closeMissions }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div class="bl-dlg-b bl-stack">
+<div class="bl-in" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px;border-radius:20px">
+<div><div class="bl-zh-label bl-sec">完成进度</div><div class="bl-row" style="gap:4px;align-items:baseline;margin-top:6px"><span class="bl-score bl-y">{{ misDone }}</span><span class="bl-stat bl-sec">/ 4</span></div></div>
+<div><div class="bl-zh-label bl-sec">已获得积分</div><div class="bl-score bl-y" style="margin-top:6px">{{ misPts }}</div></div>
+<div><div class="bl-zh-label bl-sec">剩余时间</div><div class="bl-score" style="margin-top:6px">1<span class="bl-zh bl-sec" style="font-size:15px;font-weight:500"> 天</span></div></div>
+<div style="grid-column:1 / -1"><div class="bl-bar lg"><i style="width: {{ misPct }}"></i></div><p class="bl-cap bl-mut bl-zh" style="margin-top:8px">每周一 00:00（马来西亚时间）重置 · 完成全部 4 项额外 +20 积分</p></div>
+</div>
+<sc-for list="{{ missions }}" as="m" hint-placeholder-count="4">
+<div class="bl-in" style="display:flex;gap:16px;align-items:flex-start;border-radius:18px">
+<div class="bl-grow bl-stack" style="gap:8px">
+<div class="bl-between"><b class="bl-zh" style="font-size:16px">{{ m.title }}</b><span class="bl-tag {{ m.tagCls }}">{{ m.tag }}</span></div>
+<p class="bl-zh bl-sec" style="font-size:14px;line-height:22px">{{ m.desc }}</p>
+<div class="bl-row" style="gap:12px"><div class="bl-bar bl-grow"><i style="width: {{ m.pct }}"></i></div><span class="bl-stat-sm">{{ m.prog }}</span></div>
+</div>
+<div class="bl-stack" style="gap:8px;align-items:flex-end;flex:0 0 auto">
+<span class="bl-stat bl-y">+{{ m.pts }}</span>
+<sc-if value="{{ m.notDone }}" hint-placeholder-val="{{ true }}"><a class="y-pill sm y" style="box-shadow:none" href="{{ m.href }}">去完成</a></sc-if>
+</div>
+</div>
+</sc-for>
+<p class="bl-cap bl-mut bl-zh">功课内容、要求与积分数值均为演示数据，正式规则待主办方确认。</p>
+</div>
+<div class="bl-dlg-f" style="background:#101114"><button class="y-pill y" style="box-shadow:none" onClick="{{ closeMissions }}">知道了</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ quizOpen }}" hint-placeholder-val="{{ false }}">
+<div class="qz" role="dialog" aria-modal="true" aria-label="英超同学会 · 本周课题">
+<button class="qz-bg" aria-label="关闭试卷" onClick="{{ closeQuiz }}"></button>
+<div class="qz-paper">
+<span class="qz-holes" aria-hidden="true"><i></i><i></i><i></i></span>
+<button class="qz-x" aria-label="稍后再写" onClick="{{ closeQuiz }}">×</button>
+<span class="qz-seal" aria-hidden="true">学长<br>监考</span>
+<header>
+<p class="qz-school">EPL Classmate · Matchday 15</p>
+<h2 class="qz-title">英超同学会 · 本周课题</h2>
+<div class="qz-fields">
+<span class="qz-f"><em>姓名</em><b class="hw">阿凯</b></span>
+<span class="qz-f"><em>日期</em><b class="hw">{{ quizDate }}</b></span>
+<span class="qz-f"><em>得分</em><b class="hw red">{{ quizScoreLabel }}</b></span>
+</div>
+<p class="qz-rule">本周焦点课题：曼联 vs 利物浦 · 截止 周日 00:15 · 猜中比分 +50 积分，写下理由 +10 积分（演示规则，无任何投注或现金奖励）</p>
+</header>
+<section class="qz-sec s1"><h3>一、填比分 <small>（90 分钟比分）</small></h3>
+<sc-if value="{{ quizLocked }}" hint-placeholder-val="{{ false }}"><span class="qz-stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="qzArc" d="M38,100 A62,62 0 0 1 162,100"></path></defs><circle cx="100" cy="100" r="93" fill="none" stroke="#E31B23" stroke-width="7"></circle><circle cx="100" cy="100" r="81" fill="none" stroke="#E31B23" stroke-width="2"></circle><text font-size="15" letter-spacing="2"><textPath href="#qzArc" startOffset="50%" text-anchor="middle">英超同学会 · 学长批改</textPath></text><text x="100" y="117" text-anchor="middle" font-size="40" letter-spacing="2">已交卷</text><line x1="50" y1="131" x2="150" y2="131" stroke="#E31B23" stroke-width="2"></line><text class="dt" x="100" y="152" text-anchor="middle" font-size="17" letter-spacing="1">{{ quizDate }}</text><polygon points="100,160 103.5,168.5 112.5,168.8 105.4,174.3 108,183 100,178 92,183 94.6,174.3 87.5,168.8 96.5,168.5" fill="#E31B23"></polygon></svg></span></sc-if>
+<div class="qz-q {{ q1Miss }}"><p class="qz-qt"><b>1.</b>曼联 vs 利物浦，你猜比分会是？</p>
+<div class="qz-score"><span class="qz-team"><img src="assets/logos/MUN.webp" alt="">曼联</span><input class="qz-blank" inputmode="numeric" maxlength="2" aria-label="曼联进球数" value="{{ s1 }}" disabled="{{ quizLocked }}" onInput="{{ onS1 }}"><span class="qz-colon">:</span><input class="qz-blank" inputmode="numeric" maxlength="2" aria-label="利物浦进球数" value="{{ s2 }}" disabled="{{ quizLocked }}" onInput="{{ onS2 }}"><span class="qz-team">利物浦<img src="assets/logos/LIV.webp" alt=""></span></div>
+</div>
+</section>
+<section class="qz-sec"><h3>二、写原因 <small>（说说你为什么这样猜）</small></h3>
+<div class="qz-q {{ q2Miss }}"><textarea class="qz-reason" rows="3" maxlength="140" placeholder="例如：曼联主场压迫更强，B费状态好，我猜主队一球小胜。" aria-label="你的理由" value="{{ reason }}" disabled="{{ quizLocked }}" onInput="{{ onReason }}"></textarea><span class="qz-count">{{ reasonCount }} / 140</span></div>
+</section>
+<section class="qz-sec"><h3>三、学长贴士 <small>（不计分，偷看无罪）</small></h3>
+<div class="qz-tips">
+<div class="qz-note y"><span class="qz-tape"></span><p>曼联主场近 5 场 4 胜 1 平，B费状态火热，主胜可以考虑！</p><span class="qz-by"><img src="assets/img/char-left.webp" alt="">—— 阿碌学长</span></div>
+<div class="qz-note p"><span class="qz-tape"></span><p>利物浦客场场均 2 球，猜比分别太保守，2–2 也很合理～</p><span class="qz-by"><img src="assets/img/char-right.webp" alt="">—— 阿柒学长</span></div>
+</div>
+<p class="qz-demo">贴士与数据均为演示内容。</p>
+</section>
+<footer class="qz-foot">
+<sc-if value="{{ quizErr }}" hint-placeholder-val="{{ false }}"><p class="qz-err hw" role="alert">{{ quizErr }}</p></sc-if>
+<div class="qz-btns"><button class="y-pill w" onClick="{{ closeQuiz }}">稍后再写</button><button class="y-pill k qz-submit" onClick="{{ submitQuiz }}">{{ quizBtn }}</button></div>
+</footer>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div class="bl-toast" role="status"><svg class="ic bl-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ toast }}</div>
+</sc-if>
+</div>
+
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const p = props || {};
+    const v = p.view || 'none';
+    const mode = p.intro || 'auto';
+    let play = mode === 'always' || (mode === 'auto' && v === 'none');
+    if (mode === 'auto' && play) {
+      try { if (window.sessionStorage && window.sessionStorage.getItem('bl-intro-v1')) play = false; } catch (e) {}
+    }
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) play = false; } catch (e) {}
+    this.t0 = Date.now();
+    this.state = { intro: play, comp: 'all', lb: 'streak', offPick: null, offSubmitted: false, missions: v === 'missions', toast: '', now: Date.now(), scrub: null,
+      st: 0, stDrag: false, jl: 0, jr: 0, nl: 0, nr: 0, sayl: '', sayr: '', hint: true, played: play, quiz: v === 'quiz', qa: {}, s1: '', s2: '', reason: '', quizErr: '', quizTried: false, quizDone: false };
+    this.openQuiz = () => this.setState({ quiz: true, quizErr: '' });
+    this.closeQuiz = () => { clearTimeout(this.qt); this.setState({ quiz: false }); };
+    this.onS1 = (e) => this.setState({ s1: String((e.target && e.target.value) || '').replace(/\D/g, '').slice(0, 2) });
+    this.onS2 = (e) => this.setState({ s2: String((e.target && e.target.value) || '').replace(/\D/g, '').slice(0, 2) });
+    this.onReason = (e) => this.setState({ reason: String((e.target && e.target.value) || '').slice(0, 140) });
+    this.submitQuiz = () => {
+      if (this.state.quizDone) { this.closeQuiz(); return; }
+      const miss = this.quizMiss(this.state);
+      if (miss.length) { this.setState({ quizTried: true, quizErr: '还有 ' + miss.length + ' 题没作答哦！学长在看着你～' }); return; }
+      this.setState({ quizDone: true, quizErr: '' });
+      this.say('交卷成功！学长批改中…（演示）');
+      clearTimeout(this.qt);
+      this.qt = setTimeout(() => this.setState({ quiz: false }), 1900);
+    };
+    this.LINES = {
+      l: [['这轮曼联稳赢！', '上次你也这么说。'], ['我预测 2–1，记住了！', '截图了，猜错别删帖。'], ['同学们，開波啦！', '开波前先交预测！'], ['B费今晚梅开二度！', '先进一个再说～']],
+      r: [['来，单挑预测！', '谁怕谁！'], ['我连胜 4 场了哦～', '才 4 场，嚣张什么。'], ['别戳了，去球迷区聊！', '走，开聊！'], ['你的连胜要断啦～', '乌鸦嘴！']]
+    };
+    this.poke = (w) => {
+      const o = w === 'l' ? 'r' : 'l';
+      const lines = this.LINES[w];
+      const n = this.state['n' + w];
+      const pair = lines[n % lines.length];
+      clearTimeout(this.pk1); clearTimeout(this.pk2);
+      this.setState({ ['n' + w]: n + 1, ['j' + w]: this.state['j' + w] + 1, ['say' + w]: pair[0], ['say' + o]: '', hint: false });
+      this.pk1 = setTimeout(() => this.setState({ ['say' + o]: pair[1], ['j' + o]: this.state['j' + o] + 1 }), 950);
+      this.pk2 = setTimeout(() => this.setState({ sayl: '', sayr: '' }), 3900);
+    };
+    this.pokeL = () => this.poke('l');
+    this.pokeR = () => this.poke('r');
+    this.heroMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      const el = e.currentTarget;
+      if (!el || !el.getBoundingClientRect) return;
+      const r = el.getBoundingClientRect();
+      const px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1));
+      const py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1));
+      el.style.setProperty('--px', px.toFixed(3));
+      el.style.setProperty('--py', py.toFixed(3));
+    };
+    this.heroLeave = (e) => {
+      const el = e.currentTarget;
+      if (!el || !el.style) return;
+      el.style.setProperty('--px', '0');
+      el.style.setProperty('--py', '0');
+    };
+    this.NP = 8;
+    this.stGo = (d) => this.setState({ st: (this.state.st + d + this.NP) % this.NP });
+    this.stPrev = () => this.stGo(-1);
+    this.stNext = () => this.stGo(1);
+    this.stKey = (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); this.stGo(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); this.stGo(1); }
+    };
+    this.stDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('button, a')) return;
+      this.sx = e.clientX; this.sDrag = true; this.sMoved = false; this.sEl = e.currentTarget;
+    };
+    this.stMove = (e) => {
+      if (!this.sDrag) return;
+      const dx = e.clientX - this.sx;
+      if (!this.sMoved && Math.abs(dx) > 8) {
+        this.sMoved = true;
+        try { this.sEl.setPointerCapture(e.pointerId); } catch (err) {}
+        this.setState({ stDrag: true });
+      }
+      if (this.sMoved && this.sEl) this.sEl.style.setProperty('--dx', Math.round(dx) + 'px');
+    };
+    this.stUp = (e) => {
+      if (!this.sDrag) return;
+      this.sDrag = false;
+      if (!this.sMoved) return;
+      const dx = e.clientX - this.sx;
+      const el = this.sEl;
+      const st = Math.abs(dx) > 60 ? (this.state.st + (dx < 0 ? 1 : -1) + this.NP) % this.NP : this.state.st;
+      this.setState({ stDrag: false, st });
+      const reset = () => { if (el) el.style.setProperty('--dx', '0px'); };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(reset); else reset();
+      setTimeout(() => { this.sMoved = false; }, 0);
+    };
+    this.ACC = [48, 52, 50, 55, 53, 58, 56, 60, 57, 59, 62, 61];
+    this.YP = [51.9, 39.2, 45.5, 29.7, 36.0, 20.2, 26.5, 13.8, 23.3, 17.0, 7.5, 10.7];
+    this.onScrub = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+      const pos = (x / Math.max(1, r.width)) * 11;
+      const i = Math.min(10, Math.floor(pos));
+      const t = pos - i;
+      this.setState({ scrub: { x: x, y: this.YP[i] + (this.YP[i + 1] - this.YP[i]) * t, v: this.ACC[i] + (this.ACC[i + 1] - this.ACC[i]) * t, w: Math.round(pos) + 4 } });
+    };
+    this.endScrub = () => this.setState({ scrub: null });
+    this.skipIntro = () => { clearTimeout(this.it); this.setState({ intro: false, played: false }); };
+    this.replayIntro = () => {
+      clearTimeout(this.it);
+      this.setState({ intro: false, played: false });
+      setTimeout(() => {
+        try { window.scrollTo(0, 0); } catch (e) {}
+        this.setState({ intro: true, played: true });
+        this.armIntro();
+      }, 60);
+    };
+  }
+  armIntro() {
+    try { window.sessionStorage.setItem('bl-intro-v1', '1'); } catch (e) {}
+    clearTimeout(this.it);
+    this.it = setTimeout(() => this.setState({ intro: false }), 4750);
+  }
+  quizMiss(s) {
+    const m = [];
+    if (s.s1 === '' || s.s2 === '') m.push('q1');
+    if (String(s.reason).trim().length < 4) m.push('q2');
+    return m;
+  }
+  componentDidMount() {
+    if (this.state.intro) this.armIntro();
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    clearTimeout(this.tt);
+    clearTimeout(this.it);
+    clearTimeout(this.pk1);
+    clearTimeout(this.pk2);
+    clearTimeout(this.qt);
+  }
+  say(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this.tt);
+    this.tt = setTimeout(() => this.setState({ toast: '' }), 2400);
+  }
+  renderVals() {
+    const s = this.state;
+    const CC = { NEW: '#241F20', AVL: '#670E36', EVE: '#003399', NFO: '#DD0000', MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', ATM: '#CB3524', SEV: '#D71920', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', MIL: '#FB090B', PSG: '#004170', OM: '#2FAEE0' };
+    const pad = (n) => String(n).padStart(2, '0');
+    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+    const left = Math.max(0, 54 * 60 + 32 - Math.floor((s.now - this.t0) / 1000));
+    const cd = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor((left % 3600) / 60)) + ':' + pad(left % 60);
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+
+    const comps = [['all', '全部'], ['epl', '英超'], ['ucl', '欧冠']].map(([id, label]) => ({ label, on: s.comp === id ? 'true' : 'false', cls: s.comp === id ? 'on' : '', pick: () => this.setState({ comp: id }) }));
+    const F = [
+      { c: 'epl', comp: '英超', day: '进行中', time: "20'", h: 'ARS', hn: '阿森纳', a: 'CHE', an: '切尔西', st: 'live' },
+      { c: 'epl', comp: '英超', day: '周日', time: '00:30', h: 'MUN', hn: '曼联', a: 'LIV', an: '利物浦', st: 'open' },
+      { c: 'epl', comp: '英超', day: '周六', time: '23:00', h: 'NEW', hn: '纽卡斯尔', a: 'AVL', an: '阿斯顿维拉', st: 'done', mine: '2–1' },
+      { c: 'epl', comp: '英超', day: '周日', time: '22:00', h: 'MCI', hn: '曼城', a: 'TOT', an: '热刺', st: 'open' },
+      { c: 'epl', comp: '英超', day: '周一', time: '04:00', h: 'EVE', hn: '埃弗顿', a: 'NFO', an: '诺丁汉森林', st: 'open' },
+      { c: 'ucl', comp: '欧冠', day: '12/10', time: '04:00', h: 'LIV', hn: '利物浦', a: 'RMA', an: '皇马', st: 'open' },
+      { c: 'ucl', comp: '欧冠', day: '12/11', time: '04:00', h: 'ARS', hn: '阿森纳', a: 'BAY', an: '拜仁', st: 'open' },
+      { c: 'ucl', comp: '欧冠', day: '12/11', time: '04:00', h: 'MCI', hn: '曼城', a: 'PSG', an: '巴黎', st: 'open' }
+    ];
+    const fx = F.filter((f) => s.comp === 'all' || f.c === s.comp).slice(0, 5).map((f) => ({
+      ...f, hc: CC[f.h], ac: CC[f.a], hl: LG[f.h] || '', al: LG[f.a] || '', noHl: !LG[f.h], noAl: !LG[f.a], isOpen: f.st === 'open', isDone: f.st === 'done', isLive: f.st === 'live',
+      aria: f.comp + ' ' + f.hn + ' 对 ' + f.an + '，' + f.day + ' ' + f.time + (f.st === 'open' ? '，去预测' : '')
+    }));
+
+    const OPTS = [['MCI', '曼城', 38, '上轮打进 4 球'], ['ARS', '阿森纳', 29, '上轮打进 3 球'], ['LIV', '利物浦', 22, '上轮打进 2 球'], ['ETC', '其他球队', 11, '其余 17 支球队']];
+    const showPct = s.offSubmitted;
+    const offOpts = OPTS.map(([code, name, pct, sub]) => {
+      const sel = s.offPick === code;
+      return { code, name, pct, sub, badge: '+17', sel, logo: LG[code] || '', noLogo: !LG[code], checked: sel ? 'true' : 'false', color: CC[code] || '#75777F', cls: sel ? 'sel' : '', fill: showPct ? pct + '%' : '0%', pick: () => { if (!s.offSubmitted) this.setState({ offPick: code }); } };
+    });
+
+    const misBase = [
+      { title: '完成3场赛事预测', short: '3 场赛事预测', desc: '本周任意联赛，提交 3 场比分预测即可。', have: 3, need: 3, pts: 20, href: 'predictions.html' },
+      { title: '发布1篇球迷观点', short: '1 篇球迷观点', desc: '在球迷区发布赛前观点、预测或应援帖。', have: 1, need: 1, pts: 15, href: 'compose.html' },
+      { title: '参与3次球迷区讨论', short: '3 次球迷区讨论', desc: '评论或回复其他球迷的帖子。', have: 1, need: 3, pts: 15, href: 'community.html' },
+      { title: '参与1次学长考考你', short: '1 次学长考考你', desc: '回答本周「学长考考你」的题目。', have: s.offSubmitted ? 1 : 0, need: 1, pts: 30, href: 'official.html' }
+    ];
+    const missions = misBase.map((m) => {
+      const done = m.have >= m.need;
+      const doing = !done && m.have > 0;
+      return {
+        ...m, done, notDone: !done, stepCls: done ? 'done' : (doing ? 'doing' : ''),
+        prog: m.have + '/' + m.need, pct: Math.round((m.have / m.need) * 100) + '%',
+        tag: done ? '已完成' : (doing ? '进行中' : '未开始'), tagCls: done ? 'bl-tag-ok' : (doing ? 'bl-tag-y' : '')
+      };
+    });
+    const misDone = missions.filter((m) => m.done).length;
+    const misPts = missions.filter((m) => m.done).reduce((a, m) => a + m.pts, 0);
+
+    const LB = {
+      streak: [['球场诗人', 14], ['胜负师阿龙', 12], ['预测机器Jason', 9], ['吉隆坡蓝月', 9], ['槟城枪手', 8], ['红魔老陈', 8], ['Kopite阿伟', 7], ['白衣天使Leo', 7], ['战术板Ken', 6], ['怡保蓝军', 6]],
+      acc: [['战术板Ken', 81], ['球场诗人', 78], ['预测机器Jason', 74], ['数据控小林', 72], ['胜负师阿龙', 71], ['吉隆坡蓝月', 69], ['Kopite阿伟', 68], ['槟城枪手', 66], ['红魔老陈', 65], ['南部红军', 64]]
+    };
+    const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
+    const top10 = LB[s.lb].map(([name, v], i) => ({ rank: i + 1, rankCls: i < 3 ? 'top' : '', name, ini: name.charAt(0), avc: avs[(name.length + i) % 8], val: s.lb === 'streak' ? v : v + '%', unit: s.lb === 'streak' ? '连胜' : '' }));
+
+    const P = [
+      { t: 'img', bg: '#FF6B5B', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '北伦敦炮手', ini: '炮', avc: 'av1', club: 'ARS', time: '3 小时前', cat: '球队应援', catCls: '', text: '和兄弟们在八打灵的看球派对，开波前先补充能量！今晚伦敦德比，COYG 🔴⚪', likes: '642', cmts: '58', share: '19', img: 'assets/photos/ars-fans.webp', imgAlt: '穿阿森纳球衣的球迷在路边摊喝饮料', imgPos: 'center 30%' },
+      { t: 'sc', bg: '#7CC8FF', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '红魔阿杰', ini: '杰', avc: 'av5', club: 'MUN', time: '2 小时前', cat: '赛果预测', catCls: 'k', text: '老特拉福德的夜晚交给B费。中场压迫做出来，曼联主场拿下德比！', likes: '1,284', cmts: '236', boost: '312', h: 'MUN', a: 'LIV', score: '2–1', scCap: '英超 · 周日 00:30 · 已预测' },
+      { t: 'rank', bg: '#FF9A1F', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '预测机器Jason', ini: 'J', avc: 'av3', club: 'MCI', time: '5 小时前', cat: '排行榜', catCls: '', text: '12月月榜冲到第 3！连续 9 场猜中，周日对热刺继续稳住。', likes: '1,530', cmts: '203', boost: '1,046' },
+      { t: 'img', bg: '#4FE0A6', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '安菲尔德小王子', ini: '王', avc: 'av2', club: 'LIV', time: '2 小时前', cat: '赛后讨论', catCls: '', text: '这个跪地滑行庆祝看几遍都不腻！你们给这球打几分？', likes: '2,086', cmts: '341', share: '58', img: 'assets/photos/liv-celebrate.webp', imgAlt: '利物浦球员跪地滑行庆祝进球', imgPos: 'center 35%' },
+      { t: 'topic', bg: '#FF9CC2', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '英超同学会', org: true, club: '', time: '6 小时前', cat: '主办方话题', catCls: 'r', text: '这周你觉得哪场会爆冷？留言说出理由，周日直播抽几条来聊！', likes: '2,210', cmts: '984', share: '167' },
+      { t: 'img', bg: '#B8A8FF', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '红魔小雪', ini: '雪', avc: 'av6', club: 'MUN', time: '4 小时前', cat: '现场直击', catCls: 'k', text: '排了两个小时终于拿到签名！围巾是我自己挑的，这辈子都不洗了 🔴', likes: '1,412', cmts: '187', share: '44', img: 'assets/photos/mun-sign.webp', imgAlt: '曼联球员为戴围巾的球迷签名', imgPos: 'center 40%' },
+      { t: 'q', bg: '#C6F24E', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '数据控小林', ini: '林', avc: 'av4', club: 'TOT', time: '6 小时前', cat: '赛前观点', catCls: '', text: '热刺最近 5 场的数据很有意思，周日对曼城会怎样？', likes: '418', cmts: '96', share: '12', quote: 'xG 都在 1.8 以上，终结效率却排倒数。我看好平局。' },
+      { t: 'img', bg: '#FFFFFF', ink: '#101114', mq: 'rgba(16,17,20,.07)', name: '南部红军', ini: '南', avc: 'av7', club: 'BAY', time: '9 小时前', cat: '球队应援', catCls: '', text: 'Mia san mia！拜仁今晚主场打帕德博恩，大马时间凌晨 3:30，有谁一起熬？', likes: '233', cmts: '47', share: '6', img: 'assets/photos/bay-next.webp', imgAlt: '拜仁慕尼黑下一场比赛海报', imgPos: 'center 52%' }
+    ];
+    const NP = P.length;
+    const cur = ((s.st % NP) + NP) % NP;
+    const CLUBC = { ...CC, TOT: '#132257' };
+    const posts = P.map((p, i) => {
+      let off = (i - cur + NP) % NP;
+      if (off > NP / 2) off -= NP;
+      const pos = off === 0 ? 'c' : off === -1 ? 'p1' : off === 1 ? 'n1' : off === -2 ? 'p2' : off === 2 ? 'n2' : 'h';
+      return {
+        ...p, pos, hidden: Math.abs(off) > 2 ? 'true' : 'false',
+        aria: (i + 1) + ' / ' + NP + '：' + p.name + ' · ' + p.cat,
+        isPh: p.t === 'ph', isImg: p.t === 'img', img: p.img || '', imgAlt: p.imgAlt || '', imgPos: p.imgPos || 'center', isSc: p.t === 'sc', isRank: p.t === 'rank', isTopic: p.t === 'topic', isQ: p.t === 'q',
+        isOrg: !!p.org, notOrg: !p.org, clubC: CLUBC[p.club] || '#75777F',
+        hc: CC[p.h] || '#75777F', ac: CC[p.a] || '#75777F', hl: LG[p.h] || '', al: LG[p.a] || '', noHl: !LG[p.h], noAl: !LG[p.a], clubLogo: LG[p.club] || '', noClubLogo: !LG[p.club], boost: p.boost || '', share: p.share || '',
+        go: () => { if (this.sMoved) return; if (off !== 0) this.setState({ st: i }); }
+      };
+    });
+    const pc = P[cur];
+    const stDots = P.map((p, i) => ({ cls: i === cur ? 'on' : '', on: i === cur ? 'true' : 'false', label: '第 ' + (i + 1) + ' 条：' + p.name, go: () => this.setState({ st: i }) }));
+
+    const qmiss = s.quizTried && !s.quizDone ? this.quizMiss(s) : [];
+    const dt = new Date();
+    const quizDate = dt.getFullYear() + '.' + pad(dt.getMonth() + 1) + '.' + pad(dt.getDate());
+    const sc = s.scrub;
+    return {
+      intro: s.intro, siteCls: s.intro ? 'y-site reveal play' : (s.played ? 'y-site play' : 'y-site'),
+      skipIntro: this.skipIntro, replayIntro: this.replayIntro,
+      cd, comps, fx, fxEmpty: fx.length === 0,
+      offOpts, showPct, offOpen: !s.offSubmitted, offSubmitted: s.offSubmitted,
+      offNoPick: !s.offPick, offBtnCls: s.offPick ? '' : 'dis', offBtnLabel: s.offPick ? '立即参与' : '先选一个答案',
+      offStatus: s.offSubmitted ? '已参与' : '进行中',
+      offCount: fmt(3216 + (s.offSubmitted ? 1 : 0)),
+      submitOff: () => { if (!s.offPick) return; this.setState({ offSubmitted: true }); this.say('答案已提交 · 每周功课 +1（演示）'); },
+      editOff: () => this.setState({ offSubmitted: false }),
+      missions, misDone, misPts, misPct: Math.round((misDone / 4) * 100) + '%',
+      missionsOpen: s.missions, openMissions: () => this.setState({ missions: true }), closeMissions: () => this.setState({ missions: false }),
+      lbA: top10.slice(0, 5), lbB: top10.slice(5), lbIsStreak: s.lb === 'streak' ? 'true' : 'false', lbIsAcc: s.lb === 'acc' ? 'true' : 'false',
+      lbStreakCls: s.lb === 'streak' ? 'on' : '', lbAccCls: s.lb === 'acc' ? 'on' : '',
+      setStreak: () => this.setState({ lb: 'streak' }), setAcc: () => this.setState({ lb: 'acc' }),
+      meVal: s.lb === 'streak' ? 4 : '61%', meUnit: s.lb === 'streak' ? '连胜' : '',
+      chVal: sc ? Math.round(sc.v) + '%' : '61%', chNote: sc ? '第 ' + sc.w + ' 轮' : '近 4 轮 +4%', chNoteCls: sc ? '' : 'ok',
+      scrubCls: sc ? 'on' : '', scrubX: sc ? sc.x.toFixed(1) : 0, scrubY: sc ? sc.y.toFixed(1) : 0,
+      onScrub: this.onScrub, endScrub: this.endScrub,
+      posts, stDots, stBg: pc.bg, stInk: pc.ink, stMq: pc.mq, stNo: pad(cur + 1), stLabel: pc.name + ' · ' + pc.cat,
+      stDragCls: s.stDrag ? 'drag' : '', stPrev: this.stPrev, stNext: this.stNext, stKey: this.stKey,
+      stDown: this.stDown, stMove: this.stMove, stUp: this.stUp,
+      heroMove: this.heroMove, heroLeave: this.heroLeave, pokeL: this.pokeL, pokeR: this.pokeR,
+      jLCls: s.jl ? (s.jl % 2 ? 'ja' : 'jb') : '', jRCls: s.jr ? (s.jr % 2 ? 'ja' : 'jb') : '',
+      sayL: s.sayl, sayR: s.sayr, sayLCls: s.jl % 2 ? 'pa' : 'pb', sayRCls: s.jr % 2 ? 'pa' : 'pb', hint: s.hint,
+      quizOpen: s.quiz, openQuiz: this.openQuiz, closeQuiz: this.closeQuiz, submitQuiz: this.submitQuiz, onS1: this.onS1, onS2: this.onS2,
+      q1Miss: qmiss.indexOf('q1') > -1 ? 'miss' : '', q2Miss: qmiss.indexOf('q2') > -1 ? 'miss' : '',
+      s1: s.s1, s2: s.s2, reason: s.reason, reasonCount: String(s.reason).length, onReason: this.onReason, quizErr: s.quizErr, quizLocked: s.quizDone, quizDate, quizScoreLabel: s.quizDone ? '待批改' : '',
+      quizBtn: s.quizDone ? '关闭试卷' : '确认交卷', heroQuizLabel: s.quizDone ? '已交卷 · 查看试卷' : '点击答题',
+      openNotice: () => this.say('你有 3 条新通知（通知中心将在下一版设计）'),
+      toast: s.toast
+    };
+  }
+}
+DCLite.mount(Component, {"view": "missions", "intro": "off"});
+</script>
+</body>
+</html>

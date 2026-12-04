@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>球迷区 · 英超同学会</title>
+<meta name="description" content="英超同学会 × Ball-lah 球迷社区：每周课题、球迷区、预测与排行榜。開波啦！">
+<link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFE000}
+a{color:inherit}a:hover{color:inherit}
+.bl-app sc-for,.bl-app sc-if{display:contents}
+.cm-head{padding:32px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cm-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.cm-left{grid-column:span 3;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cm-center{grid-column:span 6;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cm-right{grid-column:span 3;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cm-nav{display:flex;flex-direction:column;gap:2px;padding:8px}
+.cm-nav-i{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:10px;border:0;background:none;color:#A1A1AA;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:500;text-align:left;width:100%;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out}
+.cm-nav-i:hover{background:#282A30;color:#F5F5F5}
+.cm-nav-i.on{background:#FFE0001F;color:#FFE000;font-weight:700}
+.cm-nav-i .bl-grow{flex:1}
+.cm-myteam{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 8px;border-radius:10px;border:0;background:none;text-align:left;color:#F5F5F5}
+.cm-myteam:hover{background:#282A30}
+.cm-compose-in{flex:1;min-width:0;height:48px;border-radius:999px;border:1px solid #75777F;background:#101114;color:#909099;text-align:left;padding:0 18px;font-family:"Noto Sans SC",sans-serif;font-size:15px}
+.cm-compose-in:hover{border-color:#A1A1AA}
+.cm-qcat{height:44px;padding:0 12px;border-radius:10px;border:0;background:none;color:#A1A1AA;display:inline-flex;align-items:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:500}
+.cm-qcat:hover{background:#282A30;color:#F5F5F5}
+.cm-post{position:relative}
+.cm-menu{position:absolute;right:16px;top:64px;z-index:6;background:#282A30;border:1px solid #32343A;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:4px;min-width:168px}
+.cm-menu button{display:flex;width:100%;height:44px;align-items:center;gap:10px;padding:0 12px;border:0;background:none;border-radius:8px;color:#F5F5F5;font-family:"Noto Sans SC",sans-serif;font-size:14px;text-align:left}
+.cm-menu button:hover{background:#32343A}
+.cm-from{color:#A1A1AA}
+.cm-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cm-team{background:#202227;border:1px solid #32343A;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cm-team-open{display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;text-align:left;color:#F5F5F5;min-height:56px;border-radius:10px;width:100%}
+.cm-team-open:hover .cm-team-n{text-decoration:underline}
+.cm-team-n{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:700}
+.cm-banner{position:relative;border-radius:16px;overflow:hidden;min-height:248px;display:flex;align-items:flex-end;border:1px solid #32343A}
+.cm-banner-in{position:relative;z-index:2;padding:24px;display:flex;align-items:flex-end;gap:20px;width:100%;flex-wrap:wrap}
+.cm-trend{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 8px;border-radius:10px}
+.cm-trend:hover{background:#282A30}
+.cm-trend-n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px;background:#282A30;color:#F5F5F5;flex:0 0 auto}
+.cm-trend-n.hot{background:#E31B23;color:#FFFFFF}
+.cm-off-band{background:#E31B23;color:#FFFFFF;padding:16px 20px;margin:-20px -20px 0;border-radius:15px 15px 0 0;display:flex;align-items:center;gap:10px}
+.cm-cmt{display:flex;gap:12px;align-items:flex-start}
+.cm-cmt-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cm-replies{margin-top:8px;background:#282A30;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.cm-cact{height:36px;padding:0 8px;margin-left:-8px;border-radius:8px;border:0;background:none;color:#909099;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.cm-cact:hover{color:#F5F5F5;background:#282A30}
+.cm-cact.on{color:#FFE000}
+.cmp-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cmp-cat{min-height:96px;border-radius:12px;border:1px solid #32343A;background:#282A30;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;color:#F5F5F5;transition:background .15s ease-out,border-color .15s ease-out}
+.cmp-cat:hover{border-color:#75777F}
+.cmp-cat.on{background:#FFE0001F;border-color:#FFE000;color:#FFE000}
+.cmp-cat .d{font-size:14px;line-height:16px;color:#A1A1AA;font-family:"Noto Sans SC",sans-serif}
+.cmp-match{display:flex;align-items:center;gap:12px;min-height:56px;width:100%;padding:8px 14px;border-radius:10px;border:1px solid #32343A;background:#282A30;color:#F5F5F5;text-align:left;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:600}
+.cmp-match:hover{border-color:#75777F}
+.cmp-match.on{border-color:#FFE000;background:#FFE0001F}
+.cmp-score{display:flex;align-items:center;justify-content:center;gap:20px;padding:16px;background:#282A30;border-radius:12px;border:1px solid #32343A}
+.cmp-side{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cmp-stepper{display:flex;align-items:center;gap:8px}
+.cmp-step{width:44px;height:44px;border-radius:8px;border:1px solid #75777F;background:#202227;color:#F5F5F5;display:grid;place-items:center}
+.cmp-step:hover{background:#32343A}
+.cmp-n{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:56px;line-height:56px;font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.cmp-attach{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px;border-radius:12px;border:1px dashed #75777F;background:#101114;width:100%;color:#A1A1AA;font-family:"Noto Sans SC",sans-serif;font-size:14px;text-align:left}
+.cmp-attach:hover{color:#F5F5F5;border-color:#A1A1AA}
+.cmp-lbprev{background:#282A30;border:1px solid #32343A;border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bl-act.onw{color:#F5F5F5}.bl-act.onw svg{fill:#F5F5F5}
+@media (max-width:1199px){
+.cm-cols{grid-template-columns:minmax(0,1fr) 300px}
+.cm-left{grid-column:1 / -1}
+.cm-center{grid-column:1}
+.cm-right{grid-column:2}
+.cm-nav{flex-direction:row;overflow-x:auto}
+.cm-nav-i{width:auto}
+.cm-myteams{display:none}
+}
+@media (max-width:767px){
+.cm-cols{grid-template-columns:minmax(0,1fr)}
+.cm-center,.cm-right,.cm-left{grid-column:1}
+.cm-right{display:none}
+.cm-nav{padding:4px}
+.cm-head .cm-head-stats{display:none}
+.cm-team-grid{grid-template-columns:minmax(0,1fr)}
+.cmp-cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp-cat{min-height:80px}
+.cm-compose .cm-qcats{display:none}
+.cm-banner{min-height:200px}
+}
+
+/* ===== simplified fan zone: stands carousel hero + polaroid feed ===== */
+.bl-app.y{overflow-x:hidden}
+.y-it{font-family:"Barlow Condensed","Noto Sans SC",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase}
+.y-grain{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(150,60,0,.2) 1px,transparent 1.4px);background-size:5px 5px}
+@keyframes tape{to{transform:translateX(-50%)}}
+.y .y-pill{height:52px;padding:0 26px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.6,.64,1),box-shadow .2s ease}
+.y-pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.y-pill:hover{transform:translateY(-2px)}
+.y-pill:active{transform:translateY(2px)}
+.y-pill.k{background:#101114;color:#FFE000;box-shadow:0 5px 0 #E31B23}
+.y-pill.k:active{box-shadow:0 2px 0 #E31B23}
+.y-pill.w{background:#FFFFFF;color:#101114;box-shadow:0 5px 0 #101114}
+.y-pill.w:active{box-shadow:0 2px 0 #101114}
+.y-pill.y{background:#FFE000;color:#101114;box-shadow:0 5px 0 #FFFFFF}
+.y-pill.o{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.y-pill.sm{height:40px;padding:0 16px;font-size:14px;position:relative}
+.y-pill.sm::after{content:"";position:absolute;inset:-4px 0}
+.y-pill.dis{background:rgba(16,17,20,.35);color:rgba(255,255,255,.75);box-shadow:none;cursor:not-allowed;transform:none}
+.y-pill.y-st-pill{box-shadow:0 5px 0 #101114,inset 0 0 0 3px #101114}
+.y-pill.qz-submit{height:60px;padding:0 36px;font-size:19px}
+.y .y-pill{height:48px;padding:0 20px;font-size:15px}
+.y-sh{display:flex;flex-direction:column;transform:rotate(-3deg);transform-origin:left bottom}
+.y-sh small{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:28px;text-transform:uppercase}
+.y-sh b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:96px;line-height:84px;text-transform:uppercase;letter-spacing:-.01em}
+.y-sh-zh{font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:26px;font-weight:700;margin-top:14px}
+.y-sh b{font-size:64px;line-height:58px}
+.y-sh small{font-size:22px}
+.y-pic{position:relative;aspect-ratio:4/3.3;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.pic-ph{background:repeating-linear-gradient(90deg,#FFD000 0 16.66%,#FFC21A 16.66% 33.33%);}
+.pic-ph .y-grain{opacity:.8}
+.pic-img{background:#101114}
+.pic-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pic-ph em{position:relative;font-style:normal;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(16,17,20,.85);color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.pic-k{background:#101114;color:#FFFFFF}
+.pic-sc{background:#FFF6C7;color:#101114}
+.pic-sc .pv-sc b{color:#101114}
+.pic-sc .pv-cap{color:#55565C}
+.pv-logo{width:72px;height:72px;object-fit:contain}
+.y-who .cl img{width:20px;height:20px;object-fit:contain}
+.pic-y{background:#FFE000;color:#101114}
+.pic-r{background:#E31B23;color:#FFFFFF}
+.pic-c{background:#FFF3C4;color:#101114;padding:20px;align-items:flex-start;text-align:left}
+.pv-sc{display:flex;align-items:center;gap:14px}
+.pv-sc b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:64px;line-height:56px;color:#FFE000}
+.pv-sc .bl-crest{width:52px;height:52px;font-size:17px;background:#202227}
+.pv-cap{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.pv-rank{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:120px;line-height:96px}
+.pv-rank-s{display:flex;gap:16px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.pv-rank-s b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:20px;margin-left:4px}
+.pv-topic{font-family:"Noto Sans SC",sans-serif;font-size:26px;line-height:34px;font-weight:900;padding:0 12px}
+.pv-q{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:72px;line-height:40px;color:#E31B23;height:36px}
+.pv-qt{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:19px;line-height:29px;font-weight:900}
+.y-cap{padding:14px 4px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.y-who{display:flex;align-items:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#5C5D63;min-width:0}
+.y-who .bl-av{width:28px;height:28px;font-size:14px}
+.y-who b{color:#101114;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-who .cl{display:inline-flex;align-items:center;gap:4px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;color:#5C5D63}
+.y-who .cl i{width:7px;height:7px;border-radius:999px}
+.y-who .tm{margin-left:auto;white-space:nowrap}
+.y-cat{align-self:flex-start;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;background:#FFF5B8;color:#101114}
+.y-cat.r{background:#E31B23;color:#FFFFFF}
+.y-cat.k{background:#101114;color:#FFE000}
+.y-ptxt{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:23px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.y-pmeta{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px;color:#5C5D63;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.y-pmeta span{display:inline-flex;align-items:center;gap:4px}
+.y-pmeta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.y-pmeta .bo{color:#101114;font-weight:800}
+
+/* from the stands — swipe carousel, colour follows the slide */
+.y-stands{position:relative;margin:104px 16px 0;padding:80px 0 64px;border-radius:48px;overflow:visible;isolation:isolate;transition:background-color .6s ease,color .6s ease}
+.y-st-mq{position:absolute;left:0;right:0;z-index:0;display:flex;white-space:nowrap;pointer-events:none;user-select:none}
+.y-st-mq.a{top:210px}
+.y-st-mq.b{top:470px}
+.y-st-trk{display:flex;flex:none;animation:tape 46s linear infinite}
+.y-st-mq.b .y-st-trk{animation-direction:reverse;animation-duration:54s}
+.y-st-trk span{padding-right:.3em;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:250px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;color:var(--mq);transition:color .6s ease}
+.y-st-mq.b .y-st-trk span{color:transparent !important;-webkit-text-stroke:3px var(--mq)}
+.y-st-head{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.y-pill.y-st-pill{box-shadow:0 5px 0 #101114,inset 0 0 0 3px #101114}
+.y-st-stage{position:relative;z-index:1;height:600px;margin-top:28px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--dx:0px}
+.y-st-stage:focus-visible{outline:3px solid currentColor;outline-offset:-12px;border-radius:32px}
+.y-st-stage.drag{cursor:grabbing}
+.y-st-card{position:absolute;left:50%;top:14px;width:420px;margin-left:-210px;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease;will-change:transform}
+.y-st-stage.drag .y-st-card{transition:none}
+.y-st-card.c{z-index:5;transform:perspective(1400px) translateX(var(--dx)) translateY(0px) rotateY(0deg) rotate(-2deg) scale(1)}
+.y-st-card.p1{z-index:4;cursor:pointer;transform:perspective(1400px) translateX(calc(-445px + var(--dx))) translateY(36px) rotateY(26deg) rotate(-4deg) scale(.82)}
+.y-st-card.n1{z-index:4;cursor:pointer;transform:perspective(1400px) translateX(calc(445px + var(--dx))) translateY(36px) rotateY(-26deg) rotate(4deg) scale(.82)}
+.y-st-card.p2{z-index:3;cursor:pointer;transform:perspective(1400px) translateX(calc(-700px + var(--dx))) translateY(70px) rotateY(42deg) rotate(-8deg) scale(.8)}
+.y-st-card.n2{z-index:3;cursor:pointer;transform:perspective(1400px) translateX(calc(700px + var(--dx))) translateY(70px) rotateY(-42deg) rotate(8deg) scale(.8)}
+.y-st-card.h{z-index:1;opacity:0;pointer-events:none;transform:perspective(1400px) translateX(0px) translateY(180px) rotateY(0deg) rotate(0deg) scale(.45);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.y-st-card.p1 .y-stp,.y-st-card.n1 .y-stp{box-shadow:0 34px 50px -20px rgba(0,0,0,.5),0 0 0 4px #101114}
+.y-st-card.p2 .y-stp,.y-st-card.n2 .y-stp{box-shadow:0 44px 70px -18px rgba(0,0,0,.6),0 0 0 4px #101114}
+.y-st-bg{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.y-stp{display:flex;flex-direction:column;background:#FFFFFF;color:#101114;padding:14px 14px 18px;border-radius:12px;box-shadow:0 28px 44px -20px rgba(0,0,0,.5)}
+.y-st-card.c .y-stp{box-shadow:0 30px 50px -18px rgba(0,0,0,.55),0 0 0 4px #101114}
+.y .y-st-arr{position:absolute;top:236px;z-index:6;width:64px;height:64px;border-radius:999px;border:3px solid #101114;display:grid;place-items:center;background:#FFFFFF;color:#101114;box-shadow:0 5px 0 #101114;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-st-arr:hover{transform:scale(1.1)}
+.y-st-arr:active{transform:scale(.94)}
+.y-st-arr svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.y-st-arr.p{left:calc(50% - 300px)}
+.y-st-arr.n{right:calc(50% - 300px)}
+.y-st-ctl{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+.y-st-num{display:flex;align-items:baseline;gap:8px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900}
+.y-st-num b{font-size:64px;line-height:56px;font-variant-numeric:tabular-nums}
+.y-st-num span{font-size:24px;opacity:.7}
+.y-st-num small{margin-left:12px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:16px;font-weight:800}
+.y-st-dots{display:flex;align-items:center;gap:6px}
+.y .y-st-dot{position:relative;width:12px;height:12px;padding:0;border:0;border-radius:999px;background:currentColor;opacity:.35;cursor:pointer;transition:width .35s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.y-st-dot::after{content:"";position:absolute;inset:-14px -4px}
+.y-st-dot:hover{opacity:.7}
+.y-st-dot.on{width:36px;opacity:1}
+.y-st-go{justify-self:end}
+
+
+.cm-hero{margin-top:8px}
+.cm-dimg{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:16px}
+.cm-hero .y-st-head{align-items:flex-end}
+.cm-main{max-width:none;margin:0;padding:48px 16px 96px;display:flex;flex-direction:column;gap:28px}
+.cm-main > .cm-bar,.cm-main > sc-if > .cm-teambar,.cm-main > sc-if > .bl-between,.cm-main > sc-if > .cm-team-grid,.cm-main > .bl-foot{width:100%;max-width:1280px;margin-left:auto;margin-right:auto}
+.cm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cm-bar-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.y .cm-tab{height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(16,17,20,.07);color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:800;cursor:pointer}
+.y .cm-tab:hover{background:rgba(16,17,20,.13)}
+.y .cm-tab.on{background:#101114;color:#FFE000}
+.cm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;align-items:start}
+.cm-pol{position:relative;transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.cm-pol:nth-child(4n+1){transform:rotate(-2deg)}
+.cm-pol:nth-child(4n+2){transform:rotate(1.6deg) translateY(10px)}
+.cm-pol:nth-child(4n+3){transform:rotate(-1deg)}
+.cm-pol:nth-child(4n+4){transform:rotate(2deg) translateY(6px)}
+.cm-pol:hover{transform:rotate(0) translateY(-8px);z-index:2}
+.cm-pol .y-stp{box-shadow:0 22px 34px -18px rgba(120,60,0,.55)}
+.y .cm-picbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:4px}
+.cm-pol .y-ptxt{-webkit-line-clamp:3}
+.cm-acts{display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:4px}
+.y .cm-act{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:999px;background:none;color:#55565C;font-family:"Inter",sans-serif;font-size:14px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.y .cm-act:hover{background:rgba(16,17,20,.06);color:#101114}
+.y .cm-act.on{color:#E31B23}
+.y .cm-act.on svg{fill:#E31B23}
+.cm-act svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cm-boost{margin-left:auto;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800}
+.cm-teambar{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:28px;background:#FFFFFF;box-shadow:0 8px 0 rgba(140,70,0,.16);flex-wrap:wrap}
+.cm-teambar .lg{width:64px;height:64px;object-fit:contain}
+.cm-teambar b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:24px;line-height:32px;font-weight:900}
+.cm-teambar small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#55565C}
+.cm-team .lg{width:44px;height:44px;object-fit:contain;flex:none}
+.cm-empty{padding:56px 24px;border-radius:28px;background:#FFFFFF;text-align:center}
+@media (max-width:1100px){
+.cm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.y-st-card.p2,.y-st-card.n2{opacity:0;pointer-events:none}
+}
+@media (max-width:760px){.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+@media (max-width:640px){
+.cm-main{padding:28px 8px 96px;gap:20px}
+.cm-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+.cm-pol:nth-child(n){transform:none}
+.y-stands{margin:72px 8px 0;padding:56px 0 40px;border-radius:32px}
+.y-st-head{padding:0 20px}
+.y-st-head .y-st-pill{display:none}
+.y-st-mq.a{top:180px}.y-st-mq.b{top:380px}
+.y-st-trk span{font-size:150px}
+.y-st-stage{height:500px;margin-top:20px}
+.y-st-card{width:290px;margin-left:-145px}
+.y-st-card.p1{transform:perspective(1400px) translateX(calc(-250px + var(--dx))) translateY(50px) rotateY(22deg) rotate(-6deg) scale(.7)}
+.y-st-card.n1{transform:perspective(1400px) translateX(calc(250px + var(--dx))) translateY(50px) rotateY(-22deg) rotate(6deg) scale(.7)}
+.y-stp{padding:10px 10px 14px}
+.y .y-st-arr{top:auto;bottom:6px;width:52px;height:52px}
+.y-st-arr.p{left:calc(50% - 120px)}
+.y-st-arr.n{right:calc(50% - 120px)}
+.y-st-ctl{padding:0 20px;grid-template-columns:minmax(0,1fr) auto;gap:16px}
+.y-st-num b{font-size:48px;line-height:44px}
+.y-st-num small{display:none}
+.y-st-dots{display:none}
+.y .cm-tab{height:40px;padding:0 14px;font-size:14px}
+.y-sh b{font-size:64px;line-height:58px}
+.y-sh small{font-size:22px}
+
+}
+
+/* bulletin board: cork + black frame + push pins */
+.cm-board{position:relative;margin-top:14px;padding:64px 44px 52px;border-radius:30px;border:14px solid #101114;background-color:#C9965B;background-image:radial-gradient(rgba(110,62,18,.38) 1px,transparent 1.7px),radial-gradient(rgba(255,232,190,.28) 1px,transparent 1.7px),radial-gradient(rgba(80,42,8,.28) 1.6px,transparent 2.2px),linear-gradient(135deg,rgba(255,255,255,.06),rgba(0,0,0,.08));background-size:9px 9px,13px 13px,23px 23px,100% 100%;background-position:0 0,4px 6px,10px 3px,0 0;box-shadow:inset 0 6px 18px rgba(0,0,0,.35),0 10px 0 rgba(140,70,0,.18)}
+.cm-board-tag{position:absolute;top:-30px;left:36px;z-index:3;display:inline-flex;align-items:baseline;gap:12px;padding:12px 22px;border-radius:14px;background:#FFE000;color:#101114;border:3px solid #101114;box-shadow:0 5px 0 #101114;transform:rotate(-3deg)}
+.cm-board-tag b{font-family:"Noto Sans SC",sans-serif;font-size:22px;font-weight:900}
+.cm-board-tag small{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.cm-board .cm-grid{gap:52px 32px}
+@media (min-width:1600px){.cm-board .cm-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cm-board .cm-pol .y-stp{box-shadow:0 18px 26px -12px rgba(50,25,0,.6),0 2px 3px rgba(0,0,0,.18)}
+.cm-board .cm-empty{background:#FFFDF4}
+.cm-pin{position:absolute;top:-9px;left:50%;z-index:3;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9) 0 14%,var(--pin,#E31B23) 38%,var(--pin2,#8E0C12) 100%);box-shadow:0 1px 0 rgba(0,0,0,.25),2px 4px 4px rgba(40,20,0,.4);pointer-events:none;transition:transform .3s cubic-bezier(.34,1.6,.64,1)}
+.cm-pol:nth-child(5n+1) .cm-pin{--pin:#E31B23;--pin2:#8E0C12}
+.cm-pol:nth-child(5n+2) .cm-pin{--pin:#FFD400;--pin2:#B88A00}
+.cm-pol:nth-child(5n+3) .cm-pin{--pin:#2F6BFF;--pin2:#173C9E}
+.cm-pol:nth-child(5n+4) .cm-pin{--pin:#22B573;--pin2:#11683F}
+.cm-pol:nth-child(5n+5) .cm-pin{--pin:#2B2C31;--pin2:#000000}
+.cm-pol:hover .cm-pin{transform:translateY(-3px) scale(1.08)}
+@media (max-width:640px){.cm-board{padding:48px 14px 32px;border-width:8px;border-radius:22px}.cm-board-tag{left:16px;padding:10px 16px}.cm-board-tag b{font-size:18px}.cm-board .cm-grid{gap:44px}}
+</style>
+</head>
+<body>
+<template id="dc-template" data-props='{"view":{"editor":"enum","options":["none","composer","post","team"],"default":"none"},"$preview":{"width":1440,"height":3300}}'>
+<div class="bl-app y" style="background:#FFE000;color:#101114">
+
+<div class="bl-demo"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>原型演示 V1.0</b> · 所有帖子、球迷身份、社群与互动数据均为演示内容，未连接任何后台</span></div>
+
+<header class="bl-top">
+<div class="bl-top-in">
+<a class="bl-lock" href="index.html" aria-label="Ball-lah × 英超同学会 首页">
+<span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
+<span class="bl-lock-x">×</span>
+<img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
+</a>
+<nav class="bl-nav" aria-label="主导航">
+<a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a class="on" href="community.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a href="predictions.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
+<a href="leaderboard.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="profile.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+</nav>
+<div class="bl-top-r">
+<div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
+<button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
+<a class="bl-me" href="profile.html" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
+</div>
+</div>
+</header>
+
+<section class="y-stands cm-hero" aria-label="From the Stands 球迷区精选" aria-roledescription="carousel" style="background-color: {{ stBg }}; color: {{ stInk }}; --mq: {{ stMq }}">
+<div class="y-st-bg" aria-hidden="true">
+<div class="y-st-mq a" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
+<div class="y-st-mq b" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
+</div>
+<div class="y-st-head">
+<div><div class="y-sh"><small>Fan zone · From the</small><b>Stands</b></div><p class="y-sh-zh">球迷区 · 左右滑动看精选，往下看全部帖子</p></div>
+<button class="y-pill k" style="margin-bottom:8px" onClick="{{ openCmpView }}">发布观点<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+</div>
+<div class="y-st-stage {{ stDragCls }}" tabindex="0" aria-label="球迷帖子轮播，可左右滑动或用方向键切换" onPointerDown="{{ stDown }}" onPointerMove="{{ stMove }}" onPointerUp="{{ stUp }}" onPointerCancel="{{ stUp }}" onKeyDown="{{ stKey }}">
+<sc-for list="{{ feat }}" as="p" hint-placeholder-count="8">
+<div class="y-st-card {{ p.pos }}" role="group" aria-roledescription="slide" aria-label="{{ p.aria }}" aria-hidden="{{ p.hidden }}" onClick="{{ p.go }}">
+<div class="y-stp">
+<sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ true }}"><div class="y-pic pic-img"><img src="{{ p.img }}" alt="{{ p.imgAlt }}" style="object-position: {{ p.imgPos }}" draggable="false"></div></sc-if>
+<sc-if value="{{ p.isPh }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-ph" style="background: {{ p.phBg }}"><div class="y-grain"></div><em>球迷照片占位</em></div></sc-if>
+<sc-if value="{{ p.isSc }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-sc"><div class="pv-sc"><sc-if value="{{ p.hl }}" hint-placeholder-val="{{ true }}"><img class="pv-logo" src="{{ p.hl }}" alt="{{ p.h }}"></sc-if><sc-if value="{{ p.noHl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest" style="border-color: {{ p.hc }}">{{ p.h }}</span></sc-if><b>{{ p.score }}</b><sc-if value="{{ p.al }}" hint-placeholder-val="{{ true }}"><img class="pv-logo" src="{{ p.al }}" alt="{{ p.a }}"></sc-if><sc-if value="{{ p.noAl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest" style="border-color: {{ p.ac }}">{{ p.a }}</span></sc-if></div><span class="pv-cap">{{ p.scCap }}</span></div></sc-if>
+<sc-if value="{{ p.isRank }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-y"><span class="pv-rank">#3</span><div class="pv-rank-s"><span>连胜<b>9</b></span><span>胜率<b>74%</b></span></div></div></sc-if>
+<sc-if value="{{ p.isTopic }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-r"><span class="pv-topic">#本轮最大冷门#</span><span class="bl-zh" style="font-size:14px;font-weight:700;opacity:.9">2,451 位球迷参与讨论</span></div></sc-if>
+<sc-if value="{{ p.isQ }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-c"><span class="pv-q" aria-hidden="true">“</span><p class="pv-qt">{{ p.quote }}</p></div></sc-if>
+<div class="y-cap">
+<div class="y-who"><sc-if value="{{ p.isOrg }}" hint-placeholder-val="{{ false }}"><span class="bl-av" style="background:#101114"><img src="assets/img/epl-classmate-badge.png" alt=""></span></sc-if><sc-if value="{{ p.notOrg }}" hint-placeholder-val="{{ true }}"><span class="bl-av {{ p.avc }}">{{ p.ini }}</span></sc-if><b>{{ p.name }}</b><sc-if value="{{ p.club }}" hint-placeholder-val="{{ true }}"><span class="cl"><sc-if value="{{ p.clubLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ p.clubLogo }}" alt=""></sc-if><sc-if value="{{ p.noClubLogo }}" hint-placeholder-val="{{ false }}"><i style="background: {{ p.clubC }}"></i></sc-if>{{ p.club }}</span></sc-if><span class="tm">{{ p.time }}</span></div>
+<span class="y-cat {{ p.catCls }}">{{ p.cat }}</span>
+<p class="y-ptxt">{{ p.text }}</p>
+<div class="y-pmeta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{{ p.likes }}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>{{ p.cmts }}</span><sc-if value="{{ p.boost }}" hint-placeholder-val="{{ false }}"><span class="bo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>助力 {{ p.boost }}</span></sc-if><sc-if value="{{ p.share }}" hint-placeholder-val="{{ true }}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>{{ p.share }}</span></sc-if></div>
+</div>
+</div>
+</div>
+</sc-for>
+<button class="y-st-arr p" aria-label="上一条帖子" onClick="{{ stPrev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button class="y-st-arr n" aria-label="下一条帖子" onClick="{{ stNext }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<div class="y-st-ctl">
+<div class="y-st-num" aria-live="polite"><b>{{ stNo }}</b><span>/ 08</span><small>{{ stLabel }}</small></div>
+<div class="y-st-dots" role="tablist" aria-label="选择帖子"><sc-for list="{{ stDots }}" as="d" hint-placeholder-count="8"><button class="y-st-dot {{ d.cls }}" role="tab" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"></button></sc-for></div>
+<button class="y-pill w y-st-go y-st-pill" onClick="{{ openFeat }}">查看这条帖子<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</section>
+
+<main class="cm-main">
+
+<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+<div class="cm-teambar">
+<button class="bl-btn bl-btn-g" onClick="{{ goTeams }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>全部社群</button>
+<sc-if value="{{ team.logo }}" hint-placeholder-val="{{ true }}"><img class="lg" src="{{ team.logo }}" alt=""></sc-if><sc-if value="{{ team.noLogo }}" hint-placeholder-val="{{ false }}"><span class="bl-crest lg" style="border-color: {{ team.cc }}">{{ team.code }}</span></sc-if>
+<div class="bl-grow"><b>{{ team.name }}</b><small>{{ team.members }} 名成员 · 今日 {{ team.today }} 条新讨论 · {{ team.notice }}</small></div>
+<button class="bl-btn bl-btn-lg {{ team.joinCls }}" onClick="{{ team.toggle }}">{{ team.joinLabel }}</button>
+</div>
+</sc-if>
+
+<div class="cm-bar">
+<div class="cm-bar-l" role="tablist" aria-label="帖子筛选">
+<sc-if value="{{ notTeam }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ barTabs }}" as="t" hint-placeholder-count="5"><button class="cm-tab {{ t.cls }}" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></sc-if>
+<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ teamTabs }}" as="t" hint-placeholder-count="3"><button class="cm-tab {{ t.cls }}" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></sc-if>
+</div>
+<button class="bl-btn bl-btn-y" onClick="{{ openCmpView }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>发布观点</button>
+</div>
+
+<sc-if value="{{ isTeams }}" hint-placeholder-val="{{ false }}">
+<div class="bl-between" style="flex-wrap:wrap">
+<div class="bl-ch-t"><span class="bl-kicker">Club communities</span><h2 class="bl-zh-h2">球队社群</h2></div>
+<input class="bl-input" style="max-width:280px" type="search" placeholder="搜索球队，例如：曼联" aria-label="搜索球队" value="{{ teamQ }}" onChange="{{ onTeamQ }}">
+</div>
+<div class="cm-team-grid">
+<sc-for list="{{ teams }}" as="t" hint-placeholder-count="8">
+<div class="cm-team">
+<button class="cm-team-open" onClick="{{ t.open }}"><sc-if value="{{ t.logo }}" hint-placeholder-val="{{ true }}"><img class="lg" src="{{ t.logo }}" alt=""></sc-if><sc-if value="{{ t.noLogo }}" hint-placeholder-val="{{ false }}"><span class="bl-crest md" style="border-color: {{ t.cc }}">{{ t.code }}</span></sc-if><span class="bl-grow"><span class="cm-team-n" style="display:block">{{ t.name }}</span><span class="bl-cap bl-mut">{{ t.comp }} · {{ t.members }} 名成员</span></span></button>
+<div class="bl-between"><span class="bl-cap bl-mut">今日 {{ t.today }} 条新讨论</span><button class="bl-btn {{ t.joinCls }}" onClick="{{ t.toggle }}">{{ t.joinLabel }}</button></div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ teamsEmpty }}" hint-placeholder-val="{{ false }}"><div class="cm-empty"><p class="bl-zh" style="font-weight:800">没有找到这支球队</p><p class="bl-cap bl-mut" style="margin-top:4px">试试中文队名，例如「阿森纳」</p></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ showPosts }}" hint-placeholder-val="{{ true }}">
+<div class="cm-board">
+<div class="cm-board-tag"><b>球迷布告栏</b><small>Fan board · {{ postCount }} 张帖子</small></div>
+<div class="cm-grid">
+<sc-for list="{{ posts }}" as="p" hint-placeholder-count="8">
+<article class="cm-pol" aria-label="{{ p.user }} 的帖子">
+<span class="cm-pin" aria-hidden="true"></span>
+<div class="y-stp">
+<button class="cm-picbtn" onClick="{{ p.open }}" aria-label="查看 {{ p.user }} 的帖子">
+<sc-if value="{{ p.hasPhoto }}" hint-placeholder-val="{{ true }}"><div class="y-pic pic-img"><img src="{{ p.photo }}" alt="{{ p.photoAlt }}" style="object-position: {{ p.photoPos }}"></div></sc-if>
+<sc-if value="{{ p.isPredPic }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-sc"><div class="pv-sc"><sc-if value="{{ p.hl }}" hint-placeholder-val="{{ true }}"><img class="pv-logo" src="{{ p.hl }}" alt="{{ p.h }}"></sc-if><sc-if value="{{ p.noHl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest" style="border-color: {{ p.hc }}">{{ p.h }}</span></sc-if><b>{{ p.score }}</b><sc-if value="{{ p.al }}" hint-placeholder-val="{{ true }}"><img class="pv-logo" src="{{ p.al }}" alt="{{ p.a }}"></sc-if><sc-if value="{{ p.noAl }}" hint-placeholder-val="{{ false }}"><span class="bl-crest" style="border-color: {{ p.ac }}">{{ p.a }}</span></sc-if></div><span class="pv-cap">{{ p.matchLine }}</span></div></sc-if>
+<sc-if value="{{ p.isLbPic }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-y"><span class="pv-rank">{{ p.lbRank }}</span><div class="pv-rank-s"><span>连胜<b>{{ p.lbStreak }}</b></span><span>胜率<b>{{ p.lbAcc }}</b></span></div></div></sc-if>
+<sc-if value="{{ p.isTopicPic }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-r"><span class="pv-topic">{{ p.topic }}</span><span class="bl-zh" style="font-size:14px;font-weight:700;opacity:.9">{{ p.comments }} 位球迷参与讨论</span></div></sc-if>
+<sc-if value="{{ p.isQuotePic }}" hint-placeholder-val="{{ false }}"><div class="y-pic pic-c"><span class="pv-q" aria-hidden="true">“</span><p class="pv-qt">{{ p.quote }}</p></div></sc-if>
+</button>
+<div class="y-cap">
+<div class="y-who"><span class="bl-av {{ p.avc }}"><sc-if value="{{ p.official }}" hint-placeholder-val="{{ false }}"><img src="assets/img/epl-classmate-badge.png" alt=""></sc-if><sc-if value="{{ p.notOfficial }}" hint-placeholder-val="{{ true }}">{{ p.ini }}</sc-if></span><b>{{ p.user }}</b><sc-if value="{{ p.club }}" hint-placeholder-val="{{ true }}"><span class="cl"><sc-if value="{{ p.clubLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ p.clubLogo }}" alt=""></sc-if><sc-if value="{{ p.noClubLogo }}" hint-placeholder-val="{{ false }}"><i style="background: {{ p.cc }}"></i></sc-if>{{ p.club }}</span></sc-if><span class="tm">{{ p.time }}</span></div>
+<span class="y-cat {{ p.yCat }}">{{ p.cat }}</span>
+<p class="y-ptxt">{{ p.text }}</p>
+<div class="cm-acts"><button class="cm-act {{ p.likeCls }}" aria-pressed="{{ p.liked }}" aria-label="点赞" onClick="{{ p.like }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{{ p.likes }}</button><button class="cm-act" aria-label="评论" onClick="{{ p.open }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>{{ p.comments }}</button><sc-if value="{{ p.boostable }}" hint-placeholder-val="{{ false }}"><span class="cm-boost">助力 {{ p.boosts }}</span></sc-if></div>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ postsEmpty }}" hint-placeholder-val="{{ false }}">
+<div class="cm-empty"><p class="bl-zh" style="font-size:16px;font-weight:800">{{ emptyTitle }}</p><p class="bl-cap bl-mut bl-zh" style="margin-top:6px">{{ emptyDesc }}</p></div>
+</sc-if>
+</div>
+</sc-if>
+
+<footer class="bl-foot"><div class="bl-foot-in"><div class="bl-row" style="gap:16px;flex-wrap:wrap"><span class="bl-zh" style="font-size:24px;line-height:30px;font-weight:900">英超同学会 · 開波啦！</span><span class="bl-zh bl-sec">足球不止于90分钟。</span></div><p class="bl-cap bl-mut bl-zh">请友善发言 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p></div></footer>
+</main>
+
+
+<nav class="bl-bnav" aria-label="底部导航">
+<a href="index.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a class="on" href="community.html" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="mid-a" href="predictions.html"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
+<a href="leaderboard.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="profile.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+</nav>
+
+<sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
+<div class="bl-modal" role="dialog" aria-modal="true" aria-label="发布观点">
+<button class="bl-backdrop" aria-label="关闭" onClick="{{ closeCmp }}"></button>
+<div class="bl-dialog md">
+<div class="bl-dlg-h">
+<div class="bl-row"><span class="bl-av av5">凯</span><div class="bl-ch-t"><h2 class="bl-zh-h3" style="font-size:18px">发布观点</h2><span class="bl-cap bl-mut">以「阿凯」身份发布到球迷区</span></div></div>
+<button class="bl-icon-btn" aria-label="关闭" onClick="{{ closeCmp }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div class="bl-dlg-b bl-stack" style="gap:20px">
+<div>
+<span class="bl-label">选择帖子类型</span>
+<div class="cmp-cats" role="radiogroup" aria-label="帖子类型">
+<sc-for list="{{ cmpCats }}" as="c" hint-placeholder-count="4">
+<button class="cmp-cat {{ c.cls }}" role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}"><b class="bl-zh" style="font-size:15px">{{ c.label }}</b><span class="d">{{ c.desc }}</span></button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ cmpIsPred }}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="bl-label">选择比赛</span>
+<div class="bl-stack" style="gap:8px">
+<sc-for list="{{ cmpMatches }}" as="m" hint-placeholder-count="4">
+<button class="cmp-match {{ m.cls }}" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.pick }}"><span class="bl-tag">{{ m.comp }}</span><span class="bl-crest xs" style="border-color: {{ m.hc }}">{{ m.h }}</span><span>{{ m.hn }}</span><span class="bl-mut">vs</span><span class="bl-crest xs" style="border-color: {{ m.ac }}">{{ m.a }}</span><span class="bl-grow">{{ m.an }}</span><span class="bl-cap bl-mut">{{ m.when }}</span></button>
+</sc-for>
+</div>
+</div>
+<div>
+<span class="bl-label">预测比分</span>
+<div class="cmp-score">
+<div class="cmp-side"><span class="bl-zh" style="font-weight:700">{{ cmpM.hn }}</span><div class="cmp-stepper"><button class="cmp-step" aria-label="主队减一球" onClick="{{ hMinus }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span class="cmp-n" aria-live="polite">{{ cmpH }}</span><button class="cmp-step" aria-label="主队加一球" onClick="{{ hPlus }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div></div>
+<span class="bl-disp bl-mut" style="font-size:28px">–</span>
+<div class="cmp-side"><span class="bl-zh" style="font-weight:700">{{ cmpM.an }}</span><div class="cmp-stepper"><button class="cmp-step" aria-label="客队减一球" onClick="{{ aMinus }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span class="cmp-n" aria-live="polite">{{ cmpA }}</span><button class="cmp-step" aria-label="客队加一球" onClick="{{ aPlus }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cmpIsCheer }}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="bl-label">为哪支球队应援</span>
+<div class="bl-wrapx">
+<sc-for list="{{ cmpClubs }}" as="cl" hint-placeholder-count="6"><button class="bl-chip {{ cl.cls }}" aria-pressed="{{ cl.on }}" onClick="{{ cl.pick }}"><span class="bl-crest xs" style="border-color: {{ cl.cc }}">{{ cl.code }}</span>{{ cl.name }}</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cmpIsLb }}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="bl-label">分享卡片预览 · 自动读取你的数据</span>
+<div class="cmp-lbprev">
+<div><div class="bl-cap bl-mut bl-zh">12月月榜</div><div class="bl-score bl-y">#128</div></div>
+<div><div class="bl-cap bl-mut bl-zh">当前连胜</div><div class="bl-score">4</div></div>
+<div><div class="bl-cap bl-mut bl-zh">胜率</div><div class="bl-score">61%</div></div>
+<div style="grid-column:1 / -1" class="bl-row"><span class="bl-tag bl-tag-y">最高连胜 9 场</span><span class="bl-tag">连胜达人徽章</span></div>
+</div>
+</div>
+</sc-if>
+
+<div>
+<label class="bl-label" for="cmp-text">{{ cmpTextLabel }}</label>
+<textarea id="cmp-text" class="bl-ta" placeholder="{{ cmpPh }}" value="{{ cmpText }}" onChange="{{ onCmpText }}" maxlength="500"></textarea>
+<div class="bl-between" style="margin-top:6px"><span class="bl-cap bl-mut">请友善讨论，避免人身攻击</span><span class="bl-cap bl-mut">{{ cmpLen }}/500</span></div>
+</div>
+
+<sc-if value="{{ cmpIsView }}" hint-placeholder-val="{{ true }}">
+<div>
+<span class="bl-label">关联比赛或球队（可多选）</span>
+<div class="bl-wrapx"><sc-for list="{{ cmpTags }}" as="tg" hint-placeholder-count="6"><button class="bl-chip {{ tg.cls }}" aria-pressed="{{ tg.on }}" onClick="{{ tg.pick }}">#{{ tg.label }}</button></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cmpCanImg }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ cmpNoImg }}" hint-placeholder-val="{{ true }}">
+<button class="cmp-attach" onClick="{{ addImg }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg><span><b style="color:#F5F5F5">添加图片（选填）</b><br><span class="bl-cap">支持 JPG / PNG，最多 4 张 · 原型中为示意</span></span></button>
+</sc-if>
+<sc-if value="{{ cmpImg }}" hint-placeholder-val="{{ false }}">
+<div class="bl-row" style="gap:12px"><div class="bl-photo" style="width:160px;height:100px;border-radius:12px"><div class="bl-photo-fx"></div><div class="bl-photo-crowd" style="height:60%"></div></div><div class="bl-grow"><p class="bl-zh" style="font-size:14px">已添加 1 张图片（示意）</p><button class="bl-link" onClick="{{ removeImg }}">移除</button></div></div>
+</sc-if>
+</sc-if>
+
+<label class="bl-check"><input type="checkbox" checked="{{ cmpSync }}" onChange="{{ toggleSync }}">同时发布到「曼联球迷会」社群</label>
+</div>
+<div class="bl-dlg-f">
+<span class="bl-cap bl-mut bl-grow">{{ cmpFootNote }}</span>
+<button class="bl-btn bl-btn-g" onClick="{{ closeCmp }}">取消</button>
+<button class="bl-btn bl-btn-y {{ cmpBtnCls }}" disabled="{{ cmpDisabled }}" onClick="{{ publish }}">发布观点</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+<div class="bl-modal" role="dialog" aria-modal="true" aria-label="帖子详情">
+<button class="bl-backdrop" aria-label="关闭" onClick="{{ closePost }}"></button>
+<div class="bl-dialog md">
+<div class="bl-dlg-h"><div class="bl-ch-t"><span class="bl-kicker">Discussion</span><h2 class="bl-zh-h3" style="font-size:18px">帖子详情</h2></div><button class="bl-icon-btn" aria-label="关闭" onClick="{{ closePost }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div class="bl-dlg-b bl-stack" style="gap:20px">
+<div class="bl-stack" style="gap:12px">
+<div class="bl-post-h">
+<span class="bl-av md {{ dp.avc }}"><sc-if value="{{ dp.official }}" hint-placeholder-val="{{ false }}"><img src="assets/img/epl-classmate-badge.png" alt=""></sc-if><sc-if value="{{ dp.notOfficial }}" hint-placeholder-val="{{ true }}">{{ dp.ini }}</sc-if></span>
+<div class="bl-grow"><div class="bl-post-name" style="font-size:15px"><span class="bl-zh">{{ dp.user }}</span><sc-if value="{{ dp.club }}" hint-placeholder-val="{{ true }}"><span class="bl-crest xs" style="border-color: {{ dp.cc }}">{{ dp.club }}</span></sc-if><span class="bl-lv">{{ dp.lv }}</span></div><div class="bl-post-meta"><span>{{ dp.time }}</span><span>·</span><span>{{ dp.from }}</span></div></div>
+<sc-if value="{{ dp.canFollow }}" hint-placeholder-val="{{ true }}"><button class="bl-follow {{ dp.followCls }}" onClick="{{ dp.follow }}">{{ dp.followLabel }}</button></sc-if>
+</div>
+<div><span class="bl-tag {{ dp.catCls }}">{{ dp.cat }}</span></div>
+<p class="bl-post-body" style="font-size:16px;line-height:26px">{{ dp.text }}</p>
+<sc-if value="{{ dp.isPred }}" hint-placeholder-val="{{ false }}">
+<div class="bl-pcard"><div class="bl-pteam"><span class="bl-crest md" style="border-color: {{ dp.hc }}">{{ dp.h }}</span>{{ dp.hn }}</div><div style="text-align:center"><div class="bl-cap bl-mut bl-zh">{{ dp.matchLine }}</div><div class="bl-num" style="font-size:48px;line-height:48px">{{ dp.score }}</div><span class="bl-tag bl-tag-y" style="margin-top:6px">{{ dp.pst }}</span></div><div class="bl-pteam"><span class="bl-crest md" style="border-color: {{ dp.ac }}">{{ dp.a }}</span>{{ dp.an }}</div></div>
+</sc-if>
+<sc-if value="{{ dp.hasPhoto }}" hint-placeholder-val="{{ false }}"><img class="cm-dimg" src="{{ dp.photo }}" alt="{{ dp.photoAlt }}"></sc-if>
+<sc-if value="{{ dp.hasImg }}" hint-placeholder-val="{{ false }}"><div class="bl-photo bl-post-img"><div class="bl-photo-fx"></div><div class="bl-photo-crowd" style="height:60%"></div><span class="bl-ph-label">{{ dp.imgLabel }}</span></div></sc-if>
+<div class="bl-acts">
+<button class="bl-act {{ dp.likeCls }}" aria-pressed="{{ dp.liked }}" aria-label="点赞" onClick="{{ dp.like }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{{ dp.likes }}</button>
+<button class="bl-act" aria-label="分享" onClick="{{ share }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>{{ dp.shares }}</button>
+<button class="bl-act {{ dp.saveCls }}" aria-pressed="{{ dp.saved }}" aria-label="收藏" onClick="{{ dp.save }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>收藏</button>
+<span class="bl-grow"></span>
+<sc-if value="{{ dp.boostable }}" hint-placeholder-val="{{ false }}"><button class="bl-boost {{ dp.boostCls }}" aria-pressed="{{ dp.boosted }}" onClick="{{ dp.boost }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>助力 {{ dp.boosts }}</button></sc-if>
+</div>
+</div>
+<hr class="bl-hr">
+<div class="bl-between"><h3 class="bl-zh" style="font-size:16px;font-weight:700">全部评论 <span class="bl-mut bl-num" style="font-weight:700">{{ cmtCount }}</span></h3>
+<div class="bl-seg" role="tablist" aria-label="评论排序"><button class="{{ sortHotCls }}" role="tab" aria-selected="{{ sortIsHot }}" onClick="{{ sortHot }}">最热</button><button class="{{ sortNewCls }}" role="tab" aria-selected="{{ sortIsNew }}" onClick="{{ sortNew }}">最新</button></div>
+</div>
+<sc-for list="{{ cmts }}" as="c" hint-placeholder-count="4">
+<div class="cm-cmt">
+<span class="bl-av {{ c.avc }}">{{ c.ini }}</span>
+<div class="cm-cmt-b">
+<div class="bl-post-name"><span class="bl-zh">{{ c.user }}</span><sc-if value="{{ c.club }}" hint-placeholder-val="{{ true }}"><span class="bl-crest xs" style="border-color: {{ c.cc }}">{{ c.club }}</span></sc-if><sc-if value="{{ c.isAuthor }}" hint-placeholder-val="{{ false }}"><span class="bl-tag" style="height:20px">楼主</span></sc-if><span class="bl-cap bl-mut" style="font-weight:500">{{ c.time }}</span></div>
+<p class="bl-zh" style="font-size:15px;line-height:24px">{{ c.text }}</p>
+<div class="bl-row" style="gap:8px"><button class="cm-cact {{ c.likeCls }}" aria-pressed="{{ c.liked }}" onClick="{{ c.like }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{{ c.likes }}</button><button class="cm-cact" onClick="{{ c.reply }}">回复</button></div>
+<sc-if value="{{ c.hasReplies }}" hint-placeholder-val="{{ false }}">
+<div class="cm-replies">
+<sc-for list="{{ c.replies }}" as="r" hint-placeholder-count="1">
+<div class="cm-cmt"><span class="bl-av sm {{ r.avc }}">{{ r.ini }}</span><div class="cm-cmt-b"><div class="bl-post-name" style="font-size:14px"><span class="bl-zh">{{ r.user }}</span><sc-if value="{{ r.isAuthor }}" hint-placeholder-val="{{ false }}"><span class="bl-tag" style="height:20px">楼主</span></sc-if><span class="bl-cap bl-mut" style="font-weight:500">{{ r.time }}</span></div><p class="bl-zh" style="font-size:14px;line-height:22px">{{ r.text }}</p></div></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ cmtEmpty }}" hint-placeholder-val="{{ false }}"><div class="bl-in" style="text-align:center"><p class="bl-zh">还没有评论，来说第一句吧</p></div></sc-if>
+</div>
+<div class="bl-dlg-f" style="justify-content:stretch">
+<span class="bl-av sm av5">凯</span>
+<label class="bl-grow" style="min-width:0"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">写评论</span><input class="bl-input" placeholder="{{ cmtPh }}" value="{{ cDraft }}" onChange="{{ onDraft }}"></label>
+<button class="bl-btn bl-btn-y {{ sendCls }}" disabled="{{ sendDisabled }}" onClick="{{ send }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>发送</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div class="bl-toast" role="status"><svg class="ic bl-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ toast }}</div>
+</sc-if>
+
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const v = (props && props.view) || 'none';
+    this.seq = 0;
+    this.state = {
+      section: v === 'team' ? 'team' : 'feed', teamId: 'MUN', teamTab: 'all', teamQ: '',
+      feedTab: 'new', posts: this.seedPosts(), liked: {}, saved: {}, boosted: {}, hidden: {}, menuFor: null,
+      following: { '红魔阿杰': true, '预测机器Jason': true, '英超同学会': true }, joined: { MUN: true, ARS: true },
+      lb: 'streak',
+      cmp: v === 'composer', cmpCat: 'pred', cmpMatch: 0, cmpH: 2, cmpA: 1, cmpText: v === 'composer' ? '德比夜！中场压迫做出来，曼联主场一球小胜。' : '', cmpTags: {}, cmpClub: 'MUN', cmpImg: false, cmpSync: true,
+      postOpen: v === 'post' ? 'p1' : null, sort: 'hot', comments: this.seedComments(), cLiked: {}, cDraft: '', replyTo: '',
+      toast: '', st: 0, stDrag: false
+    };
+    this.NP = 8;
+    this.stGo = (d) => this.setState({ st: (this.state.st + d + this.NP) % this.NP });
+    this.stPrev = () => this.stGo(-1);
+    this.stNext = () => this.stGo(1);
+    this.stKey = (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); this.stGo(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); this.stGo(1); }
+    };
+    this.stDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('button, a')) return;
+      this.sx = e.clientX; this.sDrag = true; this.sMoved = false; this.sEl = e.currentTarget;
+    };
+    this.stMove = (e) => {
+      if (!this.sDrag) return;
+      const dx = e.clientX - this.sx;
+      if (!this.sMoved && Math.abs(dx) > 8) {
+        this.sMoved = true;
+        try { this.sEl.setPointerCapture(e.pointerId); } catch (err) {}
+        this.setState({ stDrag: true });
+      }
+      if (this.sMoved && this.sEl) this.sEl.style.setProperty('--dx', Math.round(dx) + 'px');
+    };
+    this.stUp = (e) => {
+      if (!this.sDrag) return;
+      this.sDrag = false;
+      if (!this.sMoved) return;
+      const dx = e.clientX - this.sx;
+      const el = this.sEl;
+      const st = Math.abs(dx) > 60 ? (this.state.st + (dx < 0 ? 1 : -1) + this.NP) % this.NP : this.state.st;
+      this.setState({ stDrag: false, st });
+      const reset = () => { if (el) el.style.setProperty('--dx', '0px'); };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(reset); else reset();
+      setTimeout(() => { this.sMoved = false; }, 0);
+    };
+  }
+  seedPosts() {
+    return [
+      { id: 'p9', user: 'Kopite阿伟', ini: '伟', avc: 'av6', club: 'LIV', lv: 'LV.10', time: '35 分钟前', from: '利物浦球迷会', cat: 'pred', text: '反向预测来了：萨拉赫客场梅开二度，利物浦在老特拉福德带走三分。YNWA！', h: 'MUN', hn: '曼联', a: 'LIV', an: '利物浦', score: '1–2', matchLine: '英超 · 周日 00:30', likes: 402, comments: 88, shares: 9, boosts: 120, boostable: true },
+      { id: 'p1', user: '红魔阿杰', ini: '杰', avc: 'av5', club: 'MUN', lv: 'LV.18', badge: '连胜达人', time: '1 小时前', from: '曼联球迷会', cat: 'pred', text: '老特拉福德的夜晚交给B费。中场压迫只要做出来，曼联主场拿下德比！', h: 'MUN', hn: '曼联', a: 'LIV', an: '利物浦', score: '2–1', matchLine: '英超 · 周日 00:30', likes: 1284, comments: 236, shares: 41, boosts: 312, boostable: true },
+      { id: 'p2', user: '安菲尔德小王子', ini: '王', avc: 'av2', club: 'LIV', lv: 'LV.15', time: '2 小时前', from: '利物浦球迷会', cat: 'after', text: '这个跪地滑行庆祝看几遍都不腻！你们给这球打几分？', photo: 'assets/photos/liv-celebrate.webp', photoAlt: '利物浦球员跪地滑行庆祝进球', photoPos: 'center 35%', likes: 2086, comments: 341, shares: 58 },
+      { id: 'p5', user: '英超同学会', official: true, ini: '', avc: '', club: '', lv: '官方', time: '3 小时前', from: '主办方话题', cat: 'topic', text: '#本轮最大冷门# 这周你觉得哪场会爆冷？留言说出你的理由，周日直播我们抽几条来聊！', likes: 2210, comments: 984, shares: 167 },
+      { id: 'p3', user: '北伦敦炮手', ini: '炮', avc: 'av1', club: 'ARS', lv: 'LV.11', time: '3 小时前', from: '阿森纳球迷会', cat: 'cheer', text: '和兄弟们在八打灵的看球派对，开波前先补充能量！今晚伦敦德比，COYG 🔴⚪', photo: 'assets/photos/ars-fans.webp', photoAlt: '穿阿森纳球衣的球迷在路边摊喝饮料', photoPos: 'center 30%', likes: 642, comments: 58, shares: 19 },
+      { id: 'p4', user: '预测机器Jason', ini: 'J', avc: 'av3', club: 'MCI', lv: 'LV.24', badge: '月榜 Top 3', time: '4 小时前', from: '动态广场', cat: 'lb', text: '12月月榜冲到第 3！连续 9 场猜中，周日对热刺继续稳住。', lbRank: '#3', lbStreak: '9', lbAcc: '74%', likes: 1530, comments: 203, shares: 88, boosts: 1046, boostable: true },
+      { id: 'p11', user: '红魔小雪', ini: '雪', avc: 'av6', club: 'MUN', lv: 'LV.6', time: '4 小时前', from: '曼联球迷会', cat: 'live', text: '排了两个小时终于拿到签名！围巾是我自己挑的，这辈子都不洗了 🔴', photo: 'assets/photos/mun-sign.webp', photoAlt: '曼联球员为戴围巾的球迷签名', photoPos: 'center 40%', likes: 1412, comments: 187, shares: 44 },
+      { id: 'p10', user: '红魔老陈', ini: '陈', avc: 'av7', club: 'MUN', lv: 'LV.21', time: '5 小时前', from: '曼联球迷会', cat: 'view', text: '看了二十多年曼联，德比夜永远紧张。今晚只要后防不送礼，我就满意了。', tags: ['曼联vs利物浦'], likes: 530, comments: 77, shares: 8 },
+      { id: 'p6', user: '数据控小林', ini: '林', avc: 'av4', club: 'TOT', lv: 'LV.9', time: '6 小时前', from: '动态广场', cat: 'view', text: '热刺最近 5 场 xG 都在 1.8 以上，但终结效率排联赛倒数。周日对曼城，我看好平局 😂', tags: ['曼城vs热刺', '数据'], likes: 418, comments: 96, shares: 12 },
+      { id: 'p7', user: '白衣天使Leo', ini: 'L', avc: 'av8', club: 'RMA', lv: 'LV.13', time: '8 小时前', from: '皇马球迷会', cat: 'pred', text: '国家德比！维尼修斯状态回来了，伯纳乌主场 3–2 拿下。', h: 'RMA', hn: '皇马', a: 'BAR', an: '巴萨', score: '3–2', matchLine: '西甲 · 周日 04:00', likes: 977, comments: 311, shares: 35, boosts: 268, boostable: true },
+      { id: 'p8', user: '南部红军', ini: '南', avc: 'av7', club: 'BAY', lv: 'LV.7', time: '9 小时前', from: '拜仁球迷会', cat: 'cheer', text: 'Mia san mia！拜仁今晚主场打帕德博恩，大马时间凌晨 3:30，有谁一起熬？', photo: 'assets/photos/bay-next.webp', photoAlt: '拜仁慕尼黑下一场比赛海报', photoPos: 'center 52%', likes: 233, comments: 47, shares: 6 }
+    ];
+  }
+  seedComments() {
+    return {
+      p1: [
+        { id: 'c1', user: '安菲尔德小王子', ini: '王', avc: 'av2', club: 'LIV', time: '1 小时前', text: 'B费？我看萨拉赫今晚又要双响。2–1 你敢不敢反过来写 😏', likes: 86, replies: [{ user: '红魔阿杰', ini: '杰', avc: 'av5', isAuthor: true, time: '58 分钟前', text: '反过来写我就不是红魔了哈哈' }] },
+        { id: 'c2', user: '红魔老陈', ini: '陈', avc: 'av7', club: 'MUN', time: '50 分钟前', text: '中场如果梅努首发我同意，压迫能做出来，二点球也能抢到。', likes: 52, replies: [] },
+        { id: 'c3', user: '战术板Ken', ini: 'K', avc: 'av4', club: 'TOT', time: '42 分钟前', text: '利物浦客场左路身后是弱点，曼联右路要多打纵深。', likes: 33, replies: [{ user: '数据控小林', ini: '林', avc: 'av4', time: '30 分钟前', text: '同意，数据上他们左路被突破次数联赛第 3 多。' }] },
+        { id: 'c4', user: 'Kopite阿伟', ini: '伟', avc: 'av6', club: 'LIV', time: '20 分钟前', text: 'YNWA，周日见分晓。输了我请你喝拉茶。', likes: 19, replies: [] }
+      ]
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  say(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this.tt);
+    this.tt = setTimeout(() => this.setState({ toast: '' }), 2400);
+  }
+  openCmp(cat) { this.setState({ cmp: true, cmpCat: cat, menuFor: null }); }
+  renderVals() {
+    const s = this.state;
+    const CC = { MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', JUV: '#9A9BA1', PSG: '#004170' };
+    const CAT = { pred: ['赛果预测', 'bl-tag-y'], view: ['赛前观点', ''], cheer: ['球队应援', 'bl-tag-line'], lb: ['排行榜', ''], topic: ['主办方话题', 'bl-tag-rf'], after: ['赛后讨论', ''], live: ['现场直击', 'bl-tag-y'] };
+    const YCAT = { pred: 'k', topic: 'r', live: 'k' };
+    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+    const TEAMS = [
+      { code: 'MUN', name: '曼联球迷会', comp: '英超', members: 12840, today: 128, admin: '红魔老陈', recent: '德比夜首发怎么排？梅努必须上！', notice: '周日 00:30 曼联 vs 利物浦，社群看球直播间开放（演示）。' },
+      { code: 'LIV', name: '利物浦球迷会', comp: '英超', members: 10215, today: 96, admin: 'Kopite阿伟', recent: '客场老特拉福德，萨拉赫能不能破门？', notice: 'YNWA！本周德比预测接龙已开放（演示）。' },
+      { code: 'ARS', name: '阿森纳球迷会', comp: '英超', members: 9876, today: 74, admin: '槟城枪手', recent: '伦敦德比直播进行中，大家一起刷屏', notice: '八打灵看球派对报名中（演示）。' },
+      { code: 'MCI', name: '曼城球迷会', comp: '英超', members: 7402, today: 41, admin: '吉隆坡蓝月', recent: '对热刺要不要轮换？', notice: '本周社群预测赛：猜曼城净胜球（演示）。' },
+      { code: 'CHE', name: '切尔西球迷会', comp: '英超', members: 6118, today: 33, admin: '怡保蓝军', recent: '客场酋长球场，能拿一分就好', notice: '社群规则更新：请勿刷屏（演示）。' },
+      { code: 'TOT', name: '热刺球迷会', comp: '英超', members: 3905, today: 18, admin: '战术板Ken', recent: '终结效率到底怎么了？', notice: '战术复盘每周一晚 9 点（演示）。' },
+      { code: 'RMA', name: '皇马球迷会', comp: '西甲', members: 8233, today: 66, admin: '白衣天使Leo', recent: '国家德比首发预测', notice: '国家德比夜，一起熬夜（演示）。' },
+      { code: 'BAR', name: '巴萨球迷会', comp: '西甲', members: 7950, today: 58, admin: '红蓝Messi迷', recent: '亚马尔能不能在伯纳乌发威？', notice: 'Visca Barça！德比应援帖置顶（演示）。' },
+      { code: 'BAY', name: '拜仁球迷会', comp: '德甲', members: 3120, today: 15, admin: '南部红军', recent: '德国国家德比凌晨谁一起看？', notice: 'Mia san mia（演示）。' },
+      { code: 'INT', name: '国际米兰球迷会', comp: '意甲', members: 2604, today: 11, admin: '蓝黑小马', recent: '米兰德比前瞻', notice: '米兰德比周一凌晨（演示）。' }
+    ];
+    const teamsAll = TEAMS.map((t) => {
+      const joined = !!s.joined[t.code];
+      return {
+        ...t, cc: CC[t.code], logo: LG[t.code] || '', noLogo: !LG[t.code], members: fmt(t.members + (joined && t.code !== 'MUN' && t.code !== 'ARS' ? 1 : 0)),
+        joinLabel: joined ? '已加入' : '加入社群', joinCls: joined ? 'bl-btn-s' : 'bl-btn-y',
+        open: () => this.setState({ section: 'team', teamId: t.code, teamTab: 'all', menuFor: null }),
+        toggle: () => { this.setState({ joined: { ...s.joined, [t.code]: !joined } }); this.say(joined ? '已退出 ' + t.name : '已加入 ' + t.name + '（演示）'); }
+      };
+    });
+    const q = s.teamQ.trim();
+    const teams = teamsAll.filter((t) => !q || t.name.indexOf(q) >= 0 || t.code.toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    const team = teamsAll.find((t) => t.code === s.teamId) || teamsAll[0];
+    const myTeams = teamsAll.filter((t) => s.joined[t.code]);
+
+    let list = s.posts.filter((p) => !s.hidden[p.id]);
+    let feedNote = '';
+    if (s.section === 'pred') { list = list.filter((p) => p.cat === 'pred'); feedNote = '只看赛果预测帖'; }
+    if (s.section === 'team') {
+      list = list.filter((p) => p.club === s.teamId);
+      if (s.teamTab === 'pred') list = list.filter((p) => p.cat === 'pred');
+      if (s.teamTab === 'hot') list = list.slice().sort((a, b) => b.likes - a.likes);
+    }
+    if (s.section === 'feed' || s.section === 'pred') {
+      if (s.feedTab === 'hot') { list = list.slice().sort((a, b) => b.likes - a.likes); feedNote = feedNote || '按点赞数排序'; }
+      if (s.feedTab === 'follow') { list = list.filter((p) => s.following[p.user] || p.mine); feedNote = '来自你关注的 ' + Object.keys(s.following).filter((k) => s.following[k]).length + ' 位球迷'; }
+      if (s.feedTab === 'new') feedNote = feedNote || '按发布时间排序';
+    }
+    const decorate = (p) => {
+      const liked = !!s.liked[p.id], saved = !!s.saved[p.id], boosted = !!s.boosted[p.id], fol = !!s.following[p.user];
+      const c = CAT[p.cat];
+      return {
+        ...p, cat: c[0], catCls: c[1], official: !!p.official, notOfficial: !p.official, cc: CC[p.club] || '#75777F', hc: CC[p.h], ac: CC[p.a],
+        yCat: YCAT[p.cat] || '', hasPhoto: !!p.photo, photo: p.photo || '', photoAlt: p.photoAlt || '', photoPos: p.photoPos || 'center',
+        isPredPic: !p.photo && p.cat === 'pred', isLbPic: !p.photo && p.cat === 'lb', isTopicPic: !p.photo && p.cat === 'topic', isQuotePic: !p.photo && ['pred', 'lb', 'topic'].indexOf(p.cat) < 0,
+        topic: ((p.text || '').match(/#[^#]+#/) || ['#' + (p.from || '话题') + '#'])[0], quote: ((p.text || '').split(/[。！？]/)[0] || '').slice(0, 40),
+        hl: LG[p.h] || '', al: LG[p.a] || '', noHl: !LG[p.h], noAl: !LG[p.a], clubLogo: LG[p.club] || '', noClubLogo: !LG[p.club],
+        hasBadge: !!p.badge, isPred: p.cat === 'pred', isLb: p.cat === 'lb', hasImg: !p.photo && !!p.img, imgLabel: p.img || '', hasTags: !!(p.tags && p.tags.length), tags: p.tags || [],
+        pst: p.mine ? '我的预测' : '已预测', boostable: !!p.boostable,
+        canFollow: !p.mine && !p.official, followLabel: fol ? '已关注' : '+ 关注', followCls: fol ? 'on' : '',
+        liked: liked ? 'true' : 'false', saved: saved ? 'true' : 'false', boosted: boosted ? 'true' : 'false',
+        likeCls: liked ? (p.official ? 'onw' : 'on') : '', saveCls: saved ? (p.official ? 'onw' : 'on') : '', boostCls: boosted ? 'on' : '',
+        likes: fmt(p.likes + (liked ? 1 : 0)), comments: fmt(p.comments + ((s.comments[p.id] || []).length - (this.seedComments()[p.id] || []).length)), shares: fmt(p.shares), boosts: fmt((p.boosts || 0) + (boosted ? 1 : 0)),
+        menuOpen: s.menuFor === p.id ? 'true' : 'false', menuOpenB: s.menuFor === p.id,
+        like: () => this.setState({ liked: { ...s.liked, [p.id]: !liked } }),
+        save: () => { this.setState({ saved: { ...s.saved, [p.id]: !saved } }); if (!saved) this.say('已收藏，可在「我的 › 收藏与关注」查看'); },
+        boost: () => { this.setState({ boosted: { ...s.boosted, [p.id]: !boosted } }); if (!boosted) this.say('已为 ' + p.user + ' 助力（演示）'); },
+        follow: () => { this.setState({ following: { ...s.following, [p.user]: !fol } }); if (!fol) this.say('已关注 ' + p.user); },
+        open: () => this.setState({ postOpen: p.id, menuFor: null, cDraft: '', replyTo: '' }),
+        toggleMenu: () => this.setState({ menuFor: s.menuFor === p.id ? null : p.id }),
+        report: () => { this.setState({ menuFor: null }); this.say('已收到举报，我们会尽快处理（演示）'); },
+        hide: () => { this.setState({ menuFor: null, hidden: { ...s.hidden, [p.id]: true } }); this.say('将减少此类内容推荐'); }
+      };
+    };
+    const posts = list.map(decorate);
+
+    const mkTabs = (defs, cur, key) => defs.map(([id, label]) => ({ label, on: cur === id ? 'true' : 'false', cls: cur === id ? 'on' : '', pick: () => this.setState({ [key]: id }) }));
+    const feedTabs = mkTabs([['new', '最新'], ['hot', '热门'], ['follow', '关注']], s.feedTab, 'feedTab');
+    const teamTabs = mkTabs([['all', '全部讨论'], ['pred', '赛果预测'], ['hot', '精华']], s.teamTab, 'teamTab');
+
+    const LB = {
+      streak: [['球场诗人', 14], ['胜负师阿龙', 12], ['预测机器Jason', 9], ['吉隆坡蓝月', 9], ['槟城枪手', 8], ['红魔老陈', 8], ['Kopite阿伟', 7], ['白衣天使Leo', 7], ['战术板Ken', 6], ['怡保蓝军', 6]],
+      acc: [['战术板Ken', 81], ['球场诗人', 78], ['预测机器Jason', 74], ['数据控小林', 72], ['胜负师阿龙', 71], ['吉隆坡蓝月', 69], ['Kopite阿伟', 68], ['槟城枪手', 66], ['红魔老陈', 65], ['南部红军', 64]]
+    };
+    const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
+    const top10 = LB[s.lb].map(([name, v], i) => ({ rank: i + 1, rankCls: i < 3 ? 'top' : '', name, ini: name.charAt(0), avc: avs[(name.length + i) % 8], val: s.lb === 'streak' ? v + ' 连胜' : v + '%' }));
+    const trends = [['曼联vs利物浦', '12,408'], ['B费该不该踢前腰', '3,882'], ['本轮最大冷门', '2,451'], ['国家德比谁赢', '2,105'], ['阿森纳争冠成色', '1,736']].map(([t, c], i) => ({ n: i + 1, t, c, cls: i < 3 ? 'hot' : '' }));
+
+    const MATCHES = [
+      { comp: '英超', h: 'MUN', hn: '曼联', a: 'LIV', an: '利物浦', when: '周日 00:30' },
+      { comp: '英超', h: 'MCI', hn: '曼城', a: 'TOT', an: '热刺', when: '周日 22:00' },
+      { comp: '西甲', h: 'RMA', hn: '皇马', a: 'BAR', an: '巴萨', when: '周日 04:00' },
+      { comp: '德甲', h: 'BAY', hn: '拜仁', a: 'BVB', an: '多特蒙德', when: '周日 01:30' }
+    ];
+    const cmpM = MATCHES[s.cmpMatch];
+    const cmpMatches = MATCHES.map((m, i) => ({ ...m, hc: CC[m.h], ac: CC[m.a], on: s.cmpMatch === i ? 'true' : 'false', cls: s.cmpMatch === i ? 'on' : '', pick: () => this.setState({ cmpMatch: i }) }));
+    const catDefs = [['pred', '赛果预测', '选比赛、填比分、说理由'], ['view', '赛前观点', '战术、阵容、数据分析'], ['cheer', '球队应援', '为主队打气、晒看球现场'], ['lb', '排行榜', '晒排名、连胜与胜率']];
+    const cmpCats = catDefs.map(([id, label, desc]) => ({ label, desc, on: s.cmpCat === id ? 'true' : 'false', cls: s.cmpCat === id ? 'on' : '', pick: () => this.setState({ cmpCat: id }) }));
+    const cmpClubs = ['MUN', 'LIV', 'ARS', 'MCI', 'RMA', 'BAY'].map((code) => ({ code, cc: CC[code], name: { MUN: '曼联', LIV: '利物浦', ARS: '阿森纳', MCI: '曼城', RMA: '皇马', BAY: '拜仁' }[code], on: s.cmpClub === code ? 'true' : 'false', cls: s.cmpClub === code ? 'on' : '', pick: () => this.setState({ cmpClub: code }) }));
+    const cmpTags = ['曼联vs利物浦', '曼城vs热刺', '国家德比', '战术分析', '首发预测', '数据'].map((label) => ({ label, on: s.cmpTags[label] ? 'true' : 'false', cls: s.cmpTags[label] ? 'on' : '', pick: () => this.setState({ cmpTags: { ...s.cmpTags, [label]: !s.cmpTags[label] } }) }));
+    const textLabel = { pred: '你的理由（选填）', view: '你的观点', cheer: '应援宣言', lb: '配一句话（选填）' }[s.cmpCat];
+    const ph = { pred: '说说你为什么这样预测……', view: '今天的比赛，你怎么看？', cheer: '为主队喊一句！', lb: '例如：这周继续冲榜！' }[s.cmpCat];
+    const needText = s.cmpCat === 'view' || s.cmpCat === 'cheer';
+    const cmpDisabled = needText && s.cmpText.trim().length === 0;
+    const clamp = (n) => Math.max(0, Math.min(9, n));
+
+    const publish = () => {
+      if (cmpDisabled) return;
+      this.seq += 1;
+      const id = 'new' + this.seq;
+      const base = { id, mine: true, user: '阿凯', ini: '凯', avc: 'av5', club: 'MUN', lv: 'LV.12', time: '刚刚', from: s.cmpSync ? '曼联球迷会' : '动态广场', cat: s.cmpCat, likes: 0, comments: 0, shares: 0, boosts: 0 };
+      let p = { ...base, text: s.cmpText.trim() };
+      if (s.cmpCat === 'pred') p = { ...p, text: p.text || ('我预测 ' + cmpM.hn + ' ' + s.cmpH + '–' + s.cmpA + ' ' + cmpM.an + '。'), h: cmpM.h, hn: cmpM.hn, a: cmpM.a, an: cmpM.an, score: s.cmpH + '–' + s.cmpA, matchLine: cmpM.comp + ' · ' + cmpM.when, boostable: true };
+      if (s.cmpCat === 'view') p = { ...p, tags: Object.keys(s.cmpTags).filter((k) => s.cmpTags[k]), img: s.cmpImg ? '我上传的图片（示意）' : '' };
+      if (s.cmpCat === 'cheer') p = { ...p, club: s.cmpClub, img: s.cmpImg ? '我上传的球迷照片（示意）' : '' };
+      if (s.cmpCat === 'lb') p = { ...p, text: p.text || '12月月榜第 128 名，连胜 4 场，继续冲！', lbRank: '#128', lbStreak: '4', lbAcc: '61%', boostable: true };
+      this.setState({ posts: [p].concat(s.posts), cmp: false, cmpText: '', cmpTags: {}, cmpImg: false, section: s.section === 'team' ? 'team' : 'feed', feedTab: 'new' });
+      this.say('已发布到球迷区 · 每周任务「发布1篇球迷观点」已完成（演示）');
+    };
+
+    const dpRaw = s.posts.find((p) => p.id === s.postOpen);
+    const dp = dpRaw ? decorate(dpRaw) : { cat: '', text: '' };
+    const rawC = (s.postOpen && s.comments[s.postOpen]) || [];
+    const sorted = s.sort === 'hot' ? rawC.slice().sort((a, b) => b.likes - a.likes) : rawC.slice().reverse();
+    const cmts = sorted.map((c) => {
+      const liked = !!s.cLiked[c.id];
+      return {
+        ...c, cc: CC[c.club] || '#75777F', club: c.club || '', isAuthor: dpRaw ? c.user === dpRaw.user : false,
+        hasReplies: !!(c.replies && c.replies.length), replies: (c.replies || []).map((r) => ({ ...r, isAuthor: !!r.isAuthor })),
+        likes: fmt(c.likes + (liked ? 1 : 0)), liked: liked ? 'true' : 'false', likeCls: liked ? 'on' : '',
+        like: () => this.setState({ cLiked: { ...s.cLiked, [c.id]: !liked } }),
+        reply: () => this.setState({ replyTo: c.user })
+      };
+    });
+    const send = () => {
+      const t = s.cDraft.trim();
+      if (!t || !s.postOpen) return;
+      this.seq += 1;
+      const nc = { id: 'nc' + this.seq, user: '阿凯', ini: '凯', avc: 'av5', club: 'MUN', time: '刚刚', text: (s.replyTo ? '回复 @' + s.replyTo + '：' : '') + t, likes: 0, replies: [] };
+      this.setState({ comments: { ...s.comments, [s.postOpen]: rawC.concat([nc]) }, cDraft: '', replyTo: '', sort: 'new' });
+      this.say('评论已发布（演示）');
+    };
+
+    const FP = [
+      { pid: 'p3', t: 'img', bg: '#FF6B5B', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '北伦敦炮手', ini: '炮', avc: 'av1', club: 'ARS', time: '3 小时前', cat: '球队应援', catCls: '', text: '和兄弟们在八打灵的看球派对，开波前先补充能量！今晚伦敦德比，COYG 🔴⚪', likes: '642', cmts: '58', share: '19', img: 'assets/photos/ars-fans.webp', imgAlt: '穿阿森纳球衣的球迷在路边摊喝饮料', imgPos: 'center 30%' },
+      { pid: 'p1', t: 'sc', bg: '#7CC8FF', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '红魔阿杰', ini: '杰', avc: 'av5', club: 'MUN', time: '2 小时前', cat: '赛果预测', catCls: 'k', text: '老特拉福德的夜晚交给B费。中场压迫做出来，曼联主场拿下德比！', likes: '1,284', cmts: '236', boost: '312', h: 'MUN', a: 'LIV', score: '2–1', scCap: '英超 · 周日 00:30 · 已预测' },
+      { pid: 'p4', t: 'rank', bg: '#FF9A1F', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '预测机器Jason', ini: 'J', avc: 'av3', club: 'MCI', time: '5 小时前', cat: '排行榜', catCls: '', text: '12月月榜冲到第 3！连续 9 场猜中，周日对热刺继续稳住。', likes: '1,530', cmts: '203', boost: '1,046' },
+      { pid: 'p2', t: 'img', bg: '#4FE0A6', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '安菲尔德小王子', ini: '王', avc: 'av2', club: 'LIV', time: '2 小时前', cat: '赛后讨论', catCls: '', text: '这个跪地滑行庆祝看几遍都不腻！你们给这球打几分？', likes: '2,086', cmts: '341', share: '58', img: 'assets/photos/liv-celebrate.webp', imgAlt: '利物浦球员跪地滑行庆祝进球', imgPos: 'center 35%' },
+      { pid: 'p5', t: 'topic', bg: '#FF9CC2', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '英超同学会', org: true, club: '', time: '6 小时前', cat: '主办方话题', catCls: 'r', text: '这周你觉得哪场会爆冷？留言说出理由，周日直播抽几条来聊！', likes: '2,210', cmts: '984', share: '167' },
+      { pid: 'p11', t: 'img', bg: '#B8A8FF', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '红魔小雪', ini: '雪', avc: 'av6', club: 'MUN', time: '4 小时前', cat: '现场直击', catCls: 'k', text: '排了两个小时终于拿到签名！围巾是我自己挑的，这辈子都不洗了 🔴', likes: '1,412', cmts: '187', share: '44', img: 'assets/photos/mun-sign.webp', imgAlt: '曼联球员为戴围巾的球迷签名', imgPos: 'center 40%' },
+      { pid: 'p6', t: 'q', bg: '#C6F24E', ink: '#101114', mq: 'rgba(16,17,20,.12)', name: '数据控小林', ini: '林', avc: 'av4', club: 'TOT', time: '6 小时前', cat: '赛前观点', catCls: '', text: '热刺最近 5 场的数据很有意思，周日对曼城会怎样？', likes: '418', cmts: '96', share: '12', quote: 'xG 都在 1.8 以上，终结效率却排倒数。我看好平局。' },
+      { pid: 'p8', t: 'img', bg: '#FFFFFF', ink: '#101114', mq: 'rgba(16,17,20,.07)', name: '南部红军', ini: '南', avc: 'av7', club: 'BAY', time: '9 小时前', cat: '球队应援', catCls: '', text: 'Mia san mia！拜仁今晚主场打帕德博恩，大马时间凌晨 3:30，有谁一起熬？', likes: '233', cmts: '47', share: '6', img: 'assets/photos/bay-next.webp', imgAlt: '拜仁慕尼黑下一场比赛海报', imgPos: 'center 52%' }
+    ];
+    const NPF = FP.length;
+    const cur = ((s.st % NPF) + NPF) % NPF;
+    const CLUBC = { ...CC, TOT: '#132257' };
+    const feat = FP.map((p, i) => {
+      let off = (i - cur + NPF) % NPF;
+      if (off > NPF / 2) off -= NPF;
+      const pos = off === 0 ? 'c' : off === -1 ? 'p1' : off === 1 ? 'n1' : off === -2 ? 'p2' : off === 2 ? 'n2' : 'h';
+      return {
+        ...p, pos, hidden: Math.abs(off) > 2 ? 'true' : 'false', aria: (i + 1) + ' / ' + NPF + '：' + p.name + ' · ' + p.cat,
+        isPh: p.t === 'ph', isImg: p.t === 'img', img: p.img || '', imgAlt: p.imgAlt || '', imgPos: p.imgPos || 'center',
+        isSc: p.t === 'sc', isRank: p.t === 'rank', isTopic: p.t === 'topic', isQ: p.t === 'q', isOrg: !!p.org, notOrg: !p.org, clubC: CLUBC[p.club] || '#75777F',
+        hc: CC[p.h] || '#75777F', ac: CC[p.a] || '#75777F', hl: LG[p.h] || '', al: LG[p.a] || '', noHl: !LG[p.h], noAl: !LG[p.a], clubLogo: LG[p.club] || '', noClubLogo: !LG[p.club],
+        boost: p.boost || '', share: p.share || '',
+        go: () => { if (this.sMoved) return; if (off === 0) this.setState({ postOpen: p.pid }); else this.setState({ st: i }); }
+      };
+    });
+    const pc = FP[cur];
+    const stDots = FP.map((p, i) => ({ cls: i === cur ? 'on' : '', on: i === cur ? 'true' : 'false', label: '第 ' + (i + 1) + ' 条：' + p.name, go: () => this.setState({ st: i }) }));
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const barTabs = [['new', '最新'], ['hot', '热门'], ['follow', '关注'], ['pred', '只看预测'], ['teams', '球队社群']].map(([id, label]) => {
+      const on = id === 'pred' ? s.section === 'pred' : id === 'teams' ? (s.section === 'teams' || s.section === 'team') : (s.section === 'feed' && s.feedTab === id);
+      return { label, on: on ? 'true' : 'false', cls: on ? 'on' : '', pick: () => (id === 'pred' ? this.setState({ section: 'pred', feedTab: 'new', menuFor: null }) : id === 'teams' ? this.setState({ section: 'teams', menuFor: null }) : this.setState({ section: 'feed', feedTab: id, menuFor: null })) };
+    });
+    const sec = s.section;
+    return {
+      feat, stDots, stBg: pc.bg, stInk: pc.ink, stMq: pc.mq, stNo: pad2(cur + 1), stLabel: pc.name + ' · ' + pc.cat,
+      stDragCls: s.stDrag ? 'drag' : '', stPrev: this.stPrev, stNext: this.stNext, stKey: this.stKey, stDown: this.stDown, stMove: this.stMove, stUp: this.stUp,
+      openFeat: () => this.setState({ postOpen: pc.pid }), barTabs, notTeam: sec !== 'team',
+      navFeed: sec === 'feed' ? 'on' : '', navPred: sec === 'pred' ? 'on' : '', navTeams: (sec === 'teams' || sec === 'team') ? 'on' : '',
+      goFeed: () => this.setState({ section: 'feed', menuFor: null }), goPred: () => this.setState({ section: 'pred', menuFor: null }), goTeams: () => this.setState({ section: 'teams', menuFor: null }),
+      showFeedTop: sec === 'feed' || sec === 'pred', showFeedBar: sec === 'feed' || sec === 'pred', isTeams: sec === 'teams', isTeam: sec === 'team', showPosts: sec !== 'teams',
+      feedTabs, feedNote, teamTabs, posts, postCount: posts.length, postsEmpty: sec !== 'teams' && posts.length === 0,
+      emptyTitle: s.feedTab === 'follow' ? '你关注的球迷还没有发帖' : '这里还没有内容', emptyDesc: s.feedTab === 'follow' ? '去「最新」看看，关注几位有趣的球迷吧' : '成为第一个发帖的球迷',
+      teams, teamsEmpty: teams.length === 0, teamQ: s.teamQ, onTeamQ: (e) => this.setState({ teamQ: e.target.value }),
+      team, myTeams, joinedCount: myTeams.length,
+      top10, lbIsStreak: s.lb === 'streak' ? 'true' : 'false', lbIsAcc: s.lb === 'acc' ? 'true' : 'false', lbStreakCls: s.lb === 'streak' ? 'on' : '', lbAccCls: s.lb === 'acc' ? 'on' : '',
+      setStreak: () => this.setState({ lb: 'streak' }), setAcc: () => this.setState({ lb: 'acc' }), trends,
+      openCmpView: () => this.openCmp('view'), openCmpPred: () => this.openCmp('pred'), openCmpCheer: () => this.openCmp('cheer'), openCmpLb: () => this.openCmp('lb'),
+      cmpOpen: s.cmp, closeCmp: () => this.setState({ cmp: false }), cmpCats,
+      cmpIsPred: s.cmpCat === 'pred', cmpIsView: s.cmpCat === 'view', cmpIsCheer: s.cmpCat === 'cheer', cmpIsLb: s.cmpCat === 'lb',
+      cmpCanImg: s.cmpCat === 'view' || s.cmpCat === 'cheer', cmpImg: s.cmpImg, cmpNoImg: !s.cmpImg,
+      addImg: () => this.setState({ cmpImg: true }), removeImg: () => this.setState({ cmpImg: false }),
+      cmpMatches, cmpM, cmpH: s.cmpH, cmpA: s.cmpA,
+      hPlus: () => this.setState({ cmpH: clamp(s.cmpH + 1) }), hMinus: () => this.setState({ cmpH: clamp(s.cmpH - 1) }),
+      aPlus: () => this.setState({ cmpA: clamp(s.cmpA + 1) }), aMinus: () => this.setState({ cmpA: clamp(s.cmpA - 1) }),
+      cmpClubs, cmpTags, cmpTextLabel: textLabel, cmpPh: ph, cmpText: s.cmpText, cmpLen: s.cmpText.length,
+      onCmpText: (e) => this.setState({ cmpText: e.target.value.slice(0, 500) }),
+      cmpSync: s.cmpSync, toggleSync: () => this.setState({ cmpSync: !s.cmpSync }),
+      cmpDisabled, cmpBtnCls: cmpDisabled ? 'dis' : '', cmpFootNote: cmpDisabled ? '写点内容再发布吧' : '发布后可在「我的 › 我的内容」查看', publish,
+      detailOpen: !!dpRaw, dp, closePost: () => this.setState({ postOpen: null }),
+      cmts, cmtCount: rawC.length, cmtEmpty: rawC.length === 0,
+      sortIsHot: s.sort === 'hot' ? 'true' : 'false', sortIsNew: s.sort === 'new' ? 'true' : 'false', sortHotCls: s.sort === 'hot' ? 'on' : '', sortNewCls: s.sort === 'new' ? 'on' : '',
+      sortHot: () => this.setState({ sort: 'hot' }), sortNew: () => this.setState({ sort: 'new' }),
+      cDraft: s.cDraft, onDraft: (e) => this.setState({ cDraft: e.target.value }), cmtPh: s.replyTo ? '回复 @' + s.replyTo : '写下你的评论……',
+      sendDisabled: s.cDraft.trim().length === 0, sendCls: s.cDraft.trim().length === 0 ? 'dis' : '', send,
+      share: () => this.say('分享链接已复制（演示）'),
+      notice: () => this.say('你有 3 条新通知（通知中心将在下一版设计）'),
+      toast: s.toast
+    };
+  }
+}
+DCLite.mount(Component, {});
+</script>
+</body>
+</html>

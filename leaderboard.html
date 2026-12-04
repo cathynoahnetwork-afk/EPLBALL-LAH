@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排行榜 · 英超同学会</title>
+<meta name="description" content="英超同学会 × Ball-lah 球迷社区：每周课题、球迷区、预测与排行榜。開波啦！">
+<link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFE000}
+a{color:inherit}a:hover{color:inherit}
+.bl-app sc-for,.bl-app sc-if{display:contents}
+.lb-head{padding:40px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.lb-title{font-size:96px;line-height:84px}
+.lb-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.lb-cats{display:flex;gap:8px;flex-wrap:wrap}
+.lb-cat{min-height:64px;padding:10px 20px 10px 14px;border-radius:12px;border:1px solid #32343A;background:#202227;color:#A1A1AA;display:flex;align-items:center;gap:12px;text-align:left;transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out}
+.lb-cat:hover{color:#F5F5F5;border-color:#75777F}
+.lb-cat.on{background:#FFE0001F;border-color:#FFE000;color:#FFE000}
+.lb-cat-ic{width:40px;height:40px;border-radius:10px;background:#101114;display:grid;place-items:center;flex:0 0 auto}
+.lb-cat b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:22px}
+.lb-cat span.s{font-size:14px;line-height:16px;color:#909099}
+.lb-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.lb-main{grid-column:span 8;display:flex;flex-direction:column;gap:16px;min-width:0}
+.lb-side{grid-column:span 4;display:flex;flex-direction:column;gap:16px;min-width:0}
+.lb-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.lb-pod{background:#202227;border:1px solid #32343A;border-radius:16px;padding:72px 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative;overflow:hidden;min-width:0}
+.lb-pod.p1{padding-top:96px;border-color:#FFE000}
+.lb-pod-rank{position:absolute;top:12px;left:18px;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:80px;line-height:72px;color:#FFE000;font-variant-numeric:tabular-nums}
+.lb-pod.p1 .lb-pod-rank{font-size:104px;line-height:92px}
+.lb-pod-tag{position:absolute;top:22px;right:16px}
+.lb-pod-name{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:700;max-width:100%}
+.lb-pod-val{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:48px;line-height:48px;font-variant-numeric:tabular-nums}
+.lb-pod.p1 .lb-pod-val{font-size:64px;line-height:60px}
+.lb-list{background:#202227;border:1px solid #32343A;border-radius:16px;overflow:hidden}
+.lb-row{display:grid;grid-template-columns:72px 40px minmax(0,1fr) 120px 120px;align-items:center;gap:14px;min-height:64px;padding:8px 20px;border-bottom:1px solid #32343A}
+.lb-row:last-child{border-bottom:0}
+.lb-row.hd{min-height:44px;background:#282A30;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA;font-weight:500}
+.lb-row.me{background:#FFE0001F;border-top:1px solid #32343A}
+.lb-rk{display:flex;align-items:center;gap:8px}
+.lb-tr{display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lb-num-r{text-align:right}
+.lb-badge{display:flex;align-items:center;gap:12px;min-height:56px}
+.lb-badge-ic{width:44px;height:44px;border-radius:999px;border:2px solid #75777F;display:grid;place-items:center;flex:0 0 auto;color:#F5F5F5;background:#282A30}
+.lb-badge-ic.got{border-color:#FFE000;color:#FFE000;background:#FFE0001F}
+@media (max-width:1199px){.lb-main,.lb-side{grid-column:span 6}.lb-title{font-size:72px;line-height:64px}}
+@media (max-width:767px){
+.lb-main,.lb-side{grid-column:span 2}
+.lb-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lb-title{font-size:56px;line-height:52px}
+.lb-cat{flex:1;min-width:0;padding:8px 10px;gap:8px}
+.lb-cat span.s{display:none}
+.lb-cat-ic{width:32px;height:32px}
+.lb-podium{gap:8px}
+.lb-pod{padding:52px 8px 16px}
+.lb-pod.p1{padding-top:64px}
+.lb-pod-rank{font-size:48px;line-height:44px;left:10px;top:8px}
+.lb-pod.p1 .lb-pod-rank{font-size:56px;line-height:52px}
+.lb-pod-tag{display:none}
+.lb-pod .bl-av.lg{width:48px;height:48px;font-size:18px}
+.lb-pod-name{font-size:14px}
+.lb-pod-val,.lb-pod.p1 .lb-pod-val{font-size:32px;line-height:32px}
+.lb-pod .lb-pod-sub{display:none}
+.lb-row{grid-template-columns:52px 32px minmax(0,1fr) 72px;padding:8px 12px;gap:10px}
+.lb-row .lb-c5{display:none}
+.lb-row .bl-av{width:32px;height:32px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<template id="dc-template" data-props='{"$preview":{"width":1440,"height":2450}}'>
+<div class="bl-app" style="background:#FFE000;color:#101114">
+
+<div class="bl-demo"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>原型演示 V1.0</b> · 排名、球迷身份与统计均为演示数据；榜单计算方式待主办方确认</span></div>
+
+<header class="bl-top">
+<div class="bl-top-in">
+<a class="bl-lock" href="index.html" aria-label="Ball-lah × 英超同学会 首页">
+<span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
+<span class="bl-lock-x">×</span>
+<img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
+</a>
+<nav class="bl-nav" aria-label="主导航">
+<a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="community.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a href="predictions.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
+<a class="on" href="leaderboard.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="profile.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+</nav>
+<div class="bl-top-r">
+<div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
+<button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
+<a class="bl-me" href="profile.html" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
+</div>
+</div>
+</header>
+
+<main class="bl-wrap">
+<section class="lb-head">
+<div>
+<span class="bl-kicker">Leaderboard · {{ periodKick }}</span>
+<h1 class="bl-disp lb-title" style="margin-top:12px">Top of the class.</h1>
+<p class="bl-zh" style="font-size:20px;line-height:28px;font-weight:700;margin-top:12px">排行榜 · <span class="bl-sec" style="font-weight:500">看看谁才是全马最懂球的球迷</span></p>
+</div>
+<div class="bl-seg" role="tablist" aria-label="榜单周期">
+<button class="{{ monCls }}" role="tab" aria-selected="{{ isMon }}" onClick="{{ setMon }}">月榜 · 12月</button>
+<button class="{{ seaCls }}" role="tab" aria-selected="{{ isSea }}" onClick="{{ setSea }}">赛季榜 · 2026/27</button>
+</div>
+</section>
+
+<div class="lb-ctrl">
+<div class="lb-cats" role="tablist" aria-label="榜单类别">
+<button class="lb-cat {{ catStreakCls }}" role="tab" aria-selected="{{ catIsStreak }}" onClick="{{ setStreak }}"><span class="lb-cat-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><span><b>连胜</b><span class="s">连续猜中胜负的场次</span></span></button>
+<button class="lb-cat {{ catAccCls }}" role="tab" aria-selected="{{ catIsAcc }}" onClick="{{ setAcc }}"><span class="lb-cat-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><span><b>胜率</b><span class="s">猜中胜负的比例</span></span></button>
+<button class="lb-cat {{ catBoostCls }}" role="tab" aria-selected="{{ catIsBoost }}" onClick="{{ setBoost }}"><span class="lb-cat-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></span><span><b>助力（人气）</b><span class="s">来自球迷区的支持</span></span></button>
+</div>
+<span class="bl-cap bl-mut bl-zh">统计至 12月6日 23:00 · 每小时更新（演示）</span>
+</div>
+
+<div class="lb-cols">
+<div class="lb-main">
+<div class="lb-podium" aria-label="前三名">
+<sc-for list="{{ podium }}" as="u" hint-placeholder-count="3">
+<article class="lb-pod {{ u.pcls }}" aria-label="{{ u.aria }}">
+<span class="lb-pod-rank" aria-hidden="true">{{ u.rk }}</span>
+<sc-if value="{{ u.isFirst }}" hint-placeholder-val="{{ false }}"><span class="bl-slash lb-pod-tag"><span>No.1</span></span></sc-if>
+<span class="bl-av lg {{ u.avc }}">{{ u.ini }}</span>
+<div class="lb-pod-name bl-ell">{{ u.name }}</div>
+<div class="bl-row" style="gap:6px;justify-content:center"><span class="bl-crest xs" style="border-color: {{ u.cc }}">{{ u.club }}</span><span class="bl-lv">LV.{{ u.lv }}</span></div>
+<div class="lb-pod-val">{{ u.val }}</div>
+<span class="bl-zh-label bl-sec">{{ metricLabel }}</span>
+<span class="bl-cap bl-mut lb-pod-sub">{{ u.sub }}</span>
+</article>
+</sc-for>
+</div>
+
+<div class="lb-list" role="table" aria-label="排行榜 第 4 至 20 名">
+<div class="lb-row hd" role="row"><span role="columnheader">排名</span><span></span><span role="columnheader">球迷</span><span class="lb-num-r" role="columnheader">{{ metricLabel }}</span><span class="lb-num-r lb-c5" role="columnheader">{{ subLabel }}</span></div>
+<sc-for list="{{ rest }}" as="u" hint-placeholder-count="17">
+<div class="lb-row" role="row">
+<span class="lb-rk" role="cell"><span class="bl-stat-sm" style="width:28px">{{ u.rank }}</span><span class="lb-tr {{ u.trCls }}" aria-label="{{ u.trAria }}">{{ u.tr }}</span></span>
+<span class="bl-av {{ u.avc }}">{{ u.ini }}</span>
+<span role="cell" style="min-width:0"><span class="bl-row" style="gap:8px"><b class="bl-zh bl-ell" style="font-size:15px">{{ u.name }}</b><span class="bl-lv">LV.{{ u.lv }}</span></span><span class="bl-row bl-cap bl-mut" style="gap:6px;margin-top:4px"><span class="bl-crest xs" style="border-color: {{ u.cc }}">{{ u.club }}</span>{{ u.clubName }}</span></span>
+<span class="bl-stat lb-num-r" role="cell">{{ u.val }}</span>
+<span class="bl-cap bl-sec lb-num-r lb-c5" role="cell">{{ u.sub }}</span>
+</div>
+</sc-for>
+<div class="lb-row me" role="row">
+<span class="lb-rk" role="cell"><span class="bl-stat-sm bl-y" style="width:40px">{{ me.rank }}</span></span>
+<span class="bl-av av5">凯</span>
+<span role="cell" style="min-width:0"><span class="bl-row" style="gap:8px"><b class="bl-zh" style="font-size:15px">阿凯（我）</b><span class="bl-lv">LV.12</span></span><span class="bl-row bl-cap bl-sec" style="gap:6px;margin-top:4px"><span class="bl-crest xs" style="border-color:#DA291C">MUN</span>曼联</span></span>
+<span class="bl-stat bl-y lb-num-r" role="cell">{{ me.val }}</span>
+<span class="bl-cap bl-sec lb-num-r lb-c5" role="cell">{{ me.sub }}</span>
+</div>
+</div>
+<p class="bl-cap bl-mut bl-zh">{{ ruleLine }}</p>
+</div>
+
+<aside class="lb-side">
+<div class="bl-card">
+<span class="bl-kicker">My rank · {{ periodShort }}</span>
+<div class="bl-row" style="gap:16px;margin-top:14px">
+<span class="bl-av lg av5">凯</span>
+<div><div class="bl-zh-label bl-sec">我的{{ metricLabel }}排名</div><div class="bl-score-xl bl-y" style="margin-top:4px">{{ me.rank }}</div></div>
+</div>
+<div class="bl-in" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px">
+<div><div class="bl-zh-label bl-sec">{{ metricLabel }}</div><div class="bl-stat" style="margin-top:6px">{{ me.val }}</div></div>
+<div><div class="bl-zh-label bl-sec">较上周</div><div class="bl-stat bl-ok" style="margin-top:6px"><span class="bl-row" style="gap:4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>{{ me.up }}</span></div></div>
+</div>
+<p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:14px">{{ me.gap }}</p>
+<div class="bl-row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
+<a class="bl-btn bl-btn-y bl-grow" href="predictions.html">去预测，冲榜</a>
+<a class="bl-btn bl-btn-s" href="compose.html">晒我的排名</a>
+</div>
+</div>
+
+<div class="bl-card c">
+<div class="bl-ch-t" style="margin-bottom:10px"><span class="bl-kicker">How it ranks</span><h2 class="bl-zh-h3" style="font-size:18px">榜单说明</h2></div>
+<div class="bl-stack" style="gap:12px">
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>连胜：</b><span class="bl-sec">连续猜中比赛胜负的场次，猜错即重新计算。</span></p></div>
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>胜率：</b><span class="bl-sec">猜中胜负场次 ÷ 已结算预测场次；月榜需至少 20 场才上榜（演示门槛）。</span></p></div>
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>助力（人气）：</b><span class="bl-sec">反映球迷在球迷区获得的支持，具体计算方式待定。</span></p></div>
+</div>
+</div>
+
+<div class="bl-card c">
+<div class="bl-ch-t" style="margin-bottom:6px"><span class="bl-kicker">Badges</span><h2 class="bl-zh-h3" style="font-size:18px">榜单徽章</h2></div>
+<div class="lb-badge"><span class="lb-badge-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span><div class="bl-grow"><b class="bl-zh" style="font-size:14px">月榜 Top 3</b><div class="bl-cap bl-mut">每月前三名获得限定徽章</div></div><span class="bl-tag">未获得</span></div>
+<div class="lb-badge"><span class="lb-badge-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span><div class="bl-grow"><b class="bl-zh" style="font-size:14px">月榜 Top 100</b><div class="bl-cap bl-mut">还差 28 名</div></div><span class="bl-tag">进行中</span></div>
+<div class="lb-badge"><span class="lb-badge-ic got"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><div class="bl-grow"><b class="bl-zh" style="font-size:14px">连胜达人</b><div class="bl-cap bl-mut">单月连胜达到 8 场</div></div><span class="bl-tag bl-tag-y">已获得</span></div>
+<p class="bl-cap bl-mut bl-zh" style="margin-top:8px">排名与徽章是荣誉奖励，不涉及任何现金或实物兑换。</p>
+</div>
+</aside>
+</div>
+
+<footer class="bl-foot"><div class="bl-foot-in"><div class="bl-row" style="gap:16px;flex-wrap:wrap"><span class="bl-disp" style="font-size:28px;line-height:28px">Beyond the 90.</span><span class="bl-zh bl-sec">足球不止于90分钟。</span></div><p class="bl-cap bl-mut bl-zh">健康竞争 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p></div></footer>
+</main>
+
+<nav class="bl-bnav" aria-label="底部导航">
+<a href="index.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="community.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="mid-a" href="predictions.html"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
+<a class="on" href="leaderboard.html" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="profile.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+</nav>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div class="bl-toast" role="status"><svg class="ic bl-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ toast }}</div>
+</sc-if>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 'streak', per: 'm', toast: '' };
+  }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  say(msg) { this.setState({ toast: msg }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  renderVals() {
+    const s = this.state;
+    const CC = { MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', JUV: '#9A9BA1', PSG: '#004170' };
+    const CN = { MUN: '曼联', LIV: '利物浦', ARS: '阿森纳', CHE: '切尔西', MCI: '曼城', TOT: '热刺', RMA: '皇马', BAR: '巴萨', BAY: '拜仁', BVB: '多特蒙德', INT: '国际米兰', JUV: '尤文图斯', PSG: '巴黎圣日耳曼' };
+    const fmt = (n) => Number(n).toLocaleString('en-US');
+    // name, club, lv, streakM, bestM, streakS, bestS, accM, nM, accS, nS, boostM, postsM, boostS, postsS
+    const U = [
+      ['球场诗人', 'ARS', 26, 14, 14, 16, 16, 78, 41, 72, 168, 2310, 18, 9820, 71],
+      ['胜负师阿龙', 'LIV', 22, 12, 12, 13, 13, 71, 38, 69, 152, 1880, 12, 7640, 54],
+      ['预测机器Jason', 'MCI', 24, 9, 11, 12, 15, 74, 46, 70, 171, 4206, 31, 15330, 120],
+      ['吉隆坡蓝月', 'MCI', 19, 9, 9, 11, 11, 69, 35, 66, 140, 980, 7, 4120, 30],
+      ['红魔老陈', 'MUN', 21, 8, 10, 12, 12, 65, 40, 64, 160, 3120, 26, 11870, 98],
+      ['槟城枪手', 'ARS', 17, 8, 8, 10, 10, 66, 33, 63, 129, 1260, 9, 5010, 41],
+      ['白衣天使Leo', 'RMA', 13, 7, 7, 9, 9, 62, 29, 61, 118, 2050, 15, 8140, 66],
+      ['Kopite阿伟', 'LIV', 10, 7, 7, 8, 8, 68, 31, 62, 121, 1410, 11, 6220, 52],
+      ['怡保蓝军', 'CHE', 15, 6, 8, 10, 10, 63, 30, 60, 133, 760, 5, 3390, 27],
+      ['战术板Ken', 'TOT', 20, 6, 9, 9, 11, 81, 26, 74, 110, 1930, 14, 7050, 60],
+      ['数据控小林', 'TOT', 9, 5, 6, 8, 8, 72, 25, 68, 98, 1640, 13, 6580, 57],
+      ['南部红军', 'BAY', 7, 5, 5, 7, 7, 64, 22, 61, 87, 640, 4, 2450, 19],
+      ['北伦敦炮手', 'ARS', 11, 5, 6, 9, 9, 60, 28, 59, 115, 2480, 17, 9110, 74],
+      ['安菲尔德小王子', 'LIV', 15, 4, 7, 8, 9, 59, 33, 58, 126, 2960, 22, 10020, 88],
+      ['红魔阿杰', 'MUN', 18, 4, 8, 11, 11, 63, 36, 62, 147, 3870, 29, 13640, 109],
+      ['蓝黑小马', 'INT', 8, 4, 5, 7, 7, 58, 21, 57, 80, 420, 3, 1960, 15],
+      ['巴黎铁塔', 'PSG', 6, 3, 4, 6, 6, 61, 18, 60, 66, 380, 3, 1540, 12],
+      ['红蓝Messi迷', 'BAR', 12, 3, 5, 8, 8, 57, 27, 56, 104, 1720, 12, 6900, 58],
+      ['多特黄黑', 'BVB', 9, 3, 4, 7, 7, 60, 20, 58, 79, 510, 4, 2080, 16],
+      ['都灵老妇', 'JUV', 10, 3, 4, 6, 6, 56, 24, 57, 92, 470, 4, 2210, 18]
+    ];
+    const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
+    const m = s.per === 'm';
+    const rows = U.map((u, i) => {
+      const [name, club, lv, sM, bM, sS, bS, aM, nM, aS, nS, boM, pM, boS, pS] = u;
+      let key, val, sub;
+      if (s.cat === 'streak') { key = m ? sM : sS; val = key + ' 场'; sub = '最高 ' + (m ? bM : bS) + ' 场'; }
+      if (s.cat === 'acc') { key = m ? aM : aS; val = key + '%'; sub = '已结算 ' + (m ? nM : nS) + ' 场'; }
+      if (s.cat === 'boost') { key = m ? boM : boS; val = fmt(key); sub = '帖子 ' + (m ? pM : pS) + ' 篇'; }
+      const tie = s.cat === 'acc' ? (m ? nM : nS) : (s.cat === 'streak' ? (m ? aM : aS) : 0);
+      return { name, club, lv, key, tie, val, sub, cc: CC[club], clubName: CN[club], ini: name.charAt(0), avc: avs[(name.length + i) % 8], idx: i };
+    }).sort((a, b) => (b.key - a.key) || (b.tie - a.tie));
+    const ci = { streak: 0, acc: 1, boost: 2 }[s.cat] + (m ? 0 : 3);
+    const ranked = rows.map((r, i) => {
+      const t = (r.idx * 7 + ci * 3) % 6;
+      const tr = ['↑2', '↓1', '–', '↑1', '↑3', '↓2'][t];
+      return { ...r, rank: i + 1, tr, trCls: tr.charAt(0) === '↑' ? 'bl-ok' : tr.charAt(0) === '↓' ? 'bl-err' : 'bl-mut', trAria: tr.charAt(0) === '↑' ? '上升 ' + tr.slice(1) + ' 名' : tr.charAt(0) === '↓' ? '下降 ' + tr.slice(1) + ' 名' : '排名不变' };
+    });
+    const top3 = ranked.slice(0, 3).map((r, i) => ({ ...r, rk: '0' + (i + 1), pcls: 'p' + (i + 1), isFirst: i === 0, aria: '第 ' + (i + 1) + ' 名 ' + r.name }));
+    const podium = [top3[1], top3[0], top3[2]];
+    const rest = ranked.slice(3);
+    const ME = {
+      streak: { m: ['#128', '4 场', '最高 9 场', '12', '再连续猜中 2 场，就能进入月榜前 100。'], s: ['#342', '4 场', '最高 9 场', '35', '赛季榜按全季最长连胜计算，继续保持！'] },
+      acc: { m: ['#96', '61%', '已结算 23 场', '8', '胜率再提升 2%，有望进入前 80 名。'], s: ['#275', '61%', '已结算 85 场', '21', '赛季榜需至少 60 场已结算预测（演示门槛）。'] },
+      boost: { m: ['#210', '236', '帖子 6 篇', '17', '多发优质观点，获得更多球迷助力。'], s: ['#508', '1,180', '帖子 24 篇', '44', '人气榜计算方式待定，此处为演示数值。'] }
+    };
+    const mm = ME[s.cat][m ? 'm' : 's'];
+    const me = { rank: mm[0], val: mm[1], sub: mm[2], up: mm[3], gap: mm[4] };
+    const labels = { streak: ['连胜', '最高连胜'], acc: ['胜率', '已结算场次'], boost: ['助力值', '发帖数'] };
+    const rule = { streak: '连胜相同时，按胜率排序。', acc: '胜率相同时，按已结算场次排序；未达最低场次的球迷不上榜。', boost: '助力（人气）的计算方式尚未确定，当前数值仅用于演示。' };
+    return {
+      podium, rest, me, metricLabel: labels[s.cat][0], subLabel: labels[s.cat][1], ruleLine: rule[s.cat] + (m ? ' 月榜每月 1 日重置。' : ' 赛季榜统计 2026/27 全季。'),
+      periodKick: m ? 'December 2026' : 'Season 2026/27', periodShort: m ? '12月月榜' : '2026/27 赛季',
+      catIsStreak: s.cat === 'streak' ? 'true' : 'false', catIsAcc: s.cat === 'acc' ? 'true' : 'false', catIsBoost: s.cat === 'boost' ? 'true' : 'false',
+      catStreakCls: s.cat === 'streak' ? 'on' : '', catAccCls: s.cat === 'acc' ? 'on' : '', catBoostCls: s.cat === 'boost' ? 'on' : '',
+      setStreak: () => this.setState({ cat: 'streak' }), setAcc: () => this.setState({ cat: 'acc' }), setBoost: () => this.setState({ cat: 'boost' }),
+      isMon: m ? 'true' : 'false', isSea: m ? 'false' : 'true', monCls: m ? 'on' : '', seaCls: m ? '' : 'on',
+      setMon: () => this.setState({ per: 'm' }), setSea: () => this.setState({ per: 's' }),
+      notice: () => this.say('你有 3 条新通知（通知中心将在下一版设计）'),
+      toast: s.toast
+    };
+  }
+}
+DCLite.mount(Component, {});
+</script>
+</body>
+</html>
