@@ -350,6 +350,8 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .y-foot-links a:hover{background:#202227}
 @media (max-width:1100px){.y-foot-big{font-size:96px}.y-foot-top{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
 @media (max-width:767px){.y-foot{margin:56px 0 -72px;padding:36px 20px 112px;border-radius:28px 28px 0 0}.y-foot::before{display:none}.y-foot-big,.y-foot-links{display:none}.y-foot-in{gap:24px}.y-foot-top{grid-template-columns:minmax(0,1fr);gap:24px}}
+/* ===== 暂时隐藏：UGC 内容 + 球队社群（恢复方法：删掉这一段，并把脚本里的 UGC_ON 改成 true）===== */
+.x-ugc{display:none !important}
 </style>
 </head>
 <body>
@@ -367,13 +369,12 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </a>
 <nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
 <a href="{{ L.Main }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="x-ugc" href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
 <a class="on" href="{{ L.Predictions }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
 <a href="{{ L.Leaderboard }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
 <a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 <div class="bl-top-r">
-<div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
 <button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
 <a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
 </div>
@@ -537,7 +538,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </div>
 <div class="y-foot-row">
-<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a class="x-ugc" href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
 <p class="bl-cap bl-zh" style="color:#A1A1AA">预测免费参与 · 无投注、无赔率、无现金奖励 · 原型演示数据</p>
 </div>
 </div>
@@ -545,7 +546,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 
 <nav class="bl-bnav" aria-label="底部导航">
 <a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="x-ugc" href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
 <a class="mid-a on" href="{{ L.Predictions }}" aria-current="page"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
 <a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
 <a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
@@ -602,7 +603,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div>
 <label class="bl-label" for="pr-note">写写你的理由（选填）</label>
 <textarea id="pr-note" class="bl-ta" style="min-height:88px" placeholder="例如：主队中场压迫更强，主场一球小胜。" value="{{ note }}" onChange="{{ onNote }}" maxlength="140"></textarea>
-<div class="bl-between" style="margin-top:4px"><label class="bl-check" style="min-height:40px"><input type="checkbox" checked="{{ sync }}" onChange="{{ toggleSync }}">同步发布到球迷区</label><span class="bl-cap bl-mut">{{ noteLen }}/140</span></div>
+<div class="bl-between" style="margin-top:4px"><label class="x-ugc bl-check" style="min-height:40px"><input type="checkbox" checked="{{ sync }}" onChange="{{ toggleSync }}">同步发布到球迷区</label><span class="bl-cap bl-mut" style="margin-left:auto">{{ noteLen }}/140</span></div>
 </div>
 <button class="bl-btn bl-btn-y bl-btn-lg bl-btn-w" onClick="{{ submit }}">{{ submitLabel }}</button>
 <p class="bl-cap bl-mut bl-zh" style="text-align:center">预测免费 · 开球前 15 分钟截止，截止前可随时修改</p>
@@ -616,7 +617,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="bl-row" style="gap:8px;flex-wrap:wrap;justify-content:center">
 <button class="bl-btn bl-btn-s" onClick="{{ edit }}">修改答案</button>
 <a class="bl-btn bl-btn-s" href="{{ L.Profile }}">查看我的预测</a>
-<a class="bl-btn bl-btn-g" href="{{ L.Composer }}">分享到球迷区</a>
+<a class="x-ugc bl-btn bl-btn-g" href="{{ L.Composer }}">分享到球迷区</a>
 </div>
 </div>
 <div class="bl-in bl-between"><span class="bl-zh-label bl-sec">完成后可得（演示规则）</span><span class="bl-zh" style="font-size:14px">比分 <b class="bl-y bl-num" style="font-size:18px">+30</b> · 胜负 <b class="bl-y bl-num" style="font-size:18px">+10</b></span></div>
@@ -803,7 +804,7 @@ class Component extends DCLogic {
     this.state = {
       tab: v === 'official' ? 'off' : 'match', st: 'all',
       preds: { f2: { h: 2, a: 1 }, fN: { h: 2, a: 1 }, f3: { h: 1, a: 1 }, f7: { h: 1, a: 0 }, fJ: { h: 1, a: 0 }, fL: { h: 2, a: 1 }, fO: { h: 2, a: 0 } },
-      sel: v === 'detail' ? 'f1' : null, confirm: false, dh: 2, da: 1, note: '', sync: true,
+      sel: v === 'detail' ? 'f1' : null, confirm: false, dh: 2, da: 1, note: '', sync: false,
       offFilter: 'all', offPick: null, offSubmitted: false, off2Pick: 'MUN', off2Editing: false,
       now: Date.now(), toast: '',
       sayl: '', sayr: '', nl: 0, nr: 0, jl: 0, jr: 0, hint: true
@@ -828,7 +829,7 @@ class Component extends DCLogic {
   say(msg) { this.setState({ toast: msg }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
   openMatch(m) {
     const p = this.state.preds[m.id];
-    this.setState({ sel: m.id, confirm: false, dh: p ? p.h : 0, da: p ? p.a : 0, note: '', sync: true });
+    this.setState({ sel: m.id, confirm: false, dh: p ? p.h : 0, da: p ? p.a : 0, note: '', sync: false });
   }
   // inside a phone artboard (mobile="yes") links go to the phone artboards, not the desktop ones
   links() {

@@ -875,6 +875,11 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .y-foot-in{gap:24px}
 .y-foot-top{gap:24px}
 }
+/* ===== 暂时隐藏：UGC 内容 + 球队社群（恢复方法：删掉这一段，并把脚本里的 UGC_ON 改成 true）===== */
+.x-ugc{display:none !important}
+.y-bento{grid-template-areas:"off off fx fx" "lb lb ms ms"}
+@media (max-width:1100px){.y-bento{grid-template-areas:"off off" "fx fx" "lb lb" "ms ms"}}
+@media (max-width:640px){.y-bento{grid-template-areas:"off" "fx" "lb" "ms"}}
 </style>
 </head>
 <body>
@@ -1009,13 +1014,12 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </a>
 <nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
 <a class="on" href="{{ L.Main }}" aria-current="page">首页</a>
-<a href="{{ L.Community }}">球迷区</a>
+<a class="x-ugc" href="{{ L.Community }}">球迷区</a>
 <a href="{{ L.Predictions }}">预测</a>
 <a href="{{ L.Leaderboard }}">排行榜</a>
 <a href="{{ L.Profile }}">我的</a>
 </nav>
 <div class="bl-top-r">
-<div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16" style="color:#FFE000" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
 <button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ openNotice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
 <a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:700">阿凯</span></a>
 </div>
@@ -1063,7 +1067,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <h1 class="y-ttl"><span class="y-ttl-s">英超同学会</span><span class="y-ttl-b"><span class="y-3d"><span class="y-l x" aria-hidden="true" style="--k:14;--ca:#E87500;--cb:#36040A"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:13;--ca:#FF8E00;--cb:#65090E"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:12;--ca:#FF9100;--cb:#6C0A0F"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:11;--ca:#FF9500;--cb:#730B10"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:10;--ca:#FF9800;--cb:#7A0C12"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:9;--ca:#FF9C00;--cb:#810D13"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:8;--ca:#FF9F00;--cb:#880E14"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:7;--ca:#FFA300;--cb:#8E0E15"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:6;--ca:#FFA600;--cb:#950F16"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:5;--ca:#FFAA00;--cb:#9C1017"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:4;--ca:#FFAD00;--cb:#A31119"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:3;--ca:#FFB100;--cb:#AA121A"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:2;--ca:#FFB400;--cb:#B1131B"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:1;--ca:#FFB800;--cb:#B8141C"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l f"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span></span></span></h1>
 <div class="y-cta">
 <button class="y-pill k" onClick="{{ openQuiz }}">{{ heroQuizLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
-<a class="y-pill w" href="{{ L.Community }}">进入球迷区</a>
+<a class="x-ugc y-pill w" href="{{ L.Community }}">进入球迷区</a>
 </div>
 </div>
 <button class="y-replay" onClick="{{ replayIntro }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>重播开场</button>
@@ -1138,7 +1142,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 
 <article class="y-card k ga-ms" aria-label="每周功课">
 <div class="y-card-h"><div><div class="y-kick">Weekly homework</div><h3 class="y-h3">每周功课</h3></div><span class="y-cat k">剩 1 天</span></div>
-<div><div class="y-big">{{ misDone }}<em> / 4</em></div><p class="bl-zh" style="font-size:14px;color:#A1A1AA;margin-top:6px">本周可得 <b style="color:#FFE000">80</b> 积分 · 已获得 {{ misPts }}</p></div>
+<div><div class="y-big">{{ misDone }}<em> / {{ misTotal }}</em></div><p class="bl-zh" style="font-size:14px;color:#A1A1AA;margin-top:6px">本周可得 <b style="color:#FFE000">{{ misMax }}</b> 积分 · 已获得 {{ misPts }}</p></div>
 <ol class="y-steps">
 <sc-for list="{{ missions }}" as="m" hint-placeholder-count="4">
 <li class="y-step {{ m.stepCls }}"><span class="st"><sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-label="已完成" role="img"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span class="nm">{{ m.short }}</span><span class="pg">{{ m.prog }}</span></li>
@@ -1160,7 +1164,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </article>
 
-<a class="y-card o ga-hub" href="team.html" style="text-decoration:none" aria-label="球队社群">
+<a class="x-ugc y-card o ga-hub" href="team.html" style="text-decoration:none" aria-label="球队社群">
 <div><div class="y-kick">Club communities</div><h3 class="y-h3">36 个球队社群</h3></div>
 <div class="y-bub" aria-hidden="true">
 <span style="left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;z-index:2"><img src="assets/logos/MUN.webp" alt=""></span>
@@ -1179,7 +1183,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="y-tape b"><div class="y-track"><span>预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i> 预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i></span><span>预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i> 预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i></span></div></div>
 </div>
 
-<section class="y-stands" aria-label="From the Stands 球迷区精选" aria-roledescription="carousel" style="background-color: {{ stBg }}; color: {{ stInk }}; --mq: {{ stMq }}">
+<section class="x-ugc y-stands" aria-label="From the Stands 球迷区精选" aria-roledescription="carousel" style="background-color: {{ stBg }}; color: {{ stInk }}; --mq: {{ stMq }}">
 <div class="y-st-bg" aria-hidden="true">
 <div class="y-st-mq a" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
 <div class="y-st-mq b" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
@@ -1234,7 +1238,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </div>
 <div class="y-foot-row">
-<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a class="x-ugc" href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
 <p class="bl-cap bl-zh" style="color:#A1A1AA">免费参与 · 无投注、无赔率、无现金奖励 · 原型演示数据</p>
 </div>
 </div>
@@ -1242,7 +1246,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 
 <nav class="bl-bnav" aria-label="底部导航">
 <a class="on" href="{{ L.Main }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="x-ugc" href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
 <a class="mid-a" href="{{ L.Predictions }}"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
 <a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
 <a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
@@ -1259,9 +1263,9 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 <div class="ms-body">
 <ol class="ms-how" aria-label="玩法">
-<li><b>1</b><span>做功课<small>预测、发帖、讨论、答题</small></span></li>
+<li><b>1</b><span>做功课<small>预测、答题</small></span></li>
 <li><b>2</b><span>学长盖章<small>做完一项马上拿积分</small></span></li>
-<li><b>3</b><span>集满 4 章<small>额外再送 +20 分</small></span></li>
+<li><b>3</b><span>集满 {{ misTotal }} 章<small>额外再送 +20 分</small></span></li>
 </ol>
 <div class="ms-grid">
 <sc-for list="{{ missions }}" as="m" hint-placeholder-count="4">
@@ -1277,8 +1281,8 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </sc-for>
 </div>
 <div class="ms-bonus">
-<span class="ms-big">{{ misDone }}<em> / 4</em></span>
-<span class="ms-bonus-t"><b>已盖章<span class="ms-dots" aria-hidden="true"><sc-for list="{{ missions }}" as="m" hint-placeholder-count="4"><i class="{{ m.dotCls }}"></i></sc-for></span></b><span>集满 4 章额外 +20 分 · 本周已得 {{ misPts }} 分</span></span>
+<span class="ms-big">{{ misDone }}<em> / {{ misTotal }}</em></span>
+<span class="ms-bonus-t"><b>已盖章<span class="ms-dots" aria-hidden="true"><sc-for list="{{ missions }}" as="m" hint-placeholder-count="4"><i class="{{ m.dotCls }}"></i></sc-for></span></b><span>集满 {{ misTotal }} 章额外 +20 分 · 本周已得 {{ misPts }} 分</span></span>
 <span class="ms-gift">+20</span>
 </div>
 <p class="ms-note">每周一 00:00（马来西亚时间）重置 · 功课内容与积分为演示数据</p>
@@ -1515,7 +1519,7 @@ class Component extends DCLogic {
     };
     this.LINES = {
       l: [['这轮曼联稳赢！', '上次你也这么说。'], ['我预测 2–1，记住了！', '截图了，猜错别删帖。'], ['同学们，開波啦！', '开波前先交预测！'], ['B费今晚梅开二度！', '先进一个再说～']],
-      r: [['来，单挑预测！', '谁怕谁！'], ['我连胜 4 场了哦～', '才 4 场，嚣张什么。'], ['别戳了，去球迷区聊！', '走，开聊！'], ['你的连胜要断啦～', '乌鸦嘴！']]
+      r: [['来，单挑预测！', '谁怕谁！'], ['我连胜 4 场了哦～', '才 4 场，嚣张什么。'], ['别戳了，去预测吧！', '走，交卷！'], ['你的连胜要断啦～', '乌鸦嘴！']]
     };
     this.poke = (w) => {
       const o = w === 'l' ? 'r' : 'l';
@@ -1677,7 +1681,8 @@ class Component extends DCLogic {
       { k: 'Chat', title: '参与3次球迷区讨论', short: '3 次球迷区讨论', desc: '评论或回复其他球迷的帖子。', have: 1, need: 3, pts: 15, href: L.Community },
       { k: 'Quiz', title: '参与1次学长考考你', short: '1 次学长考考你', desc: '回答本周「学长考考你」的题目。', have: s.offSubmitted ? 1 : 0, need: 1, pts: 30, href: 'official.html' }
     ];
-    const missions = misBase.map((m) => {
+    const UGC_ON = false; // 暂时隐藏 UGC 与球队社群；改成 true 即恢复
+    const missions = misBase.filter((m) => UGC_ON || !['Post', 'Chat'].includes(m.k)).map((m) => {
       const done = m.have >= m.need;
       const doing = !done && m.have > 0;
       return {
@@ -1742,7 +1747,7 @@ class Component extends DCLogic {
       offCount: fmt(3216 + (s.offSubmitted ? 1 : 0)),
       submitOff: () => { if (!s.offPick) return; this.setState({ offSubmitted: true }); this.say('答案已提交 · 每周功课 +1（演示）'); },
       editOff: () => this.setState({ offSubmitted: false }),
-      missions, misDone, misPts, misPct: Math.round((misDone / 4) * 100) + '%',
+      missions, misDone, misPts, misPct: Math.round((misDone / missions.length) * 100) + '%', misTotal: missions.length, misMax: missions.reduce((a, m) => a + m.pts, 0),
       missionsOpen: s.missions, openMissions: () => this.setState({ missions: true }), closeMissions: () => this.setState({ missions: false }),
       lbA: top10.slice(0, 5), lbB: top10.slice(5), lbIsStreak: s.lb === 'streak' ? 'true' : 'false', lbIsAcc: s.lb === 'acc' ? 'true' : 'false',
       lbStreakCls: s.lb === 'streak' ? 'on' : '', lbAccCls: s.lb === 'acc' ? 'on' : '',

@@ -274,6 +274,9 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .y-foot-links a:hover{background:#202227}
 @media (max-width:1100px){.y-foot-big{font-size:96px}.y-foot-top{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
 @media (max-width:767px){.y-foot{margin:56px 0 -72px;padding:36px 20px 112px;border-radius:28px 28px 0 0}.y-foot::before{display:none}.y-foot-big,.y-foot-links{display:none}.y-foot-in{gap:24px}.y-foot-top{grid-template-columns:minmax(0,1fr);gap:24px}}
+/* ===== 暂时隐藏：UGC 内容 + 球队社群（恢复方法：删掉这一段，并把脚本里的 UGC_ON 改成 true）===== */
+.x-ugc{display:none !important}
+.lb-sh-opts.c3{grid-template-columns:1fr 1fr}
 </style>
 </head>
 <body>
@@ -291,13 +294,12 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </a>
 <nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
 <a href="{{ L.Main }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="x-ugc" href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
 <a href="{{ L.Predictions }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
 <a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
 <a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 <div class="bl-top-r">
-<div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
 <button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
 <a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
 </div>
@@ -358,7 +360,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="lb-tabs" role="tablist" aria-label="榜单类别">
 <button class="{{ catStreakCls }}" role="tab" aria-selected="{{ catIsStreak }}" onClick="{{ setStreak }}">连胜</button>
 <button class="{{ catAccCls }}" role="tab" aria-selected="{{ catIsAcc }}" onClick="{{ setAcc }}">胜率</button>
-<button class="{{ catBoostCls }}" role="tab" aria-selected="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
+<button class="x-ugc {{ catBoostCls }}" role="tab" aria-selected="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
 </div>
 </section>
 
@@ -376,7 +378,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:14px">{{ me.gap }}</p>
 <div class="bl-row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
 <a class="bl-btn bl-btn-y bl-grow" href="{{ L.Predictions }}">去预测，冲榜</a>
-<a class="bl-btn bl-btn-s" href="{{ L.Composer }}">晒我的排名</a>
+<a class="x-ugc bl-btn bl-btn-s" href="{{ L.Composer }}">晒我的排名</a>
 </div>
 </div>
 
@@ -385,7 +387,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="bl-stack" style="gap:12px">
 <div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>连胜：</b><span class="bl-sec">连续猜中比赛胜负的场次，猜错即重新计算。</span></p></div>
 <div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>胜率：</b><span class="bl-sec">猜中胜负场次 ÷ 已结算预测场次；月榜需至少 20 场才上榜（演示门槛）。</span></p></div>
-<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>助力（人气）：</b><span class="bl-sec">反映球迷在球迷区获得的支持，具体计算方式待定。</span></p></div>
+<div class="x-ugc bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>助力（人气）：</b><span class="bl-sec">反映球迷在球迷区获得的支持，具体计算方式待定。</span></p></div>
 </div>
 </div>
 
@@ -417,7 +419,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </div>
 <div class="y-foot-row">
-<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a class="x-ugc" href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
 <p class="bl-cap bl-zh" style="color:#A1A1AA">健康竞争 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p>
 </div>
 </div>
@@ -425,7 +427,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 
 <nav class="bl-bnav" aria-label="底部导航">
 <a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="x-ugc" href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
 <a class="mid-a" href="{{ L.Predictions }}"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
 <a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
 <a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
@@ -446,7 +448,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="lb-sh-opts c3">
 <button class="{{ catStreakCls }}" aria-pressed="{{ catIsStreak }}" onClick="{{ setStreak }}">连胜</button>
 <button class="{{ catAccCls }}" aria-pressed="{{ catIsAcc }}" onClick="{{ setAcc }}">胜率</button>
-<button class="{{ catBoostCls }}" aria-pressed="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
+<button class="x-ugc {{ catBoostCls }}" aria-pressed="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
 </div>
 <button class="lb-sh-done" onClick="{{ closeSheet }}">完成</button>
 </div>
