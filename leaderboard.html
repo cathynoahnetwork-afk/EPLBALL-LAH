@@ -8,156 +8,359 @@
 <link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFE000}
 a{color:inherit}a:hover{color:inherit}
 .bl-app sc-for,.bl-app sc-if{display:contents}
-.lb-head{padding:40px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.lb-title{font-size:96px;line-height:84px}
-.lb-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.lb-cats{display:flex;gap:8px;flex-wrap:wrap}
-.lb-cat{min-height:64px;padding:10px 20px 10px 14px;border-radius:12px;border:1px solid #32343A;background:#202227;color:#A1A1AA;display:flex;align-items:center;gap:12px;text-align:left;transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out}
-.lb-cat:hover{color:#F5F5F5;border-color:#75777F}
-.lb-cat.on{background:#FFE0001F;border-color:#FFE000;color:#FFE000}
-.lb-cat-ic{width:40px;height:40px;border-radius:10px;background:#101114;display:grid;place-items:center;flex:0 0 auto}
-.lb-cat b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:22px}
-.lb-cat span.s{font-size:14px;line-height:16px;color:#909099}
+html[data-rvon] [data-rv]{opacity:0;translate:0 44px;transition:opacity .8s cubic-bezier(.2,.75,.2,1) var(--rv-d,0ms),translate .8s cubic-bezier(.2,.75,.2,1) var(--rv-d,0ms)}
+html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
+.bl-app .bl-nav{position:relative}
+.gn-defs{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none}
+.gn-goo{position:absolute;left:-16px;top:-16px;right:-16px;bottom:-16px;z-index:0;filter:url(#gnGoo);pointer-events:none}
+.gn-pill,.gn-d{position:absolute;left:0;top:0;display:block;border-radius:999px;background:#101114;will-change:transform}
+.gn-pill{width:0;height:0}
+.gn-d{width:16px;height:16px;opacity:0}
+.gn-hov{position:absolute;left:0;top:0;z-index:0;width:0;height:0;border-radius:999px;background:rgba(16,17,20,.1);opacity:0;pointer-events:none;transition:transform .24s cubic-bezier(.3,.7,.3,1),width .24s cubic-bezier(.3,.7,.3,1),opacity .2s ease}
+.bl-app .bl-nav > a{position:relative;z-index:1}
+.bl-app .bl-nav.gn-ready > a,.bl-app .bl-nav.gn-ready > a:hover,.bl-app .bl-nav.gn-ready > a.on{background:transparent;transition:color .25s ease}
+.bl-app .bl-nav.gn-ready > a.gn-off{color:#101114}
+.bl-app .bl-nav.gn-ready > a.gn-dst{color:#FFE000}
+.bl-app header.bl-top{border-bottom:3px solid #101114}
+.lb-page{padding-top:32px}
 .lb-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
-.lb-main{grid-column:span 8;display:flex;flex-direction:column;gap:16px;min-width:0}
-.lb-side{grid-column:span 4;display:flex;flex-direction:column;gap:16px;min-width:0}
-.lb-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
-.lb-pod{background:#202227;border:1px solid #32343A;border-radius:16px;padding:72px 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative;overflow:hidden;min-width:0}
-.lb-pod.p1{padding-top:96px;border-color:#FFE000}
-.lb-pod-rank{position:absolute;top:12px;left:18px;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:80px;line-height:72px;color:#FFE000;font-variant-numeric:tabular-nums}
-.lb-pod.p1 .lb-pod-rank{font-size:104px;line-height:92px}
-.lb-pod-tag{position:absolute;top:22px;right:16px}
-.lb-pod-name{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:700;max-width:100%}
-.lb-pod-val{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:48px;line-height:48px;font-variant-numeric:tabular-nums}
-.lb-pod.p1 .lb-pod-val{font-size:64px;line-height:60px}
-.lb-list{background:#202227;border:1px solid #32343A;border-radius:16px;overflow:hidden}
-.lb-row{display:grid;grid-template-columns:72px 40px minmax(0,1fr) 120px 120px;align-items:center;gap:14px;min-height:64px;padding:8px 20px;border-bottom:1px solid #32343A}
-.lb-row:last-child{border-bottom:0}
-.lb-row.hd{min-height:44px;background:#282A30;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA;font-weight:500}
-.lb-row.me{background:#FFE0001F;border-top:1px solid #32343A}
-.lb-rk{display:flex;align-items:center;gap:8px}
-.lb-tr{display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.lb-num-r{text-align:right}
+.lb-main{grid-column:span 8;min-width:0}
+.lb-side{grid-column:span 4;display:flex;flex-direction:column;gap:16px;min-width:0;position:sticky;top:100px}
+.lb-arena{position:relative;display:flex;flex-direction:column;padding:28px 28px 24px;border-radius:32px;background:#101114;color:#F5F5F5;overflow:clip}
+.lb-ghost{position:absolute;left:50%;top:96px;transform:translateX(-50%);white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:112px;line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.lb-a-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lb-a-ttl{display:flex;align-items:center;gap:12px}
+.lb-logo{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:52px;letter-spacing:.01em;color:#FFE000}
+.bl-app .lb-info{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#2A2B30;color:#FFFFFF;font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:900;cursor:pointer}
+.bl-app .lb-info:hover{background:#FFE000;color:#101114}
+.bl-app .lb-arena .lb-per{background:#1D1E22}
+.bl-app .lb-arena .lb-per button{color:#A1A1AA}
+.bl-app .lb-arena .lb-per button:hover{background:#2A2B30;color:#FFFFFF}
+.bl-app .lb-arena .lb-per button.on{background:#FFE000;color:#101114}
+.lb-a-sub{position:relative;margin:30px 0 96px;text-align:center}
+.lb-glow{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:30px;line-height:38px;font-weight:900;color:#FFE000;text-shadow:0 0 2px rgba(255,224,0,.9),0 0 18px rgba(255,224,0,.55),0 0 42px rgba(255,224,0,.25)}
+.lb-upd{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA}
+.lb-podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;padding:0 8px}
+.bl-app .lb-arena .lb-pod{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;min-height:300px;padding:70px 16px 22px;border-radius:24px;text-align:center;border:0;box-shadow:0 10px 0 rgba(0,0,0,.35);animation:podUp .7s cubic-bezier(.22,1,.36,1) both}
+.bl-app .lb-arena .lb-pod.p1{min-height:356px;background:#FFE000;color:#101114;animation-delay:.08s}
+.bl-app .lb-arena .lb-pod.p2{background:#FFFFFF;color:#101114;animation-delay:.2s}
+.bl-app .lb-arena .lb-pod.p3{background:#E31B23;color:#FFFFFF;animation-delay:.32s}
+@keyframes podUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+.lb-pod-ghost{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);overflow:hidden;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:132px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(16,17,20,.1);pointer-events:none;user-select:none}
+.lb-pod.p3 .lb-pod-ghost{-webkit-text-stroke-color:rgba(255,255,255,.2)}
+.bl-app .lb-arena .lb-pod-ghost{inset:0;top:0;transform:none;display:grid;place-items:center end;padding-right:14px;border-radius:inherit;font-size:300px;line-height:.82;-webkit-text-stroke-width:3px}
+.bl-app .lb-arena .lb-pod.p1 .lb-pod-ghost{font-size:380px}
+.lb-pod-av{position:absolute;left:50%;top:-46px;width:92px;height:92px;transform:translateX(-50%)}
+.lb-pod.p1 .lb-pod-av{top:-56px;width:104px;height:104px}
+.lb-pod .lb-sq{width:100%;height:100%;border-radius:22px;border:4px solid #101114;font-size:36px;box-shadow:0 6px 0 rgba(16,17,20,.35)}
+.lb-pod.p1 .lb-sq{font-size:40px}
+.lb-club{position:absolute;left:50%;bottom:-14px;width:32px;height:32px;padding:3px;transform:translateX(-50%);border-radius:50%;border:2px solid #101114;background:#FFFFFF;object-fit:contain}
+.lb-crown{position:absolute;left:50%;top:-30px;width:48px;height:32px;transform:translateX(-50%);fill:#FFE000;stroke:#101114;stroke-width:3;stroke-linejoin:round}
+.lb-pod-name{position:relative;max-width:100%;padding:6px 16px;border-radius:10px;background:#101114;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900}
+.lb-pod-meta{position:relative;display:flex;align-items:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700}
+.lb-pod-lv{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:2px solid currentColor;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:14px;font-weight:800}
+.lb-pod-lab{position:relative;margin-top:6px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;font-weight:700}
+.lb-pod-val{position:relative;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:52px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-pod.p1 .lb-pod-val{font-size:68px;line-height:62px}
+.lb-podium{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr) minmax(0,1fr)}
+.bl-app .lb-arena .lb-pod{min-height:286px;gap:10px}
+.bl-app .lb-arena .lb-pod.p1{min-height:380px;box-shadow:0 12px 0 rgba(0,0,0,.35),0 0 0 4px #101114,0 0 0 7px rgba(255,224,0,.35)}
+.bl-app .lb-arena .lb-pod.p2,.bl-app .lb-arena .lb-pod.p3{background:#2E2F35;color:#FFFFFF}
+.lb-pod.p2 .lb-pod-ghost,.lb-pod.p3 .lb-pod-ghost{-webkit-text-stroke-color:rgba(255,255,255,.12)}
+.lb-pod.p2 .lb-pod-name,.lb-pod.p3 .lb-pod-name{background:rgba(255,255,255,.12)}
+.lb-pod-name{font-size:16px;line-height:22px}
+.lb-pod.p1 .lb-pod-name{font-size:20px;line-height:28px;padding:6px 18px}
+.lb-pod-score{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.lb-pod-val{font-size:46px;line-height:46px}
+.lb-pod.p1 .lb-pod-val{font-size:84px;line-height:76px}
+.lb-pod-lab{margin-top:0;font-size:14px;line-height:18px;opacity:.8}
+.lb-pod-meta{width:100%;justify-content:center;margin-top:6px;padding-top:12px;border-top:2px solid rgba(16,17,20,.14);font-weight:600}
+.lb-pod.p2 .lb-pod-meta,.lb-pod.p3 .lb-pod-meta{border-top-color:rgba(255,255,255,.16)}
+.bl-app .lb-arena .lb-pod{min-height:252px}
+.bl-app .lb-arena .lb-pod.p1{min-height:318px}
+.lb-podium{margin-bottom:28px}
+.bl-app .lb-arena .lb-list{display:flex;flex-direction:column;gap:10px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.bl-app .lb-arena .lb-row{position:relative;display:grid;border:0;grid-template-columns:52px 56px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:80px;padding:10px 22px 10px 14px;border-radius:18px;background:#1D1E22;overflow:hidden}
+.lb-gap{display:grid;place-items:center;height:28px;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:900;letter-spacing:.2em;color:#75777F}
+.bl-app .lb-arena .lb-row.me{margin-bottom:0;border:2px solid #FFE000;background:#26272D}
+.lb-you{position:absolute;right:150px;top:50%;transform:translateY(-50%);font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:96px;line-height:1;color:rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.lb-hex{position:relative;display:grid;place-items:center;width:52px;height:58px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#3A3B42}
+.lb-hex::before{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#26272C}
+.lb-hex b{position:relative;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:26px;line-height:1;font-weight:900;color:#FFFFFF}
+.lb-row.me .lb-hex,.lb-row.me .lb-hex::before{background:#FFE000}
+.lb-row.me .lb-hex b{color:#101114;font-size:22px}
+.lb-row .lb-sq{width:56px;height:56px;border-radius:14px;border:2px solid #3A3B42;font-size:22px}
+.lb-row.me .lb-sq{border-color:#FFE000}
+.lb-who{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.lb-nm{display:flex;align-items:center;gap:8px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#FFFFFF}
+.lb-lv{display:inline-flex;align-items:center;flex:0 0 auto;height:22px;padding:0 8px;border-radius:999px;background:#2E2F35;color:#FFE000;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:14px;font-weight:800}
+.lb-row .lb-tr{flex:0 0 auto;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800}
+.lb-row .lb-tr.bl-ok{color:#4ADE80}
+.lb-row .lb-tr.bl-err{color:#FF7A7A}
+.lb-row .lb-tr.bl-mut{color:#75777F}
+.lb-sub{display:flex;align-items:center;gap:6px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA;white-space:nowrap}
+.lb-tl{width:20px;height:20px;flex:0 0 auto;object-fit:contain}
+.lb-score{position:relative;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.lb-score small{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;color:#A1A1AA}
+.lb-score b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:30px;line-height:34px;font-weight:900;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb-row.me .lb-score b{color:#FFE000}
+.lb-rule{margin:14px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#75777F}
+.lb-tabs{position:sticky;bottom:20px;z-index:5;align-self:center;display:flex;gap:4px;margin-top:20px;padding:5px;border-radius:999px;background:#2A2B30;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.bl-app .lb-tabs button{min-width:132px;height:48px;padding:0 24px;border:0;border-radius:999px;background:transparent;color:#A1A1AA;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:background .2s ease,color .2s ease}
+.bl-app .lb-tabs button:hover{color:#FFFFFF}
+.bl-app .lb-tabs button.on{background:#FFE000;color:#101114;box-shadow:inset 0 -4px 0 rgba(16,17,20,.18)}
 .lb-badge{display:flex;align-items:center;gap:12px;min-height:56px}
 .lb-badge-ic{width:44px;height:44px;border-radius:999px;border:2px solid #75777F;display:grid;place-items:center;flex:0 0 auto;color:#F5F5F5;background:#282A30}
 .lb-badge-ic.got{border-color:#FFE000;color:#FFE000;background:#FFE0001F}
-@media (max-width:1199px){.lb-main,.lb-side{grid-column:span 6}.lb-title{font-size:72px;line-height:64px}}
+@media (prefers-reduced-motion:reduce){.lb-pod{animation:none}}
+@media (max-width:1199px){.lb-main,.lb-side{grid-column:span 12}.lb-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){
-.lb-main,.lb-side{grid-column:span 2}
-.lb-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lb-title{font-size:56px;line-height:52px}
-.lb-cat{flex:1;min-width:0;padding:8px 10px;gap:8px}
-.lb-cat span.s{display:none}
-.lb-cat-ic{width:32px;height:32px}
-.lb-podium{gap:8px}
-.lb-pod{padding:52px 8px 16px}
-.lb-pod.p1{padding-top:64px}
-.lb-pod-rank{font-size:48px;line-height:44px;left:10px;top:8px}
-.lb-pod.p1 .lb-pod-rank{font-size:56px;line-height:52px}
-.lb-pod-tag{display:none}
-.lb-pod .bl-av.lg{width:48px;height:48px;font-size:18px}
-.lb-pod-name{font-size:14px}
-.lb-pod-val,.lb-pod.p1 .lb-pod-val{font-size:32px;line-height:32px}
-.lb-pod .lb-pod-sub{display:none}
-.lb-row{grid-template-columns:52px 32px minmax(0,1fr) 72px;padding:8px 12px;gap:10px}
-.lb-row .lb-c5{display:none}
-.lb-row .bl-av{width:32px;height:32px;font-size:14px}
+.lb-page{padding-top:16px}
+.lb-cols{grid-template-columns:minmax(0,1fr)}
+.lb-main,.lb-side{grid-column:auto}
+.lb-side{display:flex}
+.lb-arena{padding:20px 12px 16px;border-radius:24px}
+.lb-logo{font-size:34px;line-height:34px}
+.lb-ghost{top:120px;font-size:64px}
+.lb-a-sub{margin:20px 0 60px}
+.lb-glow{font-size:22px;line-height:30px}
+.lb-podium{gap:8px;padding:0}
+.bl-app .lb-arena .lb-pod{min-height:214px;padding:46px 6px 14px;border-radius:16px;gap:6px}
+.bl-app .lb-arena .lb-pod.p1{min-height:244px}
+.lb-pod-av{top:-32px;width:64px;height:64px}
+.lb-pod.p1 .lb-pod-av{top:-38px;width:72px;height:72px}
+.lb-pod .lb-sq{border-width:3px;border-radius:14px;font-size:24px}
+.lb-pod.p1 .lb-sq{font-size:28px}
+.lb-club{width:24px;height:24px;bottom:-10px;padding:2px}
+.lb-crown{top:-22px;width:36px;height:24px}
+.lb-pod-name{padding:4px 8px;font-size:14px;line-height:20px}
+.lb-pod-meta > span:last-child{display:none}
+.bl-app .lb-arena .lb-pod-ghost{font-size:200px;-webkit-text-stroke-width:2px}
+.bl-app .lb-arena .lb-pod.p1 .lb-pod-ghost{font-size:240px}
+.lb-pod-val{font-size:30px;line-height:30px}
+.lb-pod.p1 .lb-pod-val{font-size:42px;line-height:40px}
+.lb-podium{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr)}
+.bl-app .lb-arena .lb-pod{min-height:214px}
+.bl-app .lb-arena .lb-pod.p1{min-height:256px}
+.lb-pod-name,.lb-pod.p1 .lb-pod-name{font-size:14px;line-height:20px;padding:4px 8px}
+.lb-pod-meta{margin-top:2px;padding-top:8px}
+.bl-app .lb-arena .lb-pod{min-height:190px}
+.bl-app .lb-arena .lb-pod.p1{min-height:224px}
+.bl-app .lb-arena .lb-row{grid-template-columns:42px 44px minmax(0,1fr) auto;gap:10px;min-height:68px;padding:8px 14px 8px 8px}
+.lb-hex{width:42px;height:48px}
+.lb-hex b{font-size:20px}
+.lb-row.me .lb-hex b{font-size:17px}
+.lb-row .lb-sq{width:44px;height:44px;border-radius:12px;font-size:18px}
+.lb-nm{font-size:15px;line-height:22px}
+.lb-row .lb-tr,.lb-nm .lb-lv{display:none}
+.lb-sub{display:block;overflow:hidden;text-overflow:ellipsis}
+.lb-sub .lb-tl{display:inline-block;width:18px;height:18px;margin-right:4px;vertical-align:-4px}
+.lb-score b{font-size:24px;line-height:28px}
+.lb-you{right:84px;font-size:60px}
+.lb-tabs{align-self:stretch;bottom:84px}
+.bl-app .lb-tabs button{flex:1;min-width:0;height:44px;padding:0 12px;font-size:15px}
 }
+.bl-app :is(.bl-tab,.bl-chip).on :is(.bl-num,.bl-mut){color:#FFFFFF}
+/* page load-in (individual translate/scale so existing transforms keep working) */
+@keyframes ldUp{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+@keyframes ldDn{from{opacity:0;translate:0 -100%}to{opacity:1;translate:0 0}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldPop{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+.bl-app header.bl-top{animation:ldDn 0.6s cubic-bezier(.22,1,.36,1) 0s backwards}
+.bl-app .lb-arena{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.05s backwards}
+.lb-ghost{animation:ldFade 1.4s cubic-bezier(.22,1,.36,1) 0.2s backwards}
+.lb-a-top{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.15s backwards}
+.lb-a-sub{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.22s backwards}
+.bl-app .lb-arena .lb-list{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.62s backwards}
+.bl-app .lb-arena .lb-tabs{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.75s backwards}
+.lb-side > :nth-child(1){animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.3s backwards}
+.lb-side > :nth-child(2){animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.42s backwards}
+.lb-side > :nth-child(3){animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.54s backwards}
+.bl-app .lb-arena .lb-podium .lb-pod.p1{animation-delay:.36s}
+.bl-app .lb-arena .lb-podium .lb-pod.p2{animation-delay:.46s}
+.bl-app .lb-arena .lb-podium .lb-pod.p3{animation-delay:.56s}
+}
+/* BorderGlow (React Bits) — ported to plain CSS for the podium */
+.border-glow-card{--edge-proximity:0;--cursor-angle:45deg;--edge-sensitivity:25;--color-sensitivity:calc(var(--edge-sensitivity) + 20);--glow-padding:40px;--cone-spread:25;--fill-opacity:.5;isolation:isolate}
+.bl-app .lb-arena .lb-pod.p1.border-glow-card{--card-bg:#FFE000;--gradient-one:radial-gradient(at 80% 55%,#FFFFFF 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#E31B23 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#FF8A00 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#FFFFFF 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#E31B23 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#FF8A00 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#E31B23 0px,transparent 50%);--gradient-base:linear-gradient(#FFFFFF 0 100%);--glow-color:hsl(52deg 100% 62% / 100%);--glow-color-60:hsl(52deg 100% 62% / 96%);--glow-color-50:hsl(52deg 100% 62% / 80%);--glow-color-40:hsl(52deg 100% 62% / 64%);--glow-color-30:hsl(52deg 100% 62% / 48%);--glow-color-20:hsl(52deg 100% 62% / 32%);--glow-color-10:hsl(52deg 100% 62% / 16%);}
+.bl-app .lb-arena .lb-pod.p2.border-glow-card{--card-bg:#2E2F35;--gradient-one:radial-gradient(at 80% 55%,#FFE000 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#E31B23 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#FFFFFF 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#FFE000 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#E31B23 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#FFFFFF 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#E31B23 0px,transparent 50%);--gradient-base:linear-gradient(#FFE000 0 100%);--glow-color:hsl(52deg 100% 62% / 100%);--glow-color-60:hsl(52deg 100% 62% / 75%);--glow-color-50:hsl(52deg 100% 62% / 62.5%);--glow-color-40:hsl(52deg 100% 62% / 50%);--glow-color-30:hsl(52deg 100% 62% / 37.5%);--glow-color-20:hsl(52deg 100% 62% / 25%);--glow-color-10:hsl(52deg 100% 62% / 12.5%);}
+.bl-app .lb-arena .lb-pod.p3.border-glow-card{--card-bg:#2E2F35;--gradient-one:radial-gradient(at 80% 55%,#FFE000 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#E31B23 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#FFFFFF 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#FFE000 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#E31B23 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#FFFFFF 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#E31B23 0px,transparent 50%);--gradient-base:linear-gradient(#FFE000 0 100%);--glow-color:hsl(52deg 100% 62% / 100%);--glow-color-60:hsl(52deg 100% 62% / 75%);--glow-color-50:hsl(52deg 100% 62% / 62.5%);--glow-color-40:hsl(52deg 100% 62% / 50%);--glow-color-30:hsl(52deg 100% 62% / 37.5%);--glow-color-20:hsl(52deg 100% 62% / 25%);--glow-color-10:hsl(52deg 100% 62% / 12.5%);}
+.border-glow-card::before,.border-glow-card::after,.border-glow-card > .edge-light{content:"";position:absolute;inset:0;border-radius:inherit;transition:opacity .25s ease-out;z-index:-1;pointer-events:none}
+.border-glow-card:not(:hover):not(.sweep-active)::before,.border-glow-card:not(:hover):not(.sweep-active)::after,.border-glow-card:not(:hover):not(.sweep-active) > .edge-light{opacity:0;transition:opacity .75s ease-in-out}
+.border-glow-card::before{border:2px solid transparent;background:linear-gradient(var(--card-bg) 0 100%) padding-box,linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,var(--gradient-one) border-box,var(--gradient-two) border-box,var(--gradient-three) border-box,var(--gradient-four) border-box,var(--gradient-five) border-box,var(--gradient-six) border-box,var(--gradient-seven) border-box,var(--gradient-base) border-box;opacity:calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%));mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%))}
+.border-glow-card::after{border:1px solid transparent;background:var(--gradient-one) padding-box,var(--gradient-two) padding-box,var(--gradient-three) padding-box,var(--gradient-four) padding-box,var(--gradient-five) padding-box,var(--gradient-six) padding-box,var(--gradient-seven) padding-box,var(--gradient-base) padding-box;mask-image:linear-gradient(to bottom,black,black),radial-gradient(ellipse at 50% 50%,black 40%,transparent 65%),radial-gradient(ellipse at 66% 66%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 66% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 66%,black 5%,transparent 40%),conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%);mask-composite:subtract,add,add,add,add,add;opacity:calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));mix-blend-mode:soft-light}
+.border-glow-card > .edge-light{inset:calc(var(--glow-padding) * -1);z-index:1;-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);mask-image:conic-gradient(from var(--cursor-angle) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);opacity:calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));mix-blend-mode:plus-lighter}
+.border-glow-card > .edge-light::before{content:"";position:absolute;inset:var(--glow-padding);border-radius:inherit;box-shadow:inset 0 0 0 1px var(--glow-color),inset 0 0 1px 0 var(--glow-color-60),inset 0 0 3px 0 var(--glow-color-50),inset 0 0 6px 0 var(--glow-color-40),inset 0 0 15px 0 var(--glow-color-30),inset 0 0 25px 2px var(--glow-color-20),inset 0 0 50px 2px var(--glow-color-10),0 0 1px 0 var(--glow-color-60),0 0 3px 0 var(--glow-color-50),0 0 6px 0 var(--glow-color-40),0 0 15px 0 var(--glow-color-30),0 0 25px 2px var(--glow-color-20),0 0 50px 2px var(--glow-color-10)}
+.border-glow-card--light::after{mix-blend-mode:normal}
+.border-glow-card > :not(.edge-light){z-index:2}
+/* ===== Mobile UX (≤767px): controls on top, pinned "my rank" ===== */
+@media (max-width:767px){
+.lb-ghost{display:none}
+.lb-a-top{order:1;gap:12px}
+.lb-a-top .bl-seg.lb-per{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.lb-a-top .bl-seg.lb-per button{width:100%;padding:0 8px}
+.bl-app .lb-arena .lb-tabs{order:2;position:static;align-self:stretch;margin:12px 0 0;box-shadow:none;background:#1D1E22}
+.bl-app .lb-arena .lb-tabs button{height:42px}
+.lb-a-sub{order:3;margin:22px 0 58px}
+.lb-podium{order:4}
+.bl-app .lb-arena .lb-list{order:5}
+.lb-rule{order:6}
+.bl-app .lb-arena .lb-row.me{position:sticky;bottom:80px;z-index:6;box-shadow:0 -6px 18px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5)}
+}
+/* ===== Filter button + bottom sheet ===== */
+.bl-app .lb-filt{display:none}
+.lb-sheet-wrap{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;justify-content:flex-end}
+.bl-app .lb-scrim{position:absolute;inset:0;padding:0;border:0;background:rgba(16,17,20,.6);cursor:pointer;animation:ldFade .25s ease both}
+.lb-sheet{position:relative;display:flex;flex-direction:column;gap:12px;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;border-top:3px solid #101114;background:#101114;color:#FFFFFF;box-shadow:0 -12px 32px rgba(0,0,0,.45);animation:lbSheetUp .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes lbSheetUp{from{transform:translateY(100%)}to{transform:none}}
+.lb-sh-grab{align-self:center;width:40px;height:5px;border-radius:999px;background:#3A3B42}
+.lb-sh-hd{display:flex;align-items:center;justify-content:space-between}
+.lb-sh-hd h2{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900;color:#FFFFFF}
+.bl-app .lb-sh-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#2A2B30;color:#FFFFFF;cursor:pointer}
+.lb-sh-lab{margin-top:4px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#A1A1AA}
+.lb-sh-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lb-sh-opts.c3{grid-template-columns:repeat(3,1fr)}
+.bl-app .lb-sh-opts button{height:48px;padding:0 8px;border:2px solid #2A2B30;border-radius:14px;background:#1D1E22;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;cursor:pointer}
+.bl-app .lb-sh-opts button.on{border-color:#FFE000;background:#FFE000;color:#101114}
+.bl-app .lb-sh-done{margin-top:8px;height:52px;border:0;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.lb-sheet,.bl-app .lb-scrim{animation:none}}
+@media (max-width:767px){
+.bl-app .lb-filt{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;cursor:pointer}
+.bl-app .lb-a-top .bl-seg.lb-per{display:none}
+.bl-app .lb-arena .lb-tabs{display:none}
+.lb-a-top{flex-wrap:nowrap}
+}
+/* ===== Mobile simplify (≤767px) ===== */
+@media (max-width:767px){
+.bl-app .bl-kicker{display:none}
+.bl-app .lb-side .bl-card{border-radius:24px}
+.bl-app .lb-arena .lb-score small{display:none}
+.bl-app .lb-arena .lb-row{min-height:60px}
+}
+/* footer — same as home */
+.y-foot{position:relative;margin-top:150px;background:#101114;color:#F5F5F5;padding:96px 32px 40px}
+.y-foot::before{content:"";position:absolute;left:-8%;right:-8%;top:-96px;height:200px;background:#101114;border-radius:50% 50% 0 0/100% 100% 0 0}
+.y-foot-in{position:relative;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.y-foot-big{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:124px;line-height:1.08;letter-spacing:-.03em;color:#FFE000;transform:rotate(-3deg) skewX(-6deg);transform-origin:left bottom}
+.y-foot-big em{font-style:normal;color:#E31B23}
+.y-foot-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end}
+.y-foot-l{display:flex;flex-direction:column;gap:28px;min-width:0}
+.y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.y-soc{display:flex;flex-direction:column;gap:12px}
+.y-soc-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;background:#1D1E22;color:#F5F5F5}
+.y-ig-av{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:#101114;box-shadow:0 0 0 2px #FFE000}
+.y-ig-av.w{background:#FFFFFF}
+.y-ig-av img{width:100%;height:100%;object-fit:cover}
+.y-ig-av.w img{width:82%;height:82%;object-fit:contain}
+.y-soc-t{min-width:0}
+.y-soc-t b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:24px;font-weight:900}
+.y-soc-t small{display:block;margin-top:2px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-soc-btns{margin-left:auto;display:flex;gap:8px;flex:none}
+.y-soc-b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-soc-b:hover{transform:translateY(-3px) rotate(-6deg)}
+.y-soc-b.ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 85%,#4F5BD5)}
+.y-soc-b.fb{background:#1877F2}
+.y-soc-b svg{width:24px;height:24px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.y-soc-b svg .f{fill:#FFFFFF;stroke:none}
+.y-foot-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #32343A}
+.y-foot-links{display:flex;gap:6px;flex-wrap:wrap}
+.y-foot-links a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#F5F5F5;text-decoration:none}
+.y-foot-links a:hover{background:#202227}
+@media (max-width:1100px){.y-foot-big{font-size:96px}.y-foot-top{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
+@media (max-width:767px){.y-foot{margin:56px 0 -72px;padding:36px 20px 112px;border-radius:28px 28px 0 0}.y-foot::before{display:none}.y-foot-big,.y-foot-links{display:none}.y-foot-in{gap:24px}.y-foot-top{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style>
 </head>
 <body>
-<template id="dc-template" data-props='{"$preview":{"width":1440,"height":2450}}'>
+<template id="dc-template" data-props='{"$preview":{"width":1440,"height":3150}}'>
 <div class="bl-app" style="background:#FFE000;color:#101114">
 
 <div class="bl-demo"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>原型演示 V1.0</b> · 排名、球迷身份与统计均为演示数据；榜单计算方式待主办方确认</span></div>
 
 <header class="bl-top">
 <div class="bl-top-in">
-<a class="bl-lock" href="index.html" aria-label="Ball-lah × 英超同学会 首页">
+<a class="bl-lock" href="{{ L.Main }}" aria-label="Ball-lah × 英超同学会 首页">
 <span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
 <span class="bl-lock-x">×</span>
 <img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
 </a>
-<nav class="bl-nav" aria-label="主导航">
-<a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="community.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
-<a href="predictions.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
-<a class="on" href="leaderboard.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="profile.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
+<a href="{{ L.Main }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a href="{{ L.Predictions }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
+<a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 <div class="bl-top-r">
 <div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
 <button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
-<a class="bl-me" href="profile.html" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
+<a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
 </div>
 </div>
 </header>
 
-<main class="bl-wrap">
-<section class="lb-head">
-<div>
-<span class="bl-kicker">Leaderboard · {{ periodKick }}</span>
-<h1 class="bl-disp lb-title" style="margin-top:12px">Top of the class.</h1>
-<p class="bl-zh" style="font-size:20px;line-height:28px;font-weight:700;margin-top:12px">排行榜 · <span class="bl-sec" style="font-weight:500">看看谁才是全马最懂球的球迷</span></p>
-</div>
-<div class="bl-seg" role="tablist" aria-label="榜单周期">
+<main class="bl-wrap lb-page">
+<div class="lb-cols">
+<section class="lb-main lb-arena" aria-label="排行榜">
+<span class="lb-ghost" aria-hidden="true">TOP OF THE CLASS</span>
+<div class="lb-a-top">
+<div class="lb-a-ttl"><h1 class="lb-logo">LEADERBOARD</h1></div>
+<button class="lb-filt" aria-label="筛选榜单，当前 {{ boardTitle }}" onClick="{{ openSheet }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10"></path><path d="M18 6h2"></path><circle cx="16" cy="6" r="2"></circle><path d="M4 12h4"></path><path d="M12 12h8"></path><circle cx="10" cy="12" r="2"></circle><path d="M4 18h10"></path><path d="M18 18h2"></path><circle cx="16" cy="18" r="2"></circle></svg>筛选</button>
+<div class="bl-seg lb-per" role="tablist" aria-label="榜单周期">
 <button class="{{ monCls }}" role="tab" aria-selected="{{ isMon }}" onClick="{{ setMon }}">月榜 · 12月</button>
 <button class="{{ seaCls }}" role="tab" aria-selected="{{ isSea }}" onClick="{{ setSea }}">赛季榜 · 2026/27</button>
 </div>
-</section>
-
-<div class="lb-ctrl">
-<div class="lb-cats" role="tablist" aria-label="榜单类别">
-<button class="lb-cat {{ catStreakCls }}" role="tab" aria-selected="{{ catIsStreak }}" onClick="{{ setStreak }}"><span class="lb-cat-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><span><b>连胜</b><span class="s">连续猜中胜负的场次</span></span></button>
-<button class="lb-cat {{ catAccCls }}" role="tab" aria-selected="{{ catIsAcc }}" onClick="{{ setAcc }}"><span class="lb-cat-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><span><b>胜率</b><span class="s">猜中胜负的比例</span></span></button>
-<button class="lb-cat {{ catBoostCls }}" role="tab" aria-selected="{{ catIsBoost }}" onClick="{{ setBoost }}"><span class="lb-cat-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></span><span><b>助力（人气）</b><span class="s">来自球迷区的支持</span></span></button>
 </div>
-<span class="bl-cap bl-mut bl-zh">统计至 12月6日 23:00 · 每小时更新（演示）</span>
+<div class="lb-a-sub">
+<h2 class="lb-glow">{{ boardTitle }}</h2>
+<p class="lb-upd">统计至 12月6日 23:00 · 每小时更新（演示）</p>
 </div>
-
-<div class="lb-cols">
-<div class="lb-main">
 <div class="lb-podium" aria-label="前三名">
 <sc-for list="{{ podium }}" as="u" hint-placeholder-count="3">
-<article class="lb-pod {{ u.pcls }}" aria-label="{{ u.aria }}">
-<span class="lb-pod-rank" aria-hidden="true">{{ u.rk }}</span>
-<sc-if value="{{ u.isFirst }}" hint-placeholder-val="{{ false }}"><span class="bl-slash lb-pod-tag"><span>No.1</span></span></sc-if>
-<span class="bl-av lg {{ u.avc }}">{{ u.ini }}</span>
+<article class="lb-pod {{ u.pcls }} border-glow-card {{ u.glowCls }}" aria-label="{{ u.aria }}" onPointerMove="{{ glowMove }}">
+<span class="edge-light" aria-hidden="true"></span>
+<span class="lb-pod-ghost" aria-hidden="true">{{ u.ord }}</span>
+<div class="lb-pod-av">
+<sc-if value="{{ u.isFirst }}" hint-placeholder-val="{{ false }}"><svg class="lb-crown" viewBox="0 0 48 32" aria-hidden="true"><path d="M5 29 3 7l11 9L24 3l10 13 11-9-2 22z"></path></svg></sc-if>
+<span class="bl-av lb-sq {{ u.avc }}">{{ u.ini }}</span>
+<img class="lb-club" src="{{ u.logo }}" alt="{{ u.clubName }}队徽">
+</div>
 <div class="lb-pod-name bl-ell">{{ u.name }}</div>
-<div class="bl-row" style="gap:6px;justify-content:center"><span class="bl-crest xs" style="border-color: {{ u.cc }}">{{ u.club }}</span><span class="bl-lv">LV.{{ u.lv }}</span></div>
-<div class="lb-pod-val">{{ u.val }}</div>
-<span class="bl-zh-label bl-sec">{{ metricLabel }}</span>
-<span class="bl-cap bl-mut lb-pod-sub">{{ u.sub }}</span>
+<div class="lb-pod-score"><div class="lb-pod-val">{{ u.val }}</div><span class="lb-pod-lab">{{ metricLabel }}</span></div>
+<div class="lb-pod-meta"><span class="lb-pod-lv">LV.{{ u.lv }}</span><span>{{ u.sub }}</span></div>
 </article>
 </sc-for>
 </div>
-
-<div class="lb-list" role="table" aria-label="排行榜 第 4 至 20 名">
-<div class="lb-row hd" role="row"><span role="columnheader">排名</span><span></span><span role="columnheader">球迷</span><span class="lb-num-r" role="columnheader">{{ metricLabel }}</span><span class="lb-num-r lb-c5" role="columnheader">{{ subLabel }}</span></div>
+<div class="lb-list" role="table" aria-label="第 4 至 20 名与我的排名">
 <sc-for list="{{ rest }}" as="u" hint-placeholder-count="17">
 <div class="lb-row" role="row">
-<span class="lb-rk" role="cell"><span class="bl-stat-sm" style="width:28px">{{ u.rank }}</span><span class="lb-tr {{ u.trCls }}" aria-label="{{ u.trAria }}">{{ u.tr }}</span></span>
-<span class="bl-av {{ u.avc }}">{{ u.ini }}</span>
-<span role="cell" style="min-width:0"><span class="bl-row" style="gap:8px"><b class="bl-zh bl-ell" style="font-size:15px">{{ u.name }}</b><span class="bl-lv">LV.{{ u.lv }}</span></span><span class="bl-row bl-cap bl-mut" style="gap:6px;margin-top:4px"><span class="bl-crest xs" style="border-color: {{ u.cc }}">{{ u.club }}</span>{{ u.clubName }}</span></span>
-<span class="bl-stat lb-num-r" role="cell">{{ u.val }}</span>
-<span class="bl-cap bl-sec lb-num-r lb-c5" role="cell">{{ u.sub }}</span>
+<span class="lb-hex" role="cell"><b>{{ u.rank }}</b></span>
+<span class="bl-av lb-sq {{ u.avc }}">{{ u.ini }}</span>
+<span class="lb-who" role="cell"><span class="lb-nm"><b class="bl-ell">{{ u.name }}</b><span class="lb-lv">LV.{{ u.lv }}</span><span class="lb-tr {{ u.trCls }}" aria-label="{{ u.trAria }}">{{ u.tr }}</span></span><span class="lb-sub"><img class="lb-tl" src="{{ u.logo }}" alt="">{{ u.clubName }} · {{ u.sub }}</span></span>
+<span class="lb-score" role="cell"><small>{{ metricLabel }}</small><b>{{ u.val }}</b></span>
 </div>
 </sc-for>
+<div class="lb-gap" aria-hidden="true">• • •</div>
 <div class="lb-row me" role="row">
-<span class="lb-rk" role="cell"><span class="bl-stat-sm bl-y" style="width:40px">{{ me.rank }}</span></span>
-<span class="bl-av av5">凯</span>
-<span role="cell" style="min-width:0"><span class="bl-row" style="gap:8px"><b class="bl-zh" style="font-size:15px">阿凯（我）</b><span class="bl-lv">LV.12</span></span><span class="bl-row bl-cap bl-sec" style="gap:6px;margin-top:4px"><span class="bl-crest xs" style="border-color:#DA291C">MUN</span>曼联</span></span>
-<span class="bl-stat bl-y lb-num-r" role="cell">{{ me.val }}</span>
-<span class="bl-cap bl-sec lb-num-r lb-c5" role="cell">{{ me.sub }}</span>
+<span class="lb-you" aria-hidden="true">YOU</span>
+<span class="lb-hex" role="cell" aria-label="我的排名 {{ me.rank }}"><b>{{ me.rankN }}</b></span>
+<span class="bl-av lb-sq av5">凯</span>
+<span class="lb-who" role="cell"><span class="lb-nm"><b class="bl-ell">阿凯（我）</b><span class="lb-lv">LV.12</span></span><span class="lb-sub"><img class="lb-tl" src="assets/logos/MUN.webp" alt="">曼联 · {{ me.sub }}</span></span>
+<span class="lb-score" role="cell"><small>{{ metricLabel }}</small><b>{{ me.val }}</b></span>
 </div>
 </div>
-<p class="bl-cap bl-mut bl-zh">{{ ruleLine }}</p>
+<p class="lb-rule">{{ ruleLine }}</p>
+<div class="lb-tabs" role="tablist" aria-label="榜单类别">
+<button class="{{ catStreakCls }}" role="tab" aria-selected="{{ catIsStreak }}" onClick="{{ setStreak }}">连胜</button>
+<button class="{{ catAccCls }}" role="tab" aria-selected="{{ catIsAcc }}" onClick="{{ setAcc }}">胜率</button>
+<button class="{{ catBoostCls }}" role="tab" aria-selected="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
 </div>
+</section>
 
 <aside class="lb-side">
 <div class="bl-card">
@@ -172,12 +375,12 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 <p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:14px">{{ me.gap }}</p>
 <div class="bl-row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
-<a class="bl-btn bl-btn-y bl-grow" href="predictions.html">去预测，冲榜</a>
-<a class="bl-btn bl-btn-s" href="compose.html">晒我的排名</a>
+<a class="bl-btn bl-btn-y bl-grow" href="{{ L.Predictions }}">去预测，冲榜</a>
+<a class="bl-btn bl-btn-s" href="{{ L.Composer }}">晒我的排名</a>
 </div>
 </div>
 
-<div class="bl-card c">
+<div class="bl-card c lb-rules">
 <div class="bl-ch-t" style="margin-bottom:10px"><span class="bl-kicker">How it ranks</span><h2 class="bl-zh-h3" style="font-size:18px">榜单说明</h2></div>
 <div class="bl-stack" style="gap:12px">
 <div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>连胜：</b><span class="bl-sec">连续猜中比赛胜负的场次，猜错即重新计算。</span></p></div>
@@ -196,16 +399,59 @@ a{color:inherit}a:hover{color:inherit}
 </aside>
 </div>
 
-<footer class="bl-foot"><div class="bl-foot-in"><div class="bl-row" style="gap:16px;flex-wrap:wrap"><span class="bl-disp" style="font-size:28px;line-height:28px">Beyond the 90.</span><span class="bl-zh bl-sec">足球不止于90分钟。</span></div><p class="bl-cap bl-mut bl-zh">健康竞争 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p></div></footer>
 </main>
 
+<footer class="y-foot">
+<div class="y-foot-in">
+<div class="y-foot-top">
+<div class="y-foot-l">
+<div class="y-foot-big">英超同学会<br><em>開波啦！</em></div>
+<p class="bl-zh" style="font-size:18px;line-height:28px;font-weight:700">足球不止于90分钟。<span style="color:#A1A1AA;font-weight:500">Ball-lah × 英超同学会</span></p>
+</div>
+<div class="y-foot-r">
+<p class="y-ig-h">Follow us</p>
+<div class="y-soc">
+<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+<div class="y-soc-card"><span class="y-ig-av w"><img src="assets/img/ball-lah-mark.png" alt=""></span><span class="y-soc-t"><b>開波啦</b><small>@ball_lah</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/ball_lah/" target="_blank" rel="noopener" aria-label="開波啦 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/footballlah" target="_blank" rel="noopener" aria-label="開波啦 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+</div>
+</div>
+</div>
+<div class="y-foot-row">
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
+<p class="bl-cap bl-zh" style="color:#A1A1AA">健康竞争 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p>
+</div>
+</div>
+</footer>
+
 <nav class="bl-bnav" aria-label="底部导航">
-<a href="index.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="community.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
-<a class="mid-a" href="predictions.html"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
-<a class="on" href="leaderboard.html" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="profile.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="mid-a" href="{{ L.Predictions }}"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
+<a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
+
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+<div class="lb-sheet-wrap">
+<button class="lb-scrim" aria-label="关闭筛选" onClick="{{ closeSheet }}"></button>
+<div class="lb-sheet" role="dialog" aria-modal="true" aria-label="筛选榜单">
+<span class="lb-sh-grab" aria-hidden="true"></span>
+<div class="lb-sh-hd"><h2>筛选榜单</h2><button class="lb-sh-x" aria-label="关闭" onClick="{{ closeSheet }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div class="lb-sh-lab">榜单周期</div>
+<div class="lb-sh-opts">
+<button class="{{ monCls }}" aria-pressed="{{ isMon }}" onClick="{{ setMon }}">月榜 · 12月</button>
+<button class="{{ seaCls }}" aria-pressed="{{ isSea }}" onClick="{{ setSea }}">赛季榜 · 2026/27</button>
+</div>
+<div class="lb-sh-lab">榜单类别</div>
+<div class="lb-sh-opts c3">
+<button class="{{ catStreakCls }}" aria-pressed="{{ catIsStreak }}" onClick="{{ setStreak }}">连胜</button>
+<button class="{{ catAccCls }}" aria-pressed="{{ catIsAcc }}" onClick="{{ setAcc }}">胜率</button>
+<button class="{{ catBoostCls }}" aria-pressed="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
+</div>
+<button class="lb-sh-done" onClick="{{ closeSheet }}">完成</button>
+</div>
+</div>
+</sc-if>
 
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
 <div class="bl-toast" role="status"><svg class="ic bl-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ toast }}</div>
@@ -217,14 +463,219 @@ a{color:inherit}a:hover{color:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cat: 'streak', per: 'm', toast: '' };
+    this.RV = [['.lb-row', 45], ['.lb-side > *', 140]];
+    this.rvBoot = () => {
+      const run = () => {
+        try {
+          if (!('IntersectionObserver' in window) || this.rvIO) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const root = document.querySelector('.bl-app');
+          if (!root) return;
+          const vh = window.innerHeight || 800;
+          const list = [];
+          (this.RV || []).concat([['main > section', 0], ['main > div', 0], ['.bl-foot', 0]]).forEach(([sel, stag]) => {
+            root.querySelectorAll(sel).forEach((el) => {
+              if (el.closest('[data-rv]') || el.querySelector('[data-rv]')) return;
+              const r = el.getBoundingClientRect();
+              if (!r.height || r.top < vh * 0.92) return;
+              el.setAttribute('data-rv', '');
+              el.__rvStag = stag;
+              list.push(el);
+            });
+          });
+          if (!list.length) return;
+          document.documentElement.setAttribute('data-rvon', '');
+          const io = new IntersectionObserver((entries) => {
+            const hits = entries.filter((en) => en.isIntersecting).map((en) => en.target);
+            hits.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+            hits.forEach((el, k) => {
+              io.unobserve(el);
+              const d = Math.min(k, 6) * (el.__rvStag || 0);
+              el.style.setProperty('--rv-d', d + 'ms');
+              el.setAttribute('data-rv-in', '');
+              setTimeout(() => { el.removeAttribute('data-rv'); el.removeAttribute('data-rv-in'); el.style.removeProperty('--rv-d'); }, 1000 + d);
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          list.forEach((el) => io.observe(el));
+          this.rvIO = io;
+        } catch (err) {}
+      };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.requestAnimationFrame(run)); else setTimeout(run, 60);
+    };
+    this.gnT = 620;
+    this.gn = null;
+    this.gnSetup = () => {
+      const nav = document.querySelector('.bl-top .bl-nav');
+      if (!nav || !nav.querySelector('.gn-goo') || this.gn) return;
+      const goo = nav.querySelector('.gn-goo');
+      const pill = goo.querySelector('.gn-pill');
+      const drops = Array.prototype.slice.call(goo.querySelectorAll('.gn-d'));
+      const hov = nav.querySelector('.gn-hov');
+      const links = Array.prototype.slice.call(nav.querySelectorAll(':scope > a'));
+      const box = (i, ref) => {
+        const g = (ref || goo).getBoundingClientRect(), r = links[i].getBoundingClientRect();
+        return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height };
+      };
+      const place = (i) => {
+        if (i < 0 || !links[i]) return;
+        const b = box(i);
+        if (!b.w) return;
+        pill.style.width = b.w + 'px'; pill.style.height = b.h + 'px';
+        pill.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      };
+      const g = { nav, goo, pill, drops, hov, links, box, place, cur: links.findIndex((a) => a.classList.contains('on')), busy: false, pass: false, anims: [] };
+      this.gn = g;
+      place(g.cur);
+      nav.classList.add('gn-ready');
+      if (window.ResizeObserver) { g.ro = new ResizeObserver(() => { if (!g.busy) place(g.cur); }); g.ro.observe(nav); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!g.busy) place(g.cur); });
+    };
+    this.gnBoot = () => {
+      const run = () => { try { this.gnSetup(); } catch (err) {} };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.requestAnimationFrame(run)); else setTimeout(run, 50);
+    };
+    this.gnFly = (fi, ti, done) => {
+      const g = this.gn;
+      if (!g || fi === ti || ti < 0) { if (done) done(); return; }
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const B = g.box(ti);
+      const A = fi >= 0 ? g.box(fi) : null;
+      if (reduced || !g.pill.animate || !A || !A.w || !B.w) { g.cur = ti; g.place(ti); if (done) done(); return; }
+      g.anims.forEach((a) => { try { a.cancel(); } catch (err) {} });
+      g.anims = [];
+      g.busy = true;
+      const T = this.gnT;
+      const tr = (x, y) => 'translate(' + x + 'px,' + y + 'px)';
+      g.anims.push(g.pill.animate([
+        { width: A.w + 'px', height: A.h + 'px', transform: tr(A.x, A.y) },
+        { width: A.h * 0.7 + 'px', height: A.h * 0.7 + 'px', transform: tr(A.x + A.w / 2 - A.h * 0.35, A.y + A.h * 0.15), offset: 0.22 },
+        { width: '0px', height: '0px', transform: tr(A.x + A.w / 2, A.y + A.h / 2), offset: 0.36 },
+        { width: '0px', height: '0px', transform: tr(B.x + B.w / 2, B.y + B.h / 2), offset: 0.58 },
+        { width: B.w * 1.1 + 'px', height: B.h * 1.08 + 'px', transform: tr(B.x - B.w * 0.05, B.y - B.h * 0.04), offset: 0.8 },
+        { width: B.w * 0.97 + 'px', height: B.h * 0.98 + 'px', transform: tr(B.x + B.w * 0.015, B.y + B.h * 0.01), offset: 0.91 },
+        { width: B.w + 'px', height: B.h + 'px', transform: tr(B.x, B.y) }
+      ], { duration: T * 1.5, easing: 'ease-in-out', fill: 'forwards' }));
+      g.drops.forEach((d) => {
+        const size = A.h * 0.42 * (0.7 + Math.random() * 0.6);
+        const ax = A.x + A.w / 2 + (Math.random() - 0.5) * A.w * 0.6, ay = A.y + A.h / 2 + (Math.random() - 0.5) * A.h * 0.3;
+        const bx = B.x + B.w / 2 + (Math.random() - 0.5) * B.w * 0.45, by = B.y + B.h / 2 + (Math.random() - 0.5) * B.h * 0.2;
+        const sp = 20 * (0.7 + Math.random() * 0.6), a1 = Math.random() * Math.PI * 2, a2 = Math.random() * Math.PI * 2;
+        const p1x = ax + Math.cos(a1) * sp, p1y = ay + Math.sin(a1) * sp * 0.5;
+        const p2x = (ax + bx) / 2 + Math.cos(a2) * sp * 1.2, p2y = (ay + by) / 2 + Math.sin(a2) * sp * 0.5;
+        const t = T * (0.75 + Math.random() * 0.45), delay = T * 0.12 + Math.random() * T * 0.18;
+        d.style.width = size + 'px'; d.style.height = size + 'px';
+        const at = (x, y, s) => 'translate(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px) scale(' + s + ')';
+        g.anims.push(d.animate([
+          { transform: at(ax, ay, 0.3), opacity: 1 },
+          { transform: at(p1x, p1y, 1), opacity: 1, offset: 0.2 },
+          { transform: at(p2x, p2y, 1), opacity: 1, offset: 0.62 },
+          { transform: at(bx, by, 0.85), opacity: 1, offset: 0.9 },
+          { transform: at(bx, by, 0), opacity: 0 }
+        ], { duration: t, delay, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }));
+      });
+      clearTimeout(g.t1); clearTimeout(g.t2); clearTimeout(g.t3); clearTimeout(g.t4);
+      g.t1 = setTimeout(() => { g.links[fi].classList.remove('gn-dst'); g.links[fi].classList.add('gn-off'); }, T * 0.45);
+      g.t2 = setTimeout(() => { g.links[ti].classList.remove('gn-off'); g.links[ti].classList.add('gn-dst'); }, T * 0.85);
+      g.t3 = setTimeout(() => { if (done) done(); }, T * 1.3);
+      g.t4 = setTimeout(() => {
+        g.cur = ti; g.place(ti);
+        g.anims.forEach((a) => { try { a.cancel(); } catch (err) {} });
+        g.anims = []; g.busy = false;
+      }, T * 1.6 + 60);
+    };
+    this.gnClick = (e) => {
+      const g = this.gn;
+      if (!g) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      const i = a ? g.links.indexOf(a) : -1;
+      if (i < 0) return;
+      if (g.pass) { g.pass = false; return; }
+      if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || i === g.cur) return;
+      e.preventDefault();
+      if (g.busy) return;
+      this.gnFly(g.cur, i, () => { g.pass = true; a.click(); });
+    };
+    this.gnOver = (e) => {
+      const g = this.gn;
+      if (!g || !g.hov) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      const i = a ? g.links.indexOf(a) : -1;
+      if (i < 0) return;
+      const b = g.box(i, g.nav);
+      const fresh = g.hov.style.opacity !== '1';
+      if (fresh) g.hov.style.transition = 'none';
+      g.hov.style.width = b.w + 'px'; g.hov.style.height = b.h + 'px';
+      g.hov.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      if (fresh) { void g.hov.offsetWidth; g.hov.style.transition = ''; }
+      g.hov.style.opacity = i === g.cur ? '0' : '1';
+    };
+    this.gnLeave = () => { const g = this.gn; if (g && g.hov) g.hov.style.opacity = '0'; };
+
+    // BorderGlow: edge proximity + cursor angle drive the CSS glow
+    this.glowMove = (e) => {
+      const card = e && e.target && e.target.closest ? e.target.closest('.lb-pod') : null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const cx = r.width / 2, cy = r.height / 2;
+      const dx = e.clientX - r.left - cx, dy = e.clientY - r.top - cy;
+      let kx = Infinity, ky = Infinity;
+      if (dx !== 0) kx = cx / Math.abs(dx);
+      if (dy !== 0) ky = cy / Math.abs(dy);
+      const edge = Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
+      let ang = (dx === 0 && dy === 0) ? 0 : Math.atan2(dy, dx) * 180 / Math.PI + 90;
+      if (ang < 0) ang += 360;
+      card.style.setProperty('--edge-proximity', (edge * 100).toFixed(3));
+      card.style.setProperty('--cursor-angle', ang.toFixed(3) + 'deg');
+    };
+    // one intro sweep around the No.1 card once the podium has risen
+    this.glowSweep = () => {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const card = document.querySelector('.lb-arena .lb-pod.p1');
+        if (!card || !window.requestAnimationFrame) return;
+        const outC = (x) => 1 - Math.pow(1 - x, 3), inC = (x) => x * x * x;
+        const run = (o) => {
+          let frame = 0;
+          const timer = setTimeout(() => {
+            const t0 = performance.now();
+            const tick = () => {
+              const t = Math.min((performance.now() - t0) / o.duration, 1);
+              o.onUpdate(o.start + (o.end - o.start) * o.ease(t));
+              if (t < 1) frame = requestAnimationFrame(tick); else if (o.onEnd) o.onEnd();
+            };
+            frame = requestAnimationFrame(tick);
+          }, o.delay || 0);
+          return () => { clearTimeout(timer); cancelAnimationFrame(frame); };
+        };
+        const a0 = 110, a1 = 465;
+        const setA = (v) => card.style.setProperty('--cursor-angle', ((a1 - a0) * (v / 100) + a0) + 'deg');
+        card.classList.add('sweep-active');
+        card.style.setProperty('--cursor-angle', a0 + 'deg');
+        this.sweepStop = [
+          run({ start: 0, end: 100, duration: 500, ease: outC, onUpdate: (v) => card.style.setProperty('--edge-proximity', v) }),
+          run({ start: 0, end: 50, duration: 1500, ease: inC, onUpdate: setA }),
+          run({ start: 50, end: 100, delay: 1500, duration: 2250, ease: outC, onUpdate: setA }),
+          run({ start: 100, end: 0, delay: 2500, duration: 1500, ease: inC, onUpdate: (v) => card.style.setProperty('--edge-proximity', v), onEnd: () => card.classList.remove('sweep-active') })
+        ];
+      } catch (err) {}
+    };
+    this.state = { cat: 'streak', per: 'm', toast: '', sheet: false };
   }
-  componentWillUnmount() { clearTimeout(this.tt); }
+  componentDidMount() { this.gnBoot(); this.rvBoot(); this.sweepT = setTimeout(() => this.glowSweep(), 1100); }
+  componentWillUnmount() { clearTimeout(this.tt); clearTimeout(this.sweepT); (this.sweepStop || []).forEach((f) => { try { f(); } catch (err) {} }); }
   say(msg) { this.setState({ toast: msg }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  // inside a phone artboard (mobile="yes") links go to the phone artboards, not the desktop ones
+  links() {
+    const p = this.props || {};
+    const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
+    return m ? { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' } : { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' };
+  }
   renderVals() {
+    const L = this.links();
     const s = this.state;
     const CC = { MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', JUV: '#9A9BA1', PSG: '#004170' };
-    const CN = { MUN: '曼联', LIV: '利物浦', ARS: '阿森纳', CHE: '切尔西', MCI: '曼城', TOT: '热刺', RMA: '皇马', BAR: '巴萨', BAY: '拜仁', BVB: '多特蒙德', INT: '国际米兰', JUV: '尤文图斯', PSG: '巴黎圣日耳曼' };
+    const CN = { MUN: '曼联', LIV: '利物浦', ARS: '阿森纳', CHE: '切尔西', MCI: '曼城', TOT: '热刺', NEW: '纽卡斯尔', NFO: '诺丁汉森林', AVL: '阿斯顿维拉', BHA: '布莱顿', EVE: '埃弗顿', SUN: '桑德兰', FUL: '富勒姆' };
+    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
     const fmt = (n) => Number(n).toLocaleString('en-US');
     // name, club, lv, streakM, bestM, streakS, bestS, accM, nM, accS, nS, boostM, postsM, boostS, postsS
     const U = [
@@ -234,20 +685,20 @@ class Component extends DCLogic {
       ['吉隆坡蓝月', 'MCI', 19, 9, 9, 11, 11, 69, 35, 66, 140, 980, 7, 4120, 30],
       ['红魔老陈', 'MUN', 21, 8, 10, 12, 12, 65, 40, 64, 160, 3120, 26, 11870, 98],
       ['槟城枪手', 'ARS', 17, 8, 8, 10, 10, 66, 33, 63, 129, 1260, 9, 5010, 41],
-      ['白衣天使Leo', 'RMA', 13, 7, 7, 9, 9, 62, 29, 61, 118, 2050, 15, 8140, 66],
+      ['喜鹊迷Leo', 'NEW', 13, 7, 7, 9, 9, 62, 29, 61, 118, 2050, 15, 8140, 66],
       ['Kopite阿伟', 'LIV', 10, 7, 7, 8, 8, 68, 31, 62, 121, 1410, 11, 6220, 52],
       ['怡保蓝军', 'CHE', 15, 6, 8, 10, 10, 63, 30, 60, 133, 760, 5, 3390, 27],
       ['战术板Ken', 'TOT', 20, 6, 9, 9, 11, 81, 26, 74, 110, 1930, 14, 7050, 60],
       ['数据控小林', 'TOT', 9, 5, 6, 8, 8, 72, 25, 68, 98, 1640, 13, 6580, 57],
-      ['南部红军', 'BAY', 7, 5, 5, 7, 7, 64, 22, 61, 87, 640, 4, 2450, 19],
+      ['森林红军', 'NFO', 7, 5, 5, 7, 7, 64, 22, 61, 87, 640, 4, 2450, 19],
       ['北伦敦炮手', 'ARS', 11, 5, 6, 9, 9, 60, 28, 59, 115, 2480, 17, 9110, 74],
       ['安菲尔德小王子', 'LIV', 15, 4, 7, 8, 9, 59, 33, 58, 126, 2960, 22, 10020, 88],
       ['红魔阿杰', 'MUN', 18, 4, 8, 11, 11, 63, 36, 62, 147, 3870, 29, 13640, 109],
-      ['蓝黑小马', 'INT', 8, 4, 5, 7, 7, 58, 21, 57, 80, 420, 3, 1960, 15],
-      ['巴黎铁塔', 'PSG', 6, 3, 4, 6, 6, 61, 18, 60, 66, 380, 3, 1540, 12],
-      ['红蓝Messi迷', 'BAR', 12, 3, 5, 8, 8, 57, 27, 56, 104, 1720, 12, 6900, 58],
-      ['多特黄黑', 'BVB', 9, 3, 4, 7, 7, 60, 20, 58, 79, 510, 4, 2080, 16],
-      ['都灵老妇', 'JUV', 10, 3, 4, 6, 6, 56, 24, 57, 92, 470, 4, 2210, 18]
+      ['维拉小马', 'AVL', 8, 4, 5, 7, 7, 58, 21, 57, 80, 420, 3, 1960, 15],
+      ['海鸥阿Paul', 'BHA', 6, 3, 4, 6, 6, 61, 18, 60, 66, 380, 3, 1540, 12],
+      ['太妃糖阿明', 'EVE', 12, 3, 5, 8, 8, 57, 27, 56, 104, 1720, 12, 6900, 58],
+      ['黑猫小黄', 'SUN', 9, 3, 4, 7, 7, 60, 20, 58, 79, 510, 4, 2080, 16],
+      ['富勒姆老王', 'FUL', 10, 3, 4, 6, 6, 56, 24, 57, 92, 470, 4, 2210, 18]
     ];
     const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
     const m = s.per === 'm';
@@ -258,7 +709,7 @@ class Component extends DCLogic {
       if (s.cat === 'acc') { key = m ? aM : aS; val = key + '%'; sub = '已结算 ' + (m ? nM : nS) + ' 场'; }
       if (s.cat === 'boost') { key = m ? boM : boS; val = fmt(key); sub = '帖子 ' + (m ? pM : pS) + ' 篇'; }
       const tie = s.cat === 'acc' ? (m ? nM : nS) : (s.cat === 'streak' ? (m ? aM : aS) : 0);
-      return { name, club, lv, key, tie, val, sub, cc: CC[club], clubName: CN[club], ini: name.charAt(0), avc: avs[(name.length + i) % 8], idx: i };
+      return { name, club, lv, key, tie, val, sub, cc: CC[club], logo: LG[club] || '', clubName: CN[club], ini: name.charAt(0), avc: avs[(name.length + i) % 8], idx: i };
     }).sort((a, b) => (b.key - a.key) || (b.tie - a.tie));
     const ci = { streak: 0, acc: 1, boost: 2 }[s.cat] + (m ? 0 : 3);
     const ranked = rows.map((r, i) => {
@@ -266,7 +717,7 @@ class Component extends DCLogic {
       const tr = ['↑2', '↓1', '–', '↑1', '↑3', '↓2'][t];
       return { ...r, rank: i + 1, tr, trCls: tr.charAt(0) === '↑' ? 'bl-ok' : tr.charAt(0) === '↓' ? 'bl-err' : 'bl-mut', trAria: tr.charAt(0) === '↑' ? '上升 ' + tr.slice(1) + ' 名' : tr.charAt(0) === '↓' ? '下降 ' + tr.slice(1) + ' 名' : '排名不变' };
     });
-    const top3 = ranked.slice(0, 3).map((r, i) => ({ ...r, rk: '0' + (i + 1), pcls: 'p' + (i + 1), isFirst: i === 0, aria: '第 ' + (i + 1) + ' 名 ' + r.name }));
+    const top3 = ranked.slice(0, 3).map((r, i) => ({ ...r, rk: '0' + (i + 1), ord: ['1', '2', '3'][i], glowCls: i === 0 ? 'border-glow-card--light' : '', pcls: 'p' + (i + 1), isFirst: i === 0, aria: '第 ' + (i + 1) + ' 名 ' + r.name }));
     const podium = [top3[1], top3[0], top3[2]];
     const rest = ranked.slice(3);
     const ME = {
@@ -275,11 +726,15 @@ class Component extends DCLogic {
       boost: { m: ['#210', '236', '帖子 6 篇', '17', '多发优质观点，获得更多球迷助力。'], s: ['#508', '1,180', '帖子 24 篇', '44', '人气榜计算方式待定，此处为演示数值。'] }
     };
     const mm = ME[s.cat][m ? 'm' : 's'];
-    const me = { rank: mm[0], val: mm[1], sub: mm[2], up: mm[3], gap: mm[4] };
+    const me = { rank: mm[0], rankN: mm[0].replace('#', ''), val: mm[1], sub: mm[2], up: mm[3], gap: mm[4] };
     const labels = { streak: ['连胜', '最高连胜'], acc: ['胜率', '已结算场次'], boost: ['助力值', '发帖数'] };
     const rule = { streak: '连胜相同时，按胜率排序。', acc: '胜率相同时，按已结算场次排序；未达最低场次的球迷不上榜。', boost: '助力（人气）的计算方式尚未确定，当前数值仅用于演示。' };
     return {
-      podium, rest, me, metricLabel: labels[s.cat][0], subLabel: labels[s.cat][1], ruleLine: rule[s.cat] + (m ? ' 月榜每月 1 日重置。' : ' 赛季榜统计 2026/27 全季。'),
+      L,
+      gnClick: this.gnClick, gnOver: this.gnOver, gnLeave: this.gnLeave,
+      glowMove: this.glowMove,
+      podium, rest, me, boardTitle: (m ? '12月月榜' : '2026/27 赛季榜') + ' · ' + labels[s.cat][0], metricLabel: labels[s.cat][0],
+      goRules: () => { try { const el = document.querySelector('.lb-rules'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} }, subLabel: labels[s.cat][1], ruleLine: rule[s.cat] + (m ? ' 月榜每月 1 日重置。' : ' 赛季榜统计 2026/27 全季。'),
       periodKick: m ? 'December 2026' : 'Season 2026/27', periodShort: m ? '12月月榜' : '2026/27 赛季',
       catIsStreak: s.cat === 'streak' ? 'true' : 'false', catIsAcc: s.cat === 'acc' ? 'true' : 'false', catIsBoost: s.cat === 'boost' ? 'true' : 'false',
       catStreakCls: s.cat === 'streak' ? 'on' : '', catAccCls: s.cat === 'acc' ? 'on' : '', catBoostCls: s.cat === 'boost' ? 'on' : '',
@@ -287,7 +742,10 @@ class Component extends DCLogic {
       isMon: m ? 'true' : 'false', isSea: m ? 'false' : 'true', monCls: m ? 'on' : '', seaCls: m ? '' : 'on',
       setMon: () => this.setState({ per: 'm' }), setSea: () => this.setState({ per: 's' }),
       notice: () => this.say('你有 3 条新通知（通知中心将在下一版设计）'),
-      toast: s.toast
+      toast: s.toast,
+      sheet: s.sheet,
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false })
     };
   }
 }

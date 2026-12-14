@@ -3,16 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>主办方课题 · 英超同学会</title>
+<title>学长出题 · 英超同学会</title>
 <meta name="description" content="英超同学会 × Ball-lah 球迷社区：每周课题、球迷区、预测与排行榜。開波啦！">
 <link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFE000}
 a{color:inherit}a:hover{color:inherit}
 .bl-app sc-for,.bl-app sc-if{display:contents}
+html[data-rvon] [data-rv]{opacity:0;translate:0 44px;transition:opacity .8s cubic-bezier(.2,.75,.2,1) var(--rv-d,0ms),translate .8s cubic-bezier(.2,.75,.2,1) var(--rv-d,0ms)}
+html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
+.bl-app .bl-nav{position:relative}
+.gn-defs{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none}
+.gn-goo{position:absolute;left:-16px;top:-16px;right:-16px;bottom:-16px;z-index:0;filter:url(#gnGoo);pointer-events:none}
+.gn-pill,.gn-d{position:absolute;left:0;top:0;display:block;border-radius:999px;background:#101114;will-change:transform}
+.gn-pill{width:0;height:0}
+.gn-d{width:16px;height:16px;opacity:0}
+.gn-hov{position:absolute;left:0;top:0;z-index:0;width:0;height:0;border-radius:999px;background:rgba(16,17,20,.1);opacity:0;pointer-events:none;transition:transform .24s cubic-bezier(.3,.7,.3,1),width .24s cubic-bezier(.3,.7,.3,1),opacity .2s ease}
+.bl-app .bl-nav > a{position:relative;z-index:1}
+.bl-app .bl-nav.gn-ready > a,.bl-app .bl-nav.gn-ready > a:hover,.bl-app .bl-nav.gn-ready > a.on{background:transparent;transition:color .25s ease}
+.bl-app .bl-nav.gn-ready > a.gn-off{color:#101114}
+.bl-app .bl-nav.gn-ready > a.gn-dst{color:#FFE000}
+.bl-app header.bl-top{border-bottom:3px solid #101114}
 .pr-head{padding:32px 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .pr-stats{display:flex;gap:12px;flex-wrap:wrap}
 .pr-stats .bl-in{min-width:128px;display:flex;flex-direction:column;gap:8px}
@@ -22,7 +36,7 @@ a{color:inherit}a:hover{color:inherit}
 .pr-flabel{width:44px;flex:0 0 auto;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#909099}
 .pr-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
 .pr-main{grid-column:span 8;display:flex;flex-direction:column;gap:28px;min-width:0}
-.pr-side{grid-column:span 4;display:flex;flex-direction:column;gap:16px;min-width:0}
+.pr-side{grid-column:span 4;display:flex;flex-direction:column;gap:16px;min-width:0;margin-top:48px}
 .pr-gh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .pr-gh h2{font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:26px;font-weight:700}
 .pr-mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -64,9 +78,143 @@ a{color:inherit}a:hover{color:inherit}
 .pr-opt-fill{position:absolute;left:0;top:0;bottom:0;background:#34363D;z-index:0;transition:width .3s ease-out}
 .pr-opt > *{position:relative;z-index:1}
 .pr-tagw{background:#101114;color:#FFFFFF}
-@media (max-width:1199px){.pr-main{grid-column:span 6}.pr-side{grid-column:span 6}.pr-mlist{grid-template-columns:minmax(0,1fr)}}
+/* ===== hero banner ===== */
+.pr-hero{position:relative;margin:28px 0 40px;padding:48px 56px;border-radius:32px;background:#E31B23;color:#FFFFFF;border:3px solid #101114;box-shadow:0 10px 0 #101114;display:grid;grid-template-columns:minmax(0,1fr) 690px;gap:16px;align-items:center;overflow:hidden}
+.pr-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 12% 0%,rgba(255,255,255,.2),rgba(255,255,255,0) 60%),radial-gradient(rgba(16,17,20,.16) 1.4px,transparent 1.9px) 0 0/14px 14px;pointer-events:none}
+.pr-hero-wm{position:absolute;right:-24px;bottom:-78px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:280px;line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);pointer-events:none;user-select:none}
+.pr-hero-l{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.pr-hero-k{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:18px;line-height:22px;letter-spacing:.14em;text-transform:uppercase;color:#FFE000}
+.pr-hero-t{margin:0;font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:76px;line-height:86px;letter-spacing:.02em;color:#FFFFFF;text-shadow:4px 5px 0 #101114}
+.pr-hero-t em{font-style:normal;color:#FFE000}
+.pr-hero-s{margin:0;max-width:500px;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:26px;font-weight:500;color:#FFEFF0}
+.pr-hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:620px}
+.pr-hst{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px 12px;background:#FFFFFF;border:2.5px solid #101114;border-radius:16px;box-shadow:0 4px 0 #101114}
+.pr-hst-l{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#45464C;white-space:nowrap}
+.pr-hst-n{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:42px;line-height:42px;color:#101114;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-hst-n small{margin-left:4px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#55565C}
+.pr-hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.pr-hero-r{position:relative;z-index:2;align-self:end;min-width:0;margin:0 -28px -48px 0}
+.pr-hero-img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.pr-hero-img.ja{animation:prBopA .45s ease}
+.pr-hero-img.jb{animation:prBopB .45s ease}
+@keyframes prBopA{0%,100%{translate:0 0}40%{translate:0 -8px}}
+@keyframes prBopB{0%,100%{translate:0 0}40%{translate:0 -8px}}
+.bl-app .pr-zone{position:absolute;top:0;bottom:20%;width:47%;z-index:3;padding:0;border:0;border-radius:40px;background:transparent;cursor:pointer}
+.bl-app .pr-zone.l{left:2%}
+.bl-app .pr-zone.r{right:2%}
+.bl-app .pr-zone:focus-visible{outline:3px solid #FFE000;outline-offset:-6px}
+.pr-say{position:absolute;z-index:4;padding:12px 18px;border-radius:24px;background:#FFFFFF;border:3px solid #101114;box-shadow:0 5px 0 #101114;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#101114;white-space:nowrap;pointer-events:none}
+.pr-say::before,.pr-say::after{content:"";position:absolute;border-radius:999px;background:inherit;border:3px solid #101114}
+.pr-say::before{width:18px;height:18px;bottom:-27px}
+.pr-say::after{width:10px;height:10px;bottom:-43px}
+.pr-say.l{left:4%;top:-2%;transform-origin:60% 130%}
+.pr-say.l::before{left:58%}
+.pr-say.l::after{left:66%}
+.pr-say.r{right:5%;top:-8%;background:#FFE000;transform-origin:35% 130%}
+.pr-say.r::before{left:34%}
+.pr-say.r::after{left:28%}
+.pr-say.pa{animation:prSayA .42s cubic-bezier(.34,1.6,.64,1) both}
+.pr-say.pb{animation:prSayB .42s cubic-bezier(.34,1.6,.64,1) both}
+@keyframes prSayA{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes prSayB{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.pr-poke{position:absolute;z-index:4;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;white-space:nowrap;pointer-events:none;animation:prPulse 1.6s ease-in-out infinite}
+.pr-poke.l{left:0;top:34%}
+.pr-poke.r{right:0;top:30%;animation-delay:-.8s}
+@keyframes prPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* pills */
+.bl-app .pr-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:2.5px solid #101114;background:#101114;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 #FFB800;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.bl-app .pr-pill:hover{transform:translateY(-2px);box-shadow:0 6px 0 #FFB800}
+.bl-app .pr-pill:active{transform:translateY(2px);box-shadow:0 1px 0 #FFB800}
+.bl-app .pr-pill.y{background:#FFE000;color:#101114;box-shadow:0 5px 0 #101114}
+.bl-app .pr-pill.y:hover{box-shadow:0 7px 0 #101114}
+.bl-app .pr-pill.o{background:transparent;color:#FFFFFF;border-color:#FFFFFF;box-shadow:none}
+.bl-app .pr-pill.o:hover{background:rgba(255,255,255,.14)}
+.bl-app .pr-pill.w{background:#FFFFFF;color:#101114;box-shadow:0 4px 0 rgba(16,17,20,.18)}
+.bl-app .pr-pill.lg{height:56px;padding:0 28px;font-size:17px}
+.bl-app .pr-pill:disabled,.bl-app .pr-pill.dis{opacity:.4;cursor:not-allowed;transform:none}
+.pr-pill-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#FFE000;color:#101114;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px}
+/* ===== paper slips ===== */
+.pr-slip{position:relative;display:flex;min-width:0;filter:drop-shadow(0 10px 12px rgba(120,60,0,.22));transition:translate .25s ease}
+.pr-mlist .pr-slip:hover,.pr-offlist .pr-slip:hover{translate:0 -4px}
+.pr-paper{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;padding:30px 22px 18px 56px;background-color:#FFFDF4;background-image:linear-gradient(90deg,transparent 38px,rgba(227,27,35,.45) 38px,rgba(227,27,35,.45) 40px,transparent 40px),linear-gradient(rgba(27,79,216,.11) 1px,transparent 1px);background-size:100% 100%,100% 32px;background-position:0 0,0 16px;-webkit-mask:radial-gradient(circle 6px at 50% 0,transparent 96%,#000 100%) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 0,transparent 96%,#000 100%) 0 0/18px 100% repeat-x}
+.pr-slip-h{display:flex;align-items:center;gap:10px;min-height:30px;min-width:0}
+.pr-slip-no{font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#1B4FD8;white-space:nowrap;flex:0 0 auto}
+.pr-slip-meta{min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#55565C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-st{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:2px solid currentColor;border-radius:6px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900;letter-spacing:.06em;white-space:nowrap;color:#101114}
+.pr-st.sm{margin-left:0;height:26px;padding:0 6px}
+.pr-st.s-mine{color:#1B4FD8}
+.pr-st.s-live{background:#E31B23;border-color:#E31B23;color:#FFFFFF}
+.pr-st.s-live .bl-live-dot{background:#FFFFFF}
+.pr-st.s-wait{color:#55565C}
+.pr-st.s-ok{color:#E31B23}
+.pr-st.s-miss{color:#75777F}
+.pr-slip-q{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:26px;font-weight:900;color:#101114}
+.pr-slip-q.lg{font-size:19px;line-height:30px}
+.pr-slip-sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px}
+.pr-tm{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:20px;font-weight:900;color:#101114;text-align:center}
+.pr-tm img{width:46px;height:46px;object-fit:contain}
+.pr-ans{position:relative;display:flex;align-items:flex-end;gap:8px;padding-bottom:2px}
+.pr-blank{display:inline-block;min-width:58px;height:52px;border-bottom:2.5px solid #101114;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;line-height:52px;color:#1B4FD8;text-align:center;font-variant-numeric:tabular-nums}
+.pr-colon{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;line-height:40px;color:#101114}
+.pr-slip.g-ok .pr-ans::after{content:"";position:absolute;inset:-4px -12px -6px;border:3px solid #E31B23;border-radius:999px;pointer-events:none}
+.pr-slip.g-miss .pr-ans::after{content:"";position:absolute;left:-8px;right:-8px;top:52%;height:3px;border-radius:2px;background:#E31B23;pointer-events:none}
+.pr-slip.g-ok .pr-ans::before,.pr-slip.g-miss .pr-ans::before{content:attr(data-grade);position:absolute;right:-18px;top:-28px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:26px;color:#E31B23;white-space:nowrap;pointer-events:none}
+.pr-when{margin:-2px 0 0;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#55565C}
+.pr-when.live{color:#E31B23}
+.pr-slip-f{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:2px dashed rgba(16,17,20,.18)}
+.pr-slip-note{display:inline-flex;align-items:center;gap:6px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:500;color:#55565C}
+.pr-slip-note b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;color:#E31B23;font-variant-numeric:tabular-nums}
+.pr-slip-btns{display:flex;align-items:center;gap:6px;margin-left:auto}
+.bl-app .pr-link{height:40px;padding:0 8px;border:0;background:none;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bl-app .pr-link:hover{color:#1B4FD8}
+/* list + side */
+.bl-app .pr-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:28px}
+.pr-stchips{display:flex;gap:8px}
+.pr-main{gap:40px}
+.pr-gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pr-gh h2{font-family:"Noto Sans SC",sans-serif;font-size:22px;line-height:30px;font-weight:900;color:#101114}
+.pr-gh-n{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900}
+.pr-mlist{gap:26px 22px}
+.pr-mine-lg{display:flex;flex:0 0 auto}
+.pr-mine-lg img{width:28px;height:28px;object-fit:contain}
+.pr-mine-lg img + img{margin-left:-6px}
+.pr-mine-sc{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;line-height:26px;color:#1B4FD8;white-space:nowrap}
+/* official question slips */
+.pr-offlist{gap:30px 26px}
+.pr-org{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900;color:#101114;white-space:nowrap}
+.pr-org img{width:28px;height:28px;border-radius:8px;object-fit:contain;background:#101114}
+.pr-slip-meta2{margin:-6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#55565C}
+.pr-qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.bl-app .pr-qopt{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px 0 6px;border:0;border-radius:10px;background:none;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+.bl-app .pr-qopt:hover:not(:disabled){background:rgba(27,79,216,.07)}
+.bl-app .pr-qopt:disabled{cursor:default}
+.bl-app .pr-qopt.sel{color:#1B4FD8}
+.pr-ql{position:relative;display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px}
+.pr-qopt.sel .pr-ql::after{content:"";position:absolute;inset:-7px -8px;border:3px solid #1B4FD8;border-radius:999px}
+.pr-qopt img{width:28px;height:28px;object-fit:contain;flex:0 0 auto}
+.pr-qt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-qpct{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px;color:#45464C}
+.pr-qbar{position:absolute;left:44px;bottom:5px;height:4px;max-width:calc(100% - 54px);border-radius:2px;background:rgba(227,27,35,.55)}
+.pr-qans{display:flex;flex-direction:column;gap:6px}
+.pr-qans div{display:flex;align-items:flex-end;gap:12px;min-height:46px;border-bottom:2px solid #101114}
+.pr-qans span{padding-bottom:7px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#45464C;white-space:nowrap}
+.pr-qans .hw{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:18px;line-height:40px;color:#1B4FD8}
+.pr-qans .hw.red{color:#E31B23}
+.pr-slip.off.muted .pr-paper{background-color:#F7F3E6}
+/* detail dialog: paper answer sheet */
+.pr-dlogo{width:72px;height:72px;object-fit:contain}
+.bl-app .pr-dpred .pr-sc{background-color:#FFFDF4;background-image:linear-gradient(rgba(27,79,216,.11) 1px,transparent 1px);background-size:100% 32px;color:#101114;border:2px solid #101114;border-radius:14px;box-shadow:0 6px 0 rgba(16,17,20,.12)}
+.bl-app .pr-dpred .pr-sc .pr-sc-n{min-width:110px;border-bottom:3px solid #101114;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:96px;line-height:100px;color:#1B4FD8;text-align:center}
+.bl-app .pr-dpred .pr-sc .bl-disp{color:#101114}
+.bl-app .pr-dpred .pr-sc .pr-step{background:#FFFFFF;border:2px solid #101114;color:#101114}
+.bl-app .pr-dpred .pr-sc .pr-step:hover{background:#FFE000}
+.bl-app .pr-dpred .pr-sc .pr-step:disabled{background:#F2F2F2;color:#B4B5BB;border-color:#C9CAD0}
+.bl-app .pr-dpred #pr-note{min-height:111px;padding:2px 4px;border:0;border-radius:0;resize:vertical;background-color:transparent;background-image:linear-gradient(transparent 35px,rgba(16,17,20,.5) 35px,rgba(16,17,20,.5) 37px);background-size:100% 37px;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:37px;color:#1B4FD8;box-shadow:none;outline:none}
+.bl-app .pr-dpred #pr-note::placeholder{color:rgba(27,79,216,.45)}
+@media (max-width:1199px){.pr-main{grid-column:span 6}.pr-side{grid-column:span 6}.pr-mlist{grid-template-columns:minmax(0,1fr)}.pr-hero{grid-template-columns:minmax(0,1fr)}.pr-hero-r{width:100%;max-width:640px;justify-self:center;margin:56px 0 -48px}}
 @media (max-width:767px){
 .pr-main,.pr-side{grid-column:span 2}
+.pr-side{margin-top:0}
 .pr-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pr-stats{width:100%}.pr-stats .bl-in{flex:1;min-width:0}
 .pr-stats .bl-in:nth-child(4){display:none}
@@ -75,95 +223,225 @@ a{color:inherit}a:hover{color:inherit}
 .pr-sc-n{font-size:80px;line-height:72px}
 .pr-offlist{grid-template-columns:minmax(0,1fr)}
 .pr-flabel{display:none}
+.pr-hero{grid-template-columns:minmax(0,1fr);padding:30px 20px 34px;gap:26px;margin:16px 0 32px;border-radius:24px}
+.pr-hero-t{font-size:50px;line-height:58px;text-shadow:3px 4px 0 #101114}
+.pr-hero-s{font-size:15px;line-height:24px}
+.pr-hero-stats{grid-template-columns:1fr 1fr;gap:10px}
+.pr-hst{padding:12px 14px 10px}
+.pr-hst-n{font-size:36px;line-height:36px}
+.pr-hero-r{margin:48px -20px -34px;justify-self:stretch}
+.pr-say{font-size:14px;line-height:20px;padding:8px 12px;border-radius:16px;white-space:normal;max-width:47%}
+.pr-say.l{left:2%;top:-14%}
+.pr-say.r{right:2%;top:-16%}
+.pr-say::before{width:12px;height:12px;bottom:-19px}
+.pr-say::after{width:7px;height:7px;bottom:-30px}
+.pr-poke{height:28px;padding:0 10px;font-size:14px}
+.pr-hero-wm{display:none}
+.pr-paper{padding:28px 14px 16px 44px;background-image:linear-gradient(90deg,transparent 28px,rgba(227,27,35,.45) 28px,rgba(227,27,35,.45) 30px,transparent 30px),linear-gradient(rgba(27,79,216,.11) 1px,transparent 1px)}
+.pr-qopts{grid-template-columns:minmax(0,1fr)}
+.pr-stchips{width:100%}
 }
+/* popup: slide-up entrance */
+@keyframes popUp{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@keyframes popFade{from{opacity:0}to{opacity:1}}
+.bl-modal > .bl-dialog{animation:popUp .5s cubic-bezier(.22,1,.36,1) both}
+.bl-modal > .bl-backdrop{animation:popFade .3s ease both}
+.bl-app :is(.bl-tab,.bl-chip).on :is(.bl-num,.bl-mut){color:#FFFFFF}
+/* page load-in (individual translate/scale so existing transforms keep working) */
+@keyframes ldUp{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+@keyframes ldDn{from{opacity:0;translate:0 -100%}to{opacity:1;translate:0 0}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldPop{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+.bl-app header.bl-top{animation:ldDn 0.6s cubic-bezier(.22,1,.36,1) 0s backwards}
+.bl-app .pr-hero{animation:ldFade 0.6s cubic-bezier(.22,1,.36,1) 0s backwards}
+.pr-hero-wm{animation:ldFade 1.4s cubic-bezier(.22,1,.36,1) 0.15s backwards}
+.pr-hero-t{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.12s backwards}
+.pr-hero-s{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.2s backwards}
+.pr-hero-stats > :nth-child(1){animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.28s backwards}
+.pr-hero-stats > :nth-child(2){animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.34s backwards}
+.pr-hero-stats > :nth-child(3){animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.4s backwards}
+.pr-hero-stats > :nth-child(4){animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.46s backwards}
+.pr-hero-cta{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.52s backwards}
+.pr-hero-r{animation:ldPop 0.9s cubic-bezier(.22,1,.36,1) 0.25s backwards}
+.bl-app main > .pr-bar{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.6s backwards}
+}
+/* ===== Mobile UX (≤767px): compact hero, swipeable filters, lighter slips ===== */
+@media (max-width:767px){
+.bl-app .pr-hero{padding:24px 16px 0;gap:16px;margin:12px 0 22px}
+.bl-app .pr-hero-t{font-size:40px;line-height:46px}
+.bl-app .pr-hero-s{font-size:14px;line-height:22px}
+.bl-app .pr-hero-stats{grid-template-columns:1fr 1fr;gap:8px}
+.bl-app .pr-hst{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px;gap:6px;border-width:2px;border-radius:12px;box-shadow:0 3px 0 #101114}
+.bl-app .pr-hst-l{white-space:nowrap;line-height:18px}
+.bl-app .pr-hst-n{font-size:26px;line-height:28px}
+.bl-app .pr-hst-n small{font-size:14px;margin-left:2px}
+.bl-app .pr-hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0}
+.bl-app .pr-hero-cta > *{width:100%;justify-content:center;padding-left:10px;padding-right:10px}
+.bl-app .pr-hero-r{margin:28px -16px 0}
+.bl-app .pr-bar{gap:12px;margin-bottom:20px}
+.bl-app .pr-stchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.bl-app .pr-stchips::-webkit-scrollbar{display:none}
+.bl-app .pr-stchips > *{flex:0 0 auto}
+.bl-app .pr-paper{padding:20px 14px 14px 42px;gap:10px}
+.bl-app .pr-slip-q{font-size:16px;line-height:24px}
+.bl-app .pr-slip-sc{gap:8px}
+.bl-app .pr-tm{font-size:14px;line-height:18px}
+.bl-app .pr-tm img{width:38px;height:38px}
+.bl-app .pr-blank{min-width:46px;height:44px;font-size:36px;line-height:44px}
+.bl-app .pr-colon{font-size:26px;line-height:36px}
+.bl-app .pr-when{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-app .pr-slip-f{padding-top:10px;gap:8px}
+.bl-app .pr-slip-btns .pr-pill{height:40px}
+}
+/* ===== Mobile simplify (≤767px): clean match cards, short hero, one column ===== */
+@media (max-width:767px){
+.bl-app .bl-kicker{display:none}
+.bl-app .pr-hero{margin:16px 0 20px;padding:24px 20px;border-radius:28px}
+.bl-app .pr-hero-wm,.bl-app .pr-hero-k,.bl-app .pr-hero-s,.bl-app .pr-hero-r{display:none}
+.bl-app .pr-hero-t{font-size:34px;line-height:42px}
+.bl-app .pr-hst{border:0;box-shadow:none;background:rgba(255,255,255,.96)}
+.bl-app .pr-mlist{gap:12px}
+.bl-app .pr-slip{filter:none}
+.bl-app .pr-mlist .pr-slip:hover{translate:none}
+.bl-app .pr-paper{padding:16px;gap:12px;border-radius:20px;background:#FFFFFF;-webkit-mask:none;mask:none;box-shadow:0 1px 0 rgba(16,17,20,.08)}
+.bl-app .pr-slip.off.muted .pr-paper{background:#FFFFFF}
+.bl-app .pr-slip-no{font-size:15px;color:#101114}
+.bl-app .pr-mlist .pr-slip-q{display:none}
+.bl-app .pr-slip-sc{align-items:center}
+.bl-app .pr-tm{font-weight:800}
+.bl-app .pr-when{margin:0;font-size:14px;line-height:20px;color:#55565C;text-align:center}
+.bl-app .pr-slip-f{border-top:1px solid rgba(16,17,20,.08)}
+.bl-app .pr-gh{margin-bottom:12px}
+.bl-app .pr-gh .bl-cap{display:none}
+.bl-app .pr-side > .bl-card:nth-child(2){display:none}
+.bl-app .pr-mlist .pr-slip-btns:has(.pr-pill){width:100%;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bl-app .pr-mlist .pr-slip-btns:has(.pr-pill) .pr-link{height:44px;border-radius:999px;border:2px solid rgba(16,17,20,.16);text-decoration:none;font-size:15px}
+.bl-app .pr-mlist .pr-slip-btns:has(.pr-pill) .pr-pill{height:44px;width:100%}
+}
+/* footer — same as home */
+.y-foot{position:relative;margin-top:150px;background:#101114;color:#F5F5F5;padding:96px 32px 40px}
+.y-foot::before{content:"";position:absolute;left:-8%;right:-8%;top:-96px;height:200px;background:#101114;border-radius:50% 50% 0 0/100% 100% 0 0}
+.y-foot-in{position:relative;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.y-foot-big{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:124px;line-height:1.08;letter-spacing:-.03em;color:#FFE000;transform:rotate(-3deg) skewX(-6deg);transform-origin:left bottom}
+.y-foot-big em{font-style:normal;color:#E31B23}
+.y-foot-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end}
+.y-foot-l{display:flex;flex-direction:column;gap:28px;min-width:0}
+.y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.y-soc{display:flex;flex-direction:column;gap:12px}
+.y-soc-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;background:#1D1E22;color:#F5F5F5}
+.y-ig-av{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:#101114;box-shadow:0 0 0 2px #FFE000}
+.y-ig-av.w{background:#FFFFFF}
+.y-ig-av img{width:100%;height:100%;object-fit:cover}
+.y-ig-av.w img{width:82%;height:82%;object-fit:contain}
+.y-soc-t{min-width:0}
+.y-soc-t b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:24px;font-weight:900}
+.y-soc-t small{display:block;margin-top:2px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-soc-btns{margin-left:auto;display:flex;gap:8px;flex:none}
+.y-soc-b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-soc-b:hover{transform:translateY(-3px) rotate(-6deg)}
+.y-soc-b.ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 85%,#4F5BD5)}
+.y-soc-b.fb{background:#1877F2}
+.y-soc-b svg{width:24px;height:24px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.y-soc-b svg .f{fill:#FFFFFF;stroke:none}
+.y-foot-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #32343A}
+.y-foot-links{display:flex;gap:6px;flex-wrap:wrap}
+.y-foot-links a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#F5F5F5;text-decoration:none}
+.y-foot-links a:hover{background:#202227}
+@media (max-width:1100px){.y-foot-big{font-size:96px}.y-foot-top{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
+@media (max-width:767px){.y-foot{margin:56px 0 -72px;padding:36px 20px 112px;border-radius:28px 28px 0 0}.y-foot::before{display:none}.y-foot-big,.y-foot-links{display:none}.y-foot-in{gap:24px}.y-foot-top{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style>
 </head>
 <body>
-<template id="dc-template" data-props='{"view":{"editor":"enum","options":["none","detail","official"],"default":"none"},"$preview":{"width":1440,"height":2550}}'>
+<template id="dc-template" data-props='{"view":{"editor":"enum","options":["none","detail","official"],"default":"none"},"$preview":{"width":1440,"height":3700}}'>
 <div class="bl-app" style="background:#FFE000;color:#101114">
 
 <div class="bl-demo"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>原型演示 V1.0</b> · 赛程、比分、球迷预测分布与积分规则均为演示数据；预测免费参与，不涉及任何金钱</span></div>
 
 <header class="bl-top">
 <div class="bl-top-in">
-<a class="bl-lock" href="index.html" aria-label="Ball-lah × 英超同学会 首页">
+<a class="bl-lock" href="{{ L.Main }}" aria-label="Ball-lah × 英超同学会 首页">
 <span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
 <span class="bl-lock-x">×</span>
 <img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
 </a>
-<nav class="bl-nav" aria-label="主导航">
-<a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="community.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
-<a class="on" href="predictions.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
-<a href="leaderboard.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="profile.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
+<a href="{{ L.Main }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="on" href="{{ L.Predictions }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
+<a href="{{ L.Leaderboard }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 <div class="bl-top-r">
 <div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
 <button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
-<a class="bl-me" href="profile.html" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
+<a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
 </div>
 </div>
 </header>
 
 <main class="bl-wrap">
-<section class="pr-head">
-<div class="bl-ch-t">
-<span class="bl-kicker">Predict · Matchweek 15</span>
-<h1 class="bl-zh-display">赛事预测</h1>
-<p class="bl-zh bl-sec" style="font-size:15px;line-height:24px">免费参与 · 开球前 15 分钟截止 · 猜比分、拼连胜、冲排行榜</p>
+<section class="pr-hero" aria-label="本周预测焦点">
+<div class="pr-hero-wm" aria-hidden="true">MW15</div>
+<div class="pr-hero-l">
+<span class="pr-hero-k">Predict · Matchweek 15</span>
+<h1 class="pr-hero-t">猜比分，<br><em>拼连胜！</em></h1>
+<p class="pr-hero-s">每场比赛都是一道课题：填比分、交卷，开球前 15 分钟截止。猜中准确比分 +30 积分，免费参与。</p>
+<div class="pr-hero-stats">
+<div class="pr-hst"><span class="pr-hst-l">本轮已交卷</span><b class="pr-hst-n">{{ myCount }}<small>题</small></b></div>
+<div class="pr-hst"><span class="pr-hst-l">当前连胜</span><b class="pr-hst-n">4<small>场</small></b></div>
+<div class="pr-hst"><span class="pr-hst-l">赛季胜率</span><b class="pr-hst-n">61<small>%</small></b></div>
+<div class="pr-hst"><span class="pr-hst-l">本周积分</span><b class="pr-hst-n">40<small>分</small></b></div>
 </div>
-<div class="pr-stats">
-<div class="bl-in"><span class="bl-zh-label bl-sec">本轮已预测</span><span class="bl-stat">{{ myCount }}<span class="bl-sec" style="font-size:18px"> / 9</span></span></div>
-<div class="bl-in"><span class="bl-zh-label bl-sec">当前连胜</span><span class="bl-stat">4</span></div>
-<div class="bl-in"><span class="bl-zh-label bl-sec">赛季胜率</span><span class="bl-stat">61%</span></div>
-<div class="bl-in"><span class="bl-zh-label bl-sec">本周预测积分</span><span class="bl-stat bl-y">+40</span></div>
+<div class="pr-hero-cta">
+<button class="pr-pill y lg" onClick="{{ heroOpen }}">{{ heroCta }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<button class="pr-pill o lg" onClick="{{ goOff }}">学长出题<span class="pr-pill-n">{{ offOpenCount }}</span></button>
+</div>
+</div>
+<div class="pr-hero-r">
+<img class="pr-hero-img {{ imgCls }}" src="assets/img/exam-duo.webp" alt="考场上，阿碌学长斜眼偷看，阿柒学长抓着头苦想比分" draggable="false">
+<button class="pr-zone l" aria-label="戳一下阿碌学长，看他的内心独白" onClick="{{ pokeL }}"></button>
+<button class="pr-zone r" aria-label="戳一下阿柒学长，看他的内心独白" onClick="{{ pokeR }}"></button>
+<sc-if value="{{ sayL }}" hint-placeholder-val="{{ false }}"><span class="pr-say l {{ sayLCls }}" role="status">{{ sayL }}</span></sc-if>
+<sc-if value="{{ sayR }}" hint-placeholder-val="{{ false }}"><span class="pr-say r {{ sayRCls }}" role="status">{{ sayR }}</span></sc-if>
+<sc-if value="{{ hint }}" hint-placeholder-val="{{ true }}"><span class="pr-poke l" aria-hidden="true">戳我！</span><span class="pr-poke r" aria-hidden="true">也戳我！</span></sc-if>
 </div>
 </section>
 
 <div class="pr-bar">
 <div class="bl-tabs" role="tablist" aria-label="预测类型">
-<button class="bl-tab {{ tabMatchCls }}" role="tab" aria-selected="{{ tabIsMatch }}" onClick="{{ goMatch }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>赛事预测</button>
-<button class="bl-tab {{ tabOffCls }}" role="tab" aria-selected="{{ tabIsOff }}" onClick="{{ goOff }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>主办方预测题<span class="bl-tag">{{ offOpenCount }} 进行中</span></button>
+<button class="bl-tab {{ tabMatchCls }}" role="tab" aria-selected="{{ tabIsMatch }}" onClick="{{ goMatch }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>赛事预测</button>
+<button class="bl-tab {{ tabOffCls }}" role="tab" aria-selected="{{ tabIsOff }}" onClick="{{ goOff }}"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>学长出题<span class="bl-tag">{{ offOpenCount }} 进行中</span></button>
 </div>
-<span class="bl-cap bl-mut bl-zh">所有时间为马来西亚时间（GMT+8）</span>
+<sc-if value="{{ isMatchTab }}" hint-placeholder-val="{{ true }}">
+<div class="bl-scrollx pr-stchips" aria-label="作答状态筛选"><sc-for list="{{ stats }}" as="t" hint-placeholder-count="5"><button class="bl-chip {{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}<span class="bl-mut bl-num" style="font-weight:700">{{ t.n }}</span></button></sc-for></div>
+</sc-if>
 </div>
 
 <sc-if value="{{ isMatchTab }}" hint-placeholder-val="{{ true }}">
-<div class="pr-filters">
-<div class="pr-frow"><span class="pr-flabel">赛事</span><div class="bl-scrollx" role="tablist" aria-label="赛事筛选"><sc-for list="{{ comps }}" as="c" hint-placeholder-count="7"><button class="bl-chip {{ c.cls }}" role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></div>
-<div class="pr-frow"><span class="pr-flabel">日期</span><div class="bl-scrollx" aria-label="日期筛选"><sc-for list="{{ dates }}" as="d" hint-placeholder-count="6"><button class="bl-chip {{ d.cls }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.label }}</button></sc-for></div></div>
-<div class="pr-frow"><span class="pr-flabel">状态</span><div class="bl-scrollx" aria-label="状态筛选"><sc-for list="{{ stats }}" as="t" hint-placeholder-count="6"><button class="bl-chip {{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}<span class="bl-mut bl-num" style="font-weight:700">{{ t.n }}</span></button></sc-for></div></div>
-</div>
-
 <div class="pr-cols">
 <div class="pr-main">
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
 <section aria-label="{{ g.title }}">
-<div class="pr-gh"><h2>{{ g.title }}</h2><span class="bl-cap bl-mut">{{ g.sub }}</span></div>
+<div class="pr-gh"><h2>{{ g.title }}</h2><span class="pr-gh-n">{{ g.count }} 题</span><span class="bl-cap bl-mut">{{ g.sub }}</span></div>
 <div class="pr-mlist">
 <sc-for list="{{ g.items }}" as="m" hint-placeholder-count="2">
-<article class="pr-mc" aria-label="{{ m.aria }}">
-<div class="bl-between">
-<div class="bl-row" style="gap:8px"><span class="bl-tag">{{ m.comp }}</span><span class="bl-cap bl-mut">{{ m.round }}</span></div>
-<span class="bl-tag {{ m.stCls }}"><sc-if value="{{ m.isLive }}" hint-placeholder-val="{{ false }}"><i class="bl-live-dot"></i></sc-if>{{ m.stLabel }}</span>
+<article class="pr-slip {{ m.gradeCls }}" aria-label="{{ m.aria }}">
+<div class="pr-paper">
+<div class="pr-slip-h"><span class="pr-slip-no">第 {{ m.no }} 题</span><span class="pr-slip-meta">{{ m.comp }} · {{ m.round }}</span><span class="pr-st {{ m.stCls }}"><sc-if value="{{ m.isLive }}" hint-placeholder-val="{{ false }}"><i class="bl-live-dot"></i></sc-if>{{ m.stLabel }}</span></div>
+<p class="pr-slip-q">{{ m.hn }} vs {{ m.an }}，你猜比分是？</p>
+<div class="pr-slip-sc">
+<span class="pr-tm"><img src="{{ m.hl }}" alt="">{{ m.hn }}</span>
+<span class="pr-ans" data-grade="{{ m.grade }}"><span class="pr-blank">{{ m.mh }}</span><span class="pr-colon">:</span><span class="pr-blank">{{ m.ma }}</span></span>
+<span class="pr-tm"><img src="{{ m.al }}" alt="">{{ m.an }}</span>
 </div>
-<div class="pr-teams">
-<div class="pr-team"><span class="bl-crest md" style="border-color: {{ m.hc }}">{{ m.h }}</span><span class="bl-ell" style="max-width:100%">{{ m.hn }}</span></div>
-<div class="pr-mid">
-<sc-if value="{{ m.showScore }}" hint-placeholder-val="{{ false }}"><span class="bl-score">{{ m.score }}</span><span class="bl-cap bl-mut">{{ m.scoreNote }}</span></sc-if>
-<sc-if value="{{ m.showTime }}" hint-placeholder-val="{{ true }}"><span class="bl-score">{{ m.time }}</span><span class="bl-cap bl-mut">{{ m.dayLabel }}</span></sc-if>
+<p class="pr-when {{ m.whenCls }}">{{ m.whenLine }}</p>
+<div class="pr-slip-f">
+<span class="pr-slip-note">{{ m.footNote }}</span>
+<div class="pr-slip-btns">
+<button class="pr-link" onClick="{{ m.open }}">比赛详情</button>
+<sc-if value="{{ m.canPredict }}" hint-placeholder-val="{{ true }}"><button class="pr-pill {{ m.ctaCls }}" onClick="{{ m.open }}">{{ m.cta }}</button></sc-if>
 </div>
-<div class="pr-team"><span class="bl-crest md" style="border-color: {{ m.ac }}">{{ m.a }}</span><span class="bl-ell" style="max-width:100%">{{ m.an }}</span></div>
-</div>
-<sc-if value="{{ m.hasMine }}" hint-placeholder-val="{{ false }}">
-<div class="bl-in bl-between" style="padding:10px 14px"><span class="bl-zh-label bl-sec">你的预测</span><span class="bl-row" style="gap:10px"><span class="bl-stat {{ m.mineCls }}">{{ m.mine }}</span><sc-if value="{{ m.hasResult }}" hint-placeholder-val="{{ false }}"><span class="bl-tag {{ m.resCls }}">{{ m.resLabel }}</span></sc-if></span></div>
-</sc-if>
-<div class="pr-foot">
-<span class="bl-cap bl-mut bl-row" style="gap:6px"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>{{ m.footNote }}</span>
-<div class="bl-row" style="gap:8px">
-<button class="bl-btn bl-btn-g" onClick="{{ m.open }}">比赛详情</button>
-<sc-if value="{{ m.canPredict }}" hint-placeholder-val="{{ true }}"><button class="bl-btn {{ m.ctaCls }}" onClick="{{ m.open }}">{{ m.cta }}</button></sc-if>
 </div>
 </div>
 </article>
@@ -172,92 +450,105 @@ a{color:inherit}a:hover{color:inherit}
 </section>
 </sc-for>
 <sc-if value="{{ noMatches }}" hint-placeholder-val="{{ false }}">
-<div class="bl-card" style="text-align:center;padding:48px 24px"><p class="bl-zh" style="font-size:16px;font-weight:700">没有符合条件的比赛</p><p class="bl-cap bl-mut bl-zh" style="margin-top:6px">试试调整联赛、日期或状态筛选</p><button class="bl-btn bl-btn-s" style="margin-top:16px" onClick="{{ resetFilters }}">清除筛选</button></div>
+<div class="bl-card" style="text-align:center;padding:48px 24px"><p class="bl-zh" style="font-size:16px;font-weight:700">这个状态下没有课题</p><p class="bl-cap bl-mut bl-zh" style="margin-top:6px">换一个筛选看看</p><button class="bl-btn bl-btn-s" style="margin-top:16px" onClick="{{ resetFilters }}">看全部课题</button></div>
 </sc-if>
 </div>
 
 <aside class="pr-side">
 <div class="bl-card c">
-<div class="bl-ch" style="margin-bottom:8px"><div class="bl-ch-t"><span class="bl-kicker">My picks · MW15</span><h2 class="bl-zh-h3" style="font-size:18px">我的本轮预测</h2></div><span class="bl-tag bl-tag-y">{{ myCount }} 场</span></div>
-<sc-for list="{{ mine }}" as="x" hint-placeholder-count="3">
-<button class="pr-mine-row" onClick="{{ x.open }}">
-<span class="bl-crest sm" style="border-color: {{ x.hc }}">{{ x.h }}</span>
-<span class="bl-grow"><span class="bl-zh bl-ell" style="display:block;font-weight:600;font-size:14px">{{ x.hn }} vs {{ x.an }}</span><span class="bl-cap bl-mut">{{ x.when }}</span></span>
-<span class="bl-stat-sm">{{ x.mine }}</span>
-<span class="bl-tag {{ x.stCls }}">{{ x.stLabel }}</span>
-</button>
-</sc-for>
-<a class="bl-link" href="profile.html">全部预测记录<svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-</div>
-<div class="bl-card c">
-<div class="bl-ch-t" style="margin-bottom:8px"><span class="bl-kicker">How points work</span><h2 class="bl-zh-h3" style="font-size:18px">积分规则</h2></div>
-<div class="pr-rule"><span>猜中准确比分</span><span class="bl-stat-sm bl-y">+30</span></div>
-<div class="pr-rule"><span>猜中胜 / 平 / 负</span><span class="bl-stat-sm bl-y">+10</span></div>
+<div class="bl-ch-t" style="margin-bottom:8px"><span class="bl-kicker">How points work</span><h2 class="bl-zh-h3" style="font-size:18px">改卷规则</h2></div>
+<div class="pr-rule"><span>猜中准确比分</span><span class="bl-stat-sm" style="color:#E31B23">+30</span></div>
+<div class="pr-rule"><span>猜中胜 / 平 / 负</span><span class="bl-stat-sm" style="color:#E31B23">+10</span></div>
 <div class="pr-rule"><span>未猜中</span><span class="bl-stat-sm bl-sec">0</span></div>
 <div class="pr-rule"><span>猜中胜负 · 连胜</span><span class="bl-stat-sm">+1 场</span></div>
 <p class="bl-cap bl-mut bl-zh" style="margin-top:8px">以上为演示规则，正式计分方式待主办方确认。预测完全免费，积分不可兑换现金。</p>
 </div>
-<button class="bl-card c bl-between" style="width:100%;text-align:left;color:#101114;cursor:pointer" onClick="{{ goOff }}">
-<span class="bl-row"><span class="bl-av md" style="background:#101114"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span><span class="bl-zh" style="display:block;font-weight:700">主办方预测题</span><span class="bl-cap bl-mut">英超同学会出题 · {{ offOpenCount }} 题进行中</span></span></span>
-<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+<div class="bl-card c">
+<div class="bl-ch" style="margin-bottom:8px"><div class="bl-ch-t"><span class="bl-kicker">My answers · MW15</span><h2 class="bl-zh-h3" style="font-size:18px">我的本轮答卷</h2></div><span class="bl-tag bl-tag-y">{{ myCount }} / 10</span></div>
+<sc-for list="{{ mine }}" as="x" hint-placeholder-count="3">
+<button class="pr-mine-row" onClick="{{ x.open }}">
+<span class="pr-mine-lg"><img src="{{ x.hl }}" alt=""><img src="{{ x.al }}" alt=""></span>
+<span class="bl-grow"><span class="bl-zh bl-ell" style="display:block;font-weight:600;font-size:14px">{{ x.hn }} vs {{ x.an }}</span><span class="bl-cap bl-mut">{{ x.when }}</span></span>
+<span class="pr-mine-sc">{{ x.mine }}</span>
+<span class="pr-st sm {{ x.stCls }}">{{ x.stLabel }}</span>
 </button>
+</sc-for>
+<a class="bl-link" href="{{ L.Profile }}">全部预测记录<svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
 </aside>
 </div>
 </sc-if>
 
 <sc-if value="{{ isOffTab }}" hint-placeholder-val="{{ false }}">
-<div style="margin-top:24px" class="bl-stack">
-<div class="bl-between" style="flex-wrap:wrap"><div class="bl-ch-t"><span class="bl-kicker">Official challenges</span><h2 class="bl-zh-h2">主办方预测题</h2><p class="bl-zh bl-sec" style="font-size:15px">由 Ball-lah、英超同学会与平台主办方出题，和普通赛事预测分开计分。</p></div>
+<div class="bl-stack" style="margin-top:28px;gap:24px">
+<div class="bl-between" style="flex-wrap:wrap"><div class="bl-ch-t"><span class="bl-kicker">From the seniors</span><h2 class="bl-zh-h2">学长出题</h2><p class="bl-zh bl-sec" style="font-size:15px">由英超同学会的学长们出题，和普通赛事预测分开计分。</p></div>
 <div class="bl-seg" role="tablist" aria-label="题目状态"><sc-for list="{{ offFilters }}" as="of" hint-placeholder-count="4"><button class="{{ of.cls }}" role="tab" aria-selected="{{ of.on }}" onClick="{{ of.pick }}">{{ of.label }}</button></sc-for></div>
 </div>
 <div class="pr-offlist">
 <sc-for list="{{ offs }}" as="q" hint-placeholder-count="4">
-<article class="pr-off {{ q.muted }}">
-<div class="pr-off-band">
-<div class="bl-row" style="gap:10px">
-<span class="bl-av sm" style="background: {{ q.orgBg }}"><img src="{{ q.orgImg }}" alt="" style="object-fit:contain"></span>
-<div><b class="bl-zh" style="font-size:14px;display:block">{{ q.org }}</b><span class="bl-kicker" style="font-size:14px">{{ q.kick }}</span></div>
-</div>
-<span class="bl-tag pr-tagw">{{ q.stLabel }}</span>
-</div>
-<div class="pr-off-b">
-<p class="bl-zh" style="font-size:18px;line-height:28px;font-weight:700">{{ q.q }}</p>
-<p class="bl-cap bl-sec bl-row" style="gap:6px"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>{{ q.meta }}</p>
+<article class="pr-slip off {{ q.muted }}">
+<div class="pr-paper">
+<div class="pr-slip-h"><span class="pr-org"><img src="{{ q.orgImg }}" alt="">{{ q.org }}</span><span class="pr-slip-meta">{{ q.kick }}</span><span class="pr-st {{ q.stCls }}">{{ q.stLabel }}</span></div>
+<p class="pr-slip-q lg">{{ q.q }}</p>
+<p class="pr-slip-meta2">{{ q.meta }}</p>
 <sc-if value="{{ q.interactive }}" hint-placeholder-val="{{ false }}">
-<div class="bl-stack" style="gap:8px">
+<div class="pr-qopts" role="radiogroup" aria-label="{{ q.q }}">
 <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="4">
-<button class="pr-opt {{ o.cls }}" role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}"><span class="pr-opt-fill" style="width: {{ o.fill }}"></span><span class="bl-grow">{{ o.label }}</span><sc-if value="{{ q.showPct }}" hint-placeholder-val="{{ false }}"><span class="bl-stat-sm">{{ o.pct }}%</span></sc-if><sc-if value="{{ o.sel }}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button>
+<button class="pr-qopt {{ o.cls }}" role="radio" aria-checked="{{ o.checked }}" disabled="{{ q.locked }}" onClick="{{ o.pick }}"><span class="pr-ql">{{ o.letter }}</span><sc-if value="{{ o.hasLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ o.logo }}" alt=""></sc-if><span class="pr-qt">{{ o.label }}</span><sc-if value="{{ q.showPct }}" hint-placeholder-val="{{ false }}"><span class="pr-qpct">{{ o.pct }}%</span><i class="pr-qbar" style="width: {{ o.fill }}"></i></sc-if></button>
 </sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ q.showAnswer }}" hint-placeholder-val="{{ true }}">
-<div class="bl-in bl-stack" style="gap:8px">
-<div class="bl-between"><span class="bl-zh-label bl-sec">你的答案</span><b class="bl-zh">{{ q.mineAns }}</b></div>
-<sc-if value="{{ q.hasResult }}" hint-placeholder-val="{{ false }}"><div class="bl-between"><span class="bl-zh-label bl-sec">正确答案</span><b class="bl-zh">{{ q.result }}</b></div></sc-if>
+<div class="pr-qans">
+<div><span>你的答案</span><b class="hw">{{ q.mineAns }}</b></div>
+<sc-if value="{{ q.hasResult }}" hint-placeholder-val="{{ false }}"><div><span>正确答案</span><b class="hw red">{{ q.result }}</b></div></sc-if>
 </div>
 </sc-if>
-<div class="bl-between" style="margin-top:auto;flex-wrap:wrap">
-<span class="bl-tag {{ q.outCls }}">{{ q.outLabel }}</span>
-<sc-if value="{{ q.canSubmit }}" hint-placeholder-val="{{ false }}"><button class="bl-btn bl-btn-r {{ q.btnCls }}" disabled="{{ q.noPick }}" onClick="{{ q.submit }}">立即参与</button></sc-if>
-<sc-if value="{{ q.canEdit }}" hint-placeholder-val="{{ false }}"><button class="bl-btn bl-btn-s" onClick="{{ q.edit }}">修改答案</button></sc-if>
+<div class="pr-slip-f">
+<span class="pr-slip-note">{{ q.outLabel }}</span>
+<div class="pr-slip-btns">
+<sc-if value="{{ q.canSubmit }}" hint-placeholder-val="{{ false }}"><button class="pr-pill k {{ q.btnCls }}" disabled="{{ q.noPick }}" onClick="{{ q.submit }}">确认交卷</button></sc-if>
+<sc-if value="{{ q.canEdit }}" hint-placeholder-val="{{ false }}"><button class="pr-pill w" onClick="{{ q.edit }}">修改答案</button></sc-if>
+</div>
 </div>
 </div>
 </article>
 </sc-for>
 </div>
-<p class="bl-cap bl-mut bl-zh">主办方预测题的题目、选项比例与积分为演示数据。</p>
+<p class="bl-cap bl-mut bl-zh">学长出题的题目、选项比例与积分为演示数据。</p>
 </div>
 </sc-if>
 
-<footer class="bl-foot"><div class="bl-foot-in"><div class="bl-row" style="gap:16px;flex-wrap:wrap"><span class="bl-disp" style="font-size:28px;line-height:28px">Beyond the 90.</span><span class="bl-zh bl-sec">足球不止于90分钟。</span></div><p class="bl-cap bl-mut bl-zh">预测免费参与 · 无投注、无赔率、无现金奖励 · 原型演示数据</p></div></footer>
 </main>
 
+<footer class="y-foot">
+<div class="y-foot-in">
+<div class="y-foot-top">
+<div class="y-foot-l">
+<div class="y-foot-big">英超同学会<br><em>開波啦！</em></div>
+<p class="bl-zh" style="font-size:18px;line-height:28px;font-weight:700">足球不止于90分钟。<span style="color:#A1A1AA;font-weight:500">Ball-lah × 英超同学会</span></p>
+</div>
+<div class="y-foot-r">
+<p class="y-ig-h">Follow us</p>
+<div class="y-soc">
+<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+<div class="y-soc-card"><span class="y-ig-av w"><img src="assets/img/ball-lah-mark.png" alt=""></span><span class="y-soc-t"><b>開波啦</b><small>@ball_lah</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/ball_lah/" target="_blank" rel="noopener" aria-label="開波啦 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/footballlah" target="_blank" rel="noopener" aria-label="開波啦 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+</div>
+</div>
+</div>
+<div class="y-foot-row">
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
+<p class="bl-cap bl-zh" style="color:#A1A1AA">预测免费参与 · 无投注、无赔率、无现金奖励 · 原型演示数据</p>
+</div>
+</div>
+</footer>
+
 <nav class="bl-bnav" aria-label="底部导航">
-<a href="index.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a href="community.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
-<a class="mid-a on" href="predictions.html" aria-current="page"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
-<a href="leaderboard.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="profile.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="mid-a on" href="{{ L.Predictions }}" aria-current="page"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
+<a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 
 <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
@@ -272,9 +563,9 @@ a{color:inherit}a:hover{color:inherit}
 <div class="pr-dgrid">
 <div class="bl-stack" style="gap:20px">
 <div class="pr-dteams">
-<div class="pr-team"><span class="bl-crest lg" style="border-color: {{ d.hc }}">{{ d.h }}</span><span style="font-size:18px">{{ d.hn }}</span><span class="bl-cap bl-mut" style="font-weight:500">主场</span></div>
+<div class="pr-team"><img class="pr-dlogo" src="{{ d.hl }}" alt=""><span style="font-size:18px">{{ d.hn }}</span><span class="bl-cap bl-mut" style="font-weight:500">主场</span></div>
 <div class="pr-mid"><sc-if value="{{ d.showScore }}" hint-placeholder-val="{{ false }}"><span class="bl-score-xl">{{ d.score }}</span></sc-if><sc-if value="{{ d.showTime }}" hint-placeholder-val="{{ true }}"><span class="bl-score-xl">{{ d.time }}</span></sc-if><span class="bl-cap bl-sec bl-zh">{{ d.dayLabel }}</span></div>
-<div class="pr-team"><span class="bl-crest lg" style="border-color: {{ d.ac }}">{{ d.a }}</span><span style="font-size:18px">{{ d.an }}</span><span class="bl-cap bl-mut" style="font-weight:500">客场</span></div>
+<div class="pr-team"><img class="pr-dlogo" src="{{ d.al }}" alt=""><span style="font-size:18px">{{ d.an }}</span><span class="bl-cap bl-mut" style="font-weight:500">客场</span></div>
 </div>
 <p class="bl-cap bl-sec bl-zh" style="text-align:center">{{ d.venue }}</p>
 <div class="bl-in bl-stack" style="gap:12px">
@@ -309,7 +600,7 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 <p class="bl-zh" style="text-align:center;font-size:15px">你预测：<b class="bl-y">{{ outcome }}</b></p>
 <div>
-<label class="bl-label" for="pr-note">说说你的理由（选填）</label>
+<label class="bl-label" for="pr-note">写写你的理由（选填）</label>
 <textarea id="pr-note" class="bl-ta" style="min-height:88px" placeholder="例如：主队中场压迫更强，主场一球小胜。" value="{{ note }}" onChange="{{ onNote }}" maxlength="140"></textarea>
 <div class="bl-between" style="margin-top:4px"><label class="bl-check" style="min-height:40px"><input type="checkbox" checked="{{ sync }}" onChange="{{ toggleSync }}">同步发布到球迷区</label><span class="bl-cap bl-mut">{{ noteLen }}/140</span></div>
 </div>
@@ -319,13 +610,13 @@ a{color:inherit}a:hover{color:inherit}
 <sc-if value="{{ d.confirmed }}" hint-placeholder-val="{{ false }}">
 <div class="pr-ok" role="status">
 <span class="pr-ok-ic"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
-<h3 class="bl-zh-h3">预测已提交</h3>
+<h3 class="bl-zh-h3">已交卷！</h3>
 <div class="bl-row" style="gap:16px"><span class="bl-zh" style="font-weight:700">{{ d.hn }}</span><span class="bl-score-xl bl-y">{{ d.mine }}</span><span class="bl-zh" style="font-weight:700">{{ d.an }}</span></div>
 <p class="bl-zh bl-sec" style="font-size:14px;line-height:22px">{{ confirmNote }}</p>
 <div class="bl-row" style="gap:8px;flex-wrap:wrap;justify-content:center">
-<button class="bl-btn bl-btn-s" onClick="{{ edit }}">修改预测</button>
-<a class="bl-btn bl-btn-s" href="profile.html">查看我的预测</a>
-<a class="bl-btn bl-btn-g" href="compose.html">分享到球迷区</a>
+<button class="bl-btn bl-btn-s" onClick="{{ edit }}">修改答案</button>
+<a class="bl-btn bl-btn-s" href="{{ L.Profile }}">查看我的预测</a>
+<a class="bl-btn bl-btn-g" href="{{ L.Composer }}">分享到球迷区</a>
 </div>
 </div>
 <div class="bl-in bl-between"><span class="bl-zh-label bl-sec">完成后可得（演示规则）</span><span class="bl-zh" style="font-size:14px">比分 <b class="bl-y bl-num" style="font-size:18px">+30</b> · 胜负 <b class="bl-y bl-num" style="font-size:18px">+10</b></span></div>
@@ -360,89 +651,274 @@ a{color:inherit}a:hover{color:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.RV = [['.pr-bar', 0], ['.pr-gh', 0], ['.pr-mlist .pr-slip', 100], ['.pr-side > *', 140]];
+    this.rvBoot = () => {
+      const run = () => {
+        try {
+          if (!('IntersectionObserver' in window) || this.rvIO) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const root = document.querySelector('.bl-app');
+          if (!root) return;
+          const vh = window.innerHeight || 800;
+          const list = [];
+          (this.RV || []).concat([['main > section', 0], ['main > div', 0], ['.bl-foot', 0]]).forEach(([sel, stag]) => {
+            root.querySelectorAll(sel).forEach((el) => {
+              if (el.closest('[data-rv]') || el.querySelector('[data-rv]')) return;
+              const r = el.getBoundingClientRect();
+              if (!r.height || r.top < vh * 0.92) return;
+              el.setAttribute('data-rv', '');
+              el.__rvStag = stag;
+              list.push(el);
+            });
+          });
+          if (!list.length) return;
+          document.documentElement.setAttribute('data-rvon', '');
+          const io = new IntersectionObserver((entries) => {
+            const hits = entries.filter((en) => en.isIntersecting).map((en) => en.target);
+            hits.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+            hits.forEach((el, k) => {
+              io.unobserve(el);
+              const d = Math.min(k, 6) * (el.__rvStag || 0);
+              el.style.setProperty('--rv-d', d + 'ms');
+              el.setAttribute('data-rv-in', '');
+              setTimeout(() => { el.removeAttribute('data-rv'); el.removeAttribute('data-rv-in'); el.style.removeProperty('--rv-d'); }, 1000 + d);
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          list.forEach((el) => io.observe(el));
+          this.rvIO = io;
+        } catch (err) {}
+      };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.requestAnimationFrame(run)); else setTimeout(run, 60);
+    };
+    this.gnT = 620;
+    this.gn = null;
+    this.gnSetup = () => {
+      const nav = document.querySelector('.bl-top .bl-nav');
+      if (!nav || !nav.querySelector('.gn-goo') || this.gn) return;
+      const goo = nav.querySelector('.gn-goo');
+      const pill = goo.querySelector('.gn-pill');
+      const drops = Array.prototype.slice.call(goo.querySelectorAll('.gn-d'));
+      const hov = nav.querySelector('.gn-hov');
+      const links = Array.prototype.slice.call(nav.querySelectorAll(':scope > a'));
+      const box = (i, ref) => {
+        const g = (ref || goo).getBoundingClientRect(), r = links[i].getBoundingClientRect();
+        return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height };
+      };
+      const place = (i) => {
+        if (i < 0 || !links[i]) return;
+        const b = box(i);
+        if (!b.w) return;
+        pill.style.width = b.w + 'px'; pill.style.height = b.h + 'px';
+        pill.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      };
+      const g = { nav, goo, pill, drops, hov, links, box, place, cur: links.findIndex((a) => a.classList.contains('on')), busy: false, pass: false, anims: [] };
+      this.gn = g;
+      place(g.cur);
+      nav.classList.add('gn-ready');
+      if (window.ResizeObserver) { g.ro = new ResizeObserver(() => { if (!g.busy) place(g.cur); }); g.ro.observe(nav); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!g.busy) place(g.cur); });
+    };
+    this.gnBoot = () => {
+      const run = () => { try { this.gnSetup(); } catch (err) {} };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.requestAnimationFrame(run)); else setTimeout(run, 50);
+    };
+    this.gnFly = (fi, ti, done) => {
+      const g = this.gn;
+      if (!g || fi === ti || ti < 0) { if (done) done(); return; }
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const B = g.box(ti);
+      const A = fi >= 0 ? g.box(fi) : null;
+      if (reduced || !g.pill.animate || !A || !A.w || !B.w) { g.cur = ti; g.place(ti); if (done) done(); return; }
+      g.anims.forEach((a) => { try { a.cancel(); } catch (err) {} });
+      g.anims = [];
+      g.busy = true;
+      const T = this.gnT;
+      const tr = (x, y) => 'translate(' + x + 'px,' + y + 'px)';
+      g.anims.push(g.pill.animate([
+        { width: A.w + 'px', height: A.h + 'px', transform: tr(A.x, A.y) },
+        { width: A.h * 0.7 + 'px', height: A.h * 0.7 + 'px', transform: tr(A.x + A.w / 2 - A.h * 0.35, A.y + A.h * 0.15), offset: 0.22 },
+        { width: '0px', height: '0px', transform: tr(A.x + A.w / 2, A.y + A.h / 2), offset: 0.36 },
+        { width: '0px', height: '0px', transform: tr(B.x + B.w / 2, B.y + B.h / 2), offset: 0.58 },
+        { width: B.w * 1.1 + 'px', height: B.h * 1.08 + 'px', transform: tr(B.x - B.w * 0.05, B.y - B.h * 0.04), offset: 0.8 },
+        { width: B.w * 0.97 + 'px', height: B.h * 0.98 + 'px', transform: tr(B.x + B.w * 0.015, B.y + B.h * 0.01), offset: 0.91 },
+        { width: B.w + 'px', height: B.h + 'px', transform: tr(B.x, B.y) }
+      ], { duration: T * 1.5, easing: 'ease-in-out', fill: 'forwards' }));
+      g.drops.forEach((d) => {
+        const size = A.h * 0.42 * (0.7 + Math.random() * 0.6);
+        const ax = A.x + A.w / 2 + (Math.random() - 0.5) * A.w * 0.6, ay = A.y + A.h / 2 + (Math.random() - 0.5) * A.h * 0.3;
+        const bx = B.x + B.w / 2 + (Math.random() - 0.5) * B.w * 0.45, by = B.y + B.h / 2 + (Math.random() - 0.5) * B.h * 0.2;
+        const sp = 20 * (0.7 + Math.random() * 0.6), a1 = Math.random() * Math.PI * 2, a2 = Math.random() * Math.PI * 2;
+        const p1x = ax + Math.cos(a1) * sp, p1y = ay + Math.sin(a1) * sp * 0.5;
+        const p2x = (ax + bx) / 2 + Math.cos(a2) * sp * 1.2, p2y = (ay + by) / 2 + Math.sin(a2) * sp * 0.5;
+        const t = T * (0.75 + Math.random() * 0.45), delay = T * 0.12 + Math.random() * T * 0.18;
+        d.style.width = size + 'px'; d.style.height = size + 'px';
+        const at = (x, y, s) => 'translate(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px) scale(' + s + ')';
+        g.anims.push(d.animate([
+          { transform: at(ax, ay, 0.3), opacity: 1 },
+          { transform: at(p1x, p1y, 1), opacity: 1, offset: 0.2 },
+          { transform: at(p2x, p2y, 1), opacity: 1, offset: 0.62 },
+          { transform: at(bx, by, 0.85), opacity: 1, offset: 0.9 },
+          { transform: at(bx, by, 0), opacity: 0 }
+        ], { duration: t, delay, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }));
+      });
+      clearTimeout(g.t1); clearTimeout(g.t2); clearTimeout(g.t3); clearTimeout(g.t4);
+      g.t1 = setTimeout(() => { g.links[fi].classList.remove('gn-dst'); g.links[fi].classList.add('gn-off'); }, T * 0.45);
+      g.t2 = setTimeout(() => { g.links[ti].classList.remove('gn-off'); g.links[ti].classList.add('gn-dst'); }, T * 0.85);
+      g.t3 = setTimeout(() => { if (done) done(); }, T * 1.3);
+      g.t4 = setTimeout(() => {
+        g.cur = ti; g.place(ti);
+        g.anims.forEach((a) => { try { a.cancel(); } catch (err) {} });
+        g.anims = []; g.busy = false;
+      }, T * 1.6 + 60);
+    };
+    this.gnClick = (e) => {
+      const g = this.gn;
+      if (!g) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      const i = a ? g.links.indexOf(a) : -1;
+      if (i < 0) return;
+      if (g.pass) { g.pass = false; return; }
+      if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || i === g.cur) return;
+      e.preventDefault();
+      if (g.busy) return;
+      this.gnFly(g.cur, i, () => { g.pass = true; a.click(); });
+    };
+    this.gnOver = (e) => {
+      const g = this.gn;
+      if (!g || !g.hov) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      const i = a ? g.links.indexOf(a) : -1;
+      if (i < 0) return;
+      const b = g.box(i, g.nav);
+      const fresh = g.hov.style.opacity !== '1';
+      if (fresh) g.hov.style.transition = 'none';
+      g.hov.style.width = b.w + 'px'; g.hov.style.height = b.h + 'px';
+      g.hov.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      if (fresh) { void g.hov.offsetWidth; g.hov.style.transition = ''; }
+      g.hov.style.opacity = i === g.cur ? '0' : '1';
+    };
+    this.gnLeave = () => { const g = this.gn; if (g && g.hov) g.hov.style.opacity = '0'; };
     const v = (props && props.view) || 'none';
     this.t0 = Date.now();
     this.state = {
-      tab: v === 'official' ? 'off' : 'match', comp: 'all', date: 'all', st: 'all',
-      preds: { f2: { h: 2, a: 1 }, f9: { h: 1, a: 0 }, f3: { h: 3, a: 1 }, fN: { h: 2, a: 1 }, fJ: { h: 1, a: 0 }, fL: { h: 2, a: 1 }, fO: { h: 2, a: 0 } },
+      tab: v === 'official' ? 'off' : 'match', st: 'all',
+      preds: { f2: { h: 2, a: 1 }, fN: { h: 2, a: 1 }, f3: { h: 1, a: 1 }, f7: { h: 1, a: 0 }, fJ: { h: 1, a: 0 }, fL: { h: 2, a: 1 }, fO: { h: 2, a: 0 } },
       sel: v === 'detail' ? 'f1' : null, confirm: false, dh: 2, da: 1, note: '', sync: true,
       offFilter: 'all', offPick: null, offSubmitted: false, off2Pick: 'MUN', off2Editing: false,
-      now: Date.now(), toast: ''
+      now: Date.now(), toast: '',
+      sayl: '', sayr: '', nl: 0, nr: 0, jl: 0, jr: 0, hint: true
     };
+    this.LINES = {
+      l: [['他写 3–0？这题又要挂了……', '偷看什么，自己写！'], ['曼联 2–1，这题我稳了。', '……那我也写 2–1。'], ['学长从不偷看，只是参考。', '参考到我卷子上来了！'], ['连胜第 5 场，就靠这题！', '我连胜 0 场，不要比较。']],
+      r: [['利物浦会赢吗……还是平？', '平局最安全，学长教你。'], ['完了，昨晚没看球……', '看了也猜不中啦～'], ['选平局，进可攻退可守！', '这叫没主见。'], ['还剩几分钟截止？！', '开球前 15 分钟，快写！']]
+    };
+    this.poke = (w) => {
+      const o = w === 'l' ? 'r' : 'l';
+      const pair = this.LINES[w][this.state['n' + w] % this.LINES[w].length];
+      clearTimeout(this.pk1); clearTimeout(this.pk2);
+      this.setState({ ['n' + w]: this.state['n' + w] + 1, ['j' + w]: this.state['j' + w] + 1, ['say' + w]: pair[0], ['say' + o]: '', hint: false });
+      this.pk1 = setTimeout(() => this.setState({ ['say' + o]: pair[1], ['j' + o]: this.state['j' + o] + 1 }), 1100);
+      this.pk2 = setTimeout(() => this.setState({ sayl: '', sayr: '' }), 4200);
+    };
+    this.pokeL = () => this.poke('l');
+    this.pokeR = () => this.poke('r');
   }
-  componentDidMount() { this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000); }
-  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); }
+  componentDidMount() { this.gnBoot(); this.rvBoot(); this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); clearTimeout(this.pk1); clearTimeout(this.pk2); }
   say(msg) { this.setState({ toast: msg }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
   openMatch(m) {
     const p = this.state.preds[m.id];
     this.setState({ sel: m.id, confirm: false, dh: p ? p.h : 0, da: p ? p.a : 0, note: '', sync: true });
   }
+  // inside a phone artboard (mobile="yes") links go to the phone artboards, not the desktop ones
+  links() {
+    const p = this.props || {};
+    const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
+    return m ? { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' } : { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' };
+  }
   renderVals() {
+    const L = this.links();
     const s = this.state;
-    const CC = { MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', NEW: '#9A9BA1', AVL: '#95BFE5', RMA: '#FEBE10', BAR: '#A50044', ATM: '#CB3524', SEV: '#D71920', BAY: '#DC052D', BVB: '#FDE100', LEV: '#E32221', RBL: '#DD0741', INT: '#0068A8', MIL: '#FB090B', JUV: '#9A9BA1', NAP: '#12A0D7', PSG: '#004170', OM: '#2FAEE0', OL: '#2B5BA8', NIC: '#C8102E' };
+    const LG = {
+      ARS: 'assets/logos/ARS.webp', AVL: 'assets/logos/AVL.webp', BOU: 'assets/logos/BOU.webp',
+      BRE: 'assets/logos/BRE.webp', BHA: 'assets/logos/BHA.webp', CHE: 'assets/logos/CHE.webp',
+      COV: 'assets/logos/COV.webp', CRY: 'assets/logos/CRY.webp', EVE: 'assets/logos/EVE.webp',
+      FUL: 'assets/logos/FUL.webp', HUL: 'assets/logos/HUL.webp', IPS: 'assets/logos/IPS.webp',
+      LEE: 'assets/logos/LEE.webp', LIV: 'assets/logos/LIV.webp', MCI: 'assets/logos/MCI.webp',
+      MUN: 'assets/logos/MUN.webp', NEW: 'assets/logos/NEW.webp', NFO: 'assets/logos/NFO.webp',
+      SUN: 'assets/logos/SUN.webp', TOT: 'assets/logos/TOT.webp'
+    };
     const pad = (n) => String(n).padStart(2, '0');
     const el = Math.floor((s.now - this.t0) / 1000);
     const cdOf = (sec) => { const l = Math.max(0, sec - el); const h = Math.floor(l / 3600); return (h > 0 ? pad(h) + ':' : '') + pad(Math.floor((l % 3600) / 60)) + ':' + pad(l % 60); };
     const fmt = (n) => Number(n).toLocaleString('en-US');
     const M = [
-      { id: 'f2', c: 'epl', comp: '英超', round: '第15轮', date: 'd6', dayLabel: '12月6日 周六 23:00', time: '23:00', h: 'ARS', hn: '阿森纳', a: 'CHE', an: '切尔西', st: 'live', score: '0–0', minute: "20'", fans: 9820, pc: [52, 24, 24], venue: '酋长球场 · 伦敦' },
-      { id: 'f1', c: 'epl', comp: '英超', round: '第15轮', date: 'd7', dayLabel: '12月7日 周日', time: '00:30', h: 'MUN', hn: '曼联', a: 'LIV', an: '利物浦', st: 'open', dl: 54 * 60 + 32, fans: 12408, pc: [46, 22, 32], venue: '老特拉福德 · 曼彻斯特', creators: true },
-      { id: 'f9', c: 'lal', comp: '西甲', round: '第16轮', date: 'd7', dayLabel: '12月7日 周日', time: '01:00', h: 'ATM', hn: '马竞', a: 'SEV', an: '塞维利亚', st: 'open', dl: 84 * 60 + 32, fans: 2310, pc: [58, 25, 17], venue: '大都会球场 · 马德里' },
-      { id: 'f3', c: 'bun', comp: '德甲', round: '第13轮', date: 'd7', dayLabel: '12月7日 周日', time: '01:30', h: 'BAY', hn: '拜仁', a: 'BVB', an: '多特蒙德', st: 'open', dl: 114 * 60 + 32, fans: 4105, pc: [61, 19, 20], venue: '安联球场 · 慕尼黑' },
-      { id: 'f4', c: 'lal', comp: '西甲', round: '第16轮', date: 'd7', dayLabel: '12月7日 周日', time: '04:00', h: 'RMA', hn: '皇马', a: 'BAR', an: '巴萨', st: 'open', dl: 264 * 60 + 32, fans: 8890, pc: [44, 21, 35], venue: '伯纳乌球场 · 马德里' },
-      { id: 'f5', c: 'epl', comp: '英超', round: '第15轮', date: 'd7', dayLabel: '12月7日 周日', time: '22:00', h: 'MCI', hn: '曼城', a: 'TOT', an: '热刺', st: 'open', dl: 1344 * 60 + 32, fans: 5502, pc: [63, 20, 17], venue: '伊蒂哈德球场 · 曼彻斯特' },
-      { id: 'f6', c: 'sa', comp: '意甲', round: '第15轮', date: 'd8', dayLabel: '12月8日 周一', time: '03:45', h: 'INT', hn: '国际米兰', a: 'MIL', an: 'AC米兰', st: 'open', dl: 1689 * 60 + 32, fans: 2980, pc: [47, 28, 25], venue: '圣西罗球场 · 米兰' },
-      { id: 'f7', c: 'l1', comp: '法甲', round: '第15轮', date: 'd8', dayLabel: '12月8日 周一', time: '03:45', h: 'PSG', hn: '巴黎圣日耳曼', a: 'OM', an: '马赛', st: 'open', dl: 1689 * 60 + 32, fans: 2140, pc: [66, 18, 16], venue: '王子公园球场 · 巴黎' },
-      { id: 'f8', c: 'ucl', comp: '欧冠', round: '联赛阶段 第6轮', date: 'd10', dayLabel: '12月10日 周三', time: '04:00', h: 'LIV', hn: '利物浦', a: 'RMA', an: '皇马', st: 'open', dl: 4569 * 60 + 32, fans: 6630, pc: [45, 23, 32], venue: '安菲尔德 · 利物浦' },
-      { id: 'fN', c: 'epl', comp: '英超', round: '第15轮', date: 'd6', dayLabel: '12月6日 周六 20:30', time: '20:30', h: 'NEW', hn: '纽卡斯尔', a: 'AVL', an: '阿斯顿维拉', st: 'ft', score: '2–2', fans: 3920, pc: [41, 27, 32], venue: '圣詹姆斯公园 · 纽卡斯尔' },
-      { id: 'fJ', c: 'sa', comp: '意甲', round: '第14轮', date: 'd6', dayLabel: '12月6日 周六 01:45', time: '01:45', h: 'JUV', hn: '尤文图斯', a: 'NAP', an: '那不勒斯', st: 'set', score: '1–0', pts: 30, res: 'exact', fans: 2760, pc: [39, 31, 30], venue: '安联球场 · 都灵' },
-      { id: 'fL', c: 'bun', comp: '德甲', round: '第12轮', date: 'd3', dayLabel: '12月3日 周三 03:30', time: '03:30', h: 'LEV', hn: '勒沃库森', a: 'RBL', an: '莱比锡', st: 'set', score: '1–1', pts: 0, res: 'miss', fans: 1840, pc: [50, 26, 24], venue: '拜耳竞技场 · 勒沃库森' },
-      { id: 'fO', c: 'l1', comp: '法甲', round: '第14轮', date: 'd5', dayLabel: '12月5日 周五 03:45', time: '03:45', h: 'OL', hn: '里昂', a: 'NIC', an: '尼斯', st: 'set', score: '3–1', pts: 10, res: 'result', fans: 1210, pc: [48, 27, 25], venue: '格鲁帕马球场 · 里昂' }
+      { id: 'f2', no: 2, comp: '英超', round: '第15轮', date: 'd6', dayLabel: '12月6日 周六', time: '23:00', h: 'ARS', hn: '阿森纳', a: 'CHE', an: '切尔西', st: 'live', score: '0–0', minute: "20'", fans: 9820, pc: [52, 24, 24], venue: '酋长球场 · 伦敦' },
+      { id: 'fF', no: 3, comp: '英超', round: '第15轮', date: 'd6', dayLabel: '12月6日 周六', time: '23:00', h: 'FUL', hn: '富勒姆', a: 'CRY', an: '水晶宫', st: 'live', score: '1–0', minute: "20'", fans: 2410, pc: [44, 29, 27], venue: '克拉文农场 · 伦敦' },
+      { id: 'f1', no: 4, comp: '英超', round: '第15轮', date: 'd7', dayLabel: '12月7日 周日', time: '00:30', h: 'MUN', hn: '曼联', a: 'LIV', an: '利物浦', st: 'open', dl: 54 * 60 + 32, fans: 12408, pc: [46, 22, 32], venue: '老特拉福德 · 曼彻斯特', creators: true },
+      { id: 'f3', no: 5, comp: '英超', round: '第15轮', date: 'd7', dayLabel: '12月7日 周日', time: '01:30', h: 'BRE', hn: '布伦特福德', a: 'BHA', an: '布莱顿', st: 'open', dl: 114 * 60 + 32, fans: 2105, pc: [38, 27, 35], venue: 'Gtech 社区球场 · 伦敦' },
+      { id: 'f5', no: 6, comp: '英超', round: '第15轮', date: 'd7', dayLabel: '12月7日 周日', time: '22:00', h: 'MCI', hn: '曼城', a: 'TOT', an: '热刺', st: 'open', dl: 1344 * 60 + 32, fans: 5502, pc: [63, 20, 17], venue: '伊蒂哈德球场 · 曼彻斯特' },
+      { id: 'f6', no: 7, comp: '英超', round: '第15轮', date: 'd7', dayLabel: '12月7日 周日', time: '22:00', h: 'SUN', hn: '桑德兰', a: 'LEE', an: '利兹联', st: 'open', dl: 1344 * 60 + 32, fans: 1960, pc: [41, 30, 29], venue: '光明球场 · 桑德兰' },
+      { id: 'f4', no: 8, comp: '英超', round: '第15轮', date: 'd8', dayLabel: '12月8日 周一', time: '00:30', h: 'BOU', hn: '伯恩茅斯', a: 'IPS', an: '伊普斯维奇', st: 'open', dl: 1494 * 60 + 32, fans: 1480, pc: [55, 25, 20], venue: '维达利蒂球场 · 伯恩茅斯' },
+      { id: 'f7', no: 9, comp: '英超', round: '第15轮', date: 'd8', dayLabel: '12月8日 周一', time: '04:00', h: 'EVE', hn: '埃弗顿', a: 'NFO', an: '诺丁汉森林', st: 'open', dl: 1704 * 60 + 32, fans: 2230, pc: [40, 31, 29], venue: '希尔·迪金森球场 · 利物浦' },
+      { id: 'f8', no: 10, comp: '英超', round: '第15轮', date: 'd9', dayLabel: '12月9日 周二', time: '04:00', h: 'HUL', hn: '赫尔城', a: 'COV', an: '考文垂', st: 'open', dl: 3144 * 60 + 32, fans: 1120, pc: [42, 28, 30], venue: 'MKM 球场 · 赫尔' },
+      { id: 'fN', no: 1, comp: '英超', round: '第15轮', date: 'd6', dayLabel: '12月6日 周六', time: '20:30', h: 'NEW', hn: '纽卡斯尔', a: 'AVL', an: '阿斯顿维拉', st: 'ft', score: '2–2', fans: 3920, pc: [41, 27, 32], venue: '圣詹姆斯公园 · 纽卡斯尔' },
+      { id: 'fJ', no: 6, comp: '英超', round: '第14轮', date: 'd1', dayLabel: '12月1日 周一', time: '00:30', h: 'CHE', hn: '切尔西', a: 'TOT', an: '热刺', st: 'set', score: '1–0', res: 'exact', fans: 6760, pc: [49, 26, 25], venue: '斯坦福桥 · 伦敦' },
+      { id: 'fL', no: 4, comp: '英超', round: '第14轮', date: 'd30', dayLabel: '11月30日 周日', time: '23:00', h: 'LEE', hn: '利兹联', a: 'BHA', an: '布莱顿', st: 'set', score: '1–1', res: 'miss', fans: 1840, pc: [37, 28, 35], venue: '埃兰路 · 利兹' },
+      { id: 'fO', no: 3, comp: '英超', round: '第14轮', date: 'd30', dayLabel: '11月30日 周日', time: '22:00', h: 'CRY', hn: '水晶宫', a: 'IPS', an: '伊普斯维奇', st: 'set', score: '3–1', res: 'result', fans: 1210, pc: [56, 24, 20], venue: '塞尔赫斯特公园 · 伦敦' }
     ];
     const statusOf = (m) => {
-      if (m.st === 'live') return { k: 'locked', label: '预测截止 · LIVE ' + m.minute, cls: 'bl-tag-rf' };
-      if (m.st === 'ft') return { k: 'settle', label: '等待结算', cls: 'bl-tag-info' };
-      if (m.st === 'set') return { k: 'done', label: '预测完成', cls: m.res === 'miss' ? 'bl-tag-err' : 'bl-tag-ok' };
-      return s.preds[m.id] ? { k: 'mine', label: '已预测', cls: 'bl-tag-y' } : { k: 'todo', label: '待预测', cls: '' };
+      if (m.st === 'live') return { k: 'locked', label: 'LIVE ' + m.minute, cls: 's-live' };
+      if (m.st === 'ft') return { k: 'end', label: '等待改卷', cls: 's-wait' };
+      if (m.st === 'set') return m.res === 'miss' ? { k: 'end', label: '未猜中', cls: 's-miss' } : { k: 'end', label: m.res === 'exact' ? '猜中比分' : '猜中胜负', cls: 's-ok' };
+      return s.preds[m.id] ? { k: 'mine', label: '已交卷', cls: 's-mine' } : { k: 'todo', label: '待作答', cls: '' };
     };
-    const resOf = (m) => m.res === 'exact' ? ['猜中比分 +30', 'bl-tag-ok'] : m.res === 'result' ? ['猜中胜负 +10', 'bl-tag-ok'] : ['未猜中 · 0', 'bl-tag-err'];
+    const resOf = (m) => m.res === 'exact' ? ['猜中比分 +30', 'bl-tag-ok', '+30'] : m.res === 'result' ? ['猜中胜负 +10', 'bl-tag-ok', '+10'] : ['未猜中 · 0', 'bl-tag-err', '0'];
     const all = M.map((m) => {
       const st = statusOf(m), p = s.preds[m.id];
       const mine = p ? p.h + '–' + p.a : '';
       const r = m.st === 'set' ? resOf(m) : null;
-      let foot = '';
-      if (m.st === 'open') foot = '截止倒计时 ' + cdOf(m.dl) + ' · ' + fmt(m.fans + (p ? 1 : 0)) + ' 人已预测';
-      if (m.st === 'live') foot = '已开赛，预测已锁定';
-      if (m.st === 'ft') foot = '已完场 · 积分结算中';
-      if (m.st === 'set') foot = '已结算 · ' + m.dayLabel;
+      let foot = '', when = '';
+      if (m.st === 'open') { foot = '截止 ' + cdOf(m.dl) + ' · ' + fmt(m.fans + (p ? 1 : 0)) + ' 人已作答'; when = m.dayLabel + ' ' + m.time + ' 开球 · ' + m.venue; }
+      if (m.st === 'live') { foot = p ? '已开赛，你的答案已锁定' : '已开赛，本题已收卷'; when = '实时比分 ' + m.score + ' · 第 ' + m.minute.replace("'", '') + ' 分钟'; }
+      if (m.st === 'ft') { foot = '已完场 · 学长改卷中'; when = '全场比分 ' + m.score; }
+      if (m.st === 'set') { foot = '已改卷 · ' + m.dayLabel; when = '全场比分 ' + m.score; }
       return {
-        ...m, hc: CC[m.h], ac: CC[m.a], stKey: st.k, stLabel: st.label, stCls: st.cls, isLive: m.st === 'live',
-        showScore: m.st !== 'open', showTime: m.st === 'open', scoreNote: m.st === 'live' ? '进行中 ' + m.minute : '全场结束',
-        hasMine: !!p, mine, mineCls: m.st === 'open' ? 'bl-y' : '', hasResult: !!r, resLabel: r ? r[0] : '', resCls: r ? r[1] : '',
-        footNote: foot, canPredict: m.st === 'open', cta: p ? '修改预测' : '立即预测', ctaCls: p ? 'bl-btn-s' : 'bl-btn-y',
-        aria: m.comp + ' ' + m.hn + ' 对 ' + m.an,
+        ...m, hl: LG[m.h], al: LG[m.a], stKey: st.k, stLabel: st.label, stCls: st.cls, isLive: m.st === 'live',
+        mh: p ? p.h : '', ma: p ? p.a : '', hasMine: !!p, mine,
+        whenLine: when, whenCls: m.st === 'live' ? 'live' : '',
+        hasResult: !!r, resLabel: r ? r[0] : '', resCls: r ? r[1] : '',
+        grade: r && p ? r[2] : '', gradeCls: r && p ? (m.res === 'miss' ? 'g-miss' : 'g-ok') : '',
+        footNote: foot, canPredict: m.st === 'open', cta: p ? '修改答案' : '填写比分', ctaCls: p ? 'w' : 'k',
+        aria: m.comp + ' ' + m.round + ' ' + m.hn + ' 对 ' + m.an + '，' + st.label,
         open: () => this.openMatch(m)
       };
     });
-    const pass = (m) => (s.comp === 'all' || m.c === s.comp) && (s.date === 'all' || m.date === s.date) && (s.st === 'all' || m.stKey === s.st);
+    const pass = (m) => s.st === 'all' || m.stKey === s.st;
     const filtered = all.filter(pass);
     const G = [
-      { title: '进行中', sub: '预测已锁定，比分实时更新（演示）', test: (m) => m.st === 'live' },
+      { title: '进行中', sub: '答案已锁定，比分实时更新（演示）', test: (m) => m.st === 'live' },
       { title: '12月7日 周日', sub: '焦点：曼联 vs 利物浦', test: (m) => m.st === 'open' && m.date === 'd7' },
-      { title: '12月8日 周一', sub: '意甲 · 法甲', test: (m) => m.st === 'open' && m.date === 'd8' },
-      { title: '12月10日 周三', sub: '欧冠联赛阶段', test: (m) => m.st === 'open' && m.date === 'd10' },
-      { title: '已结束', sub: '近期 · 等待结算与已完成', test: (m) => m.st === 'ft' || m.st === 'set' }
+      { title: '12月8日 周一', sub: '周末收官战', test: (m) => m.st === 'open' && m.date === 'd8' },
+      { title: '12月9日 周二', sub: '周一夜赛', test: (m) => m.st === 'open' && m.date === 'd9' },
+      { title: '已结束', sub: '等待改卷与已改卷', test: (m) => m.st === 'ft' || m.st === 'set' }
     ];
-    const groups = G.map((g) => ({ title: g.title, sub: g.sub, items: filtered.filter(g.test) })).filter((g) => g.items.length);
-    const chip = (defs, cur, key, counts) => defs.map(([id, label]) => ({ label, n: counts ? counts[id] : '', on: cur === id ? 'true' : 'false', cls: cur === id ? 'on' : '', pick: () => this.setState({ [key]: id }) }));
-    const comps = chip([['all', '全部'], ['epl', '英超'], ['lal', '西甲'], ['bun', '德甲'], ['sa', '意甲'], ['l1', '法甲'], ['ucl', '欧冠']], s.comp, 'comp');
-    const dates = chip([['all', '全部日期'], ['d3', '12月3日 周三'], ['d5', '12月5日 周五'], ['d6', '12月6日 周六'], ['d7', '12月7日 周日'], ['d8', '12月8日 周一'], ['d10', '12月10日 周三']], s.date, 'date');
+    const groups = G.map((g) => { const items = filtered.filter(g.test); return { title: g.title, sub: g.sub, items, count: items.length }; }).filter((g) => g.items.length);
     const counts = { all: all.length };
-    ['todo', 'mine', 'locked', 'settle', 'done'].forEach((k) => { counts[k] = all.filter((m) => m.stKey === k).length; });
-    const stats = chip([['all', '全部状态'], ['todo', '待预测'], ['mine', '已预测'], ['locked', '预测截止'], ['settle', '等待结算'], ['done', '预测完成']], s.st, 'st', counts);
-    const mineList = all.filter((m) => m.hasMine && (m.st === 'open' || m.st === 'live' || m.st === 'ft')).map((m) => ({ ...m, when: m.st === 'live' ? '进行中 ' + m.minute : (m.st === 'ft' ? '已完场 ' + m.score : m.dayLabel + ' ' + m.time) }));
-    const UP = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9'];
+    ['todo', 'mine', 'locked', 'end'].forEach((k) => { counts[k] = all.filter((m) => m.stKey === k).length; });
+    const stats = [['all', '全部'], ['todo', '待作答'], ['mine', '已交卷'], ['locked', '进行中'], ['end', '已结束']].map(([id, label]) => ({ label, n: counts[id], on: s.st === id ? 'true' : 'false', cls: s.st === id ? 'on' : '', pick: () => this.setState({ st: id }) }));
+    const mineList = all.filter((m) => m.hasMine && (m.st === 'open' || m.st === 'live' || m.st === 'ft')).map((m) => ({ ...m, when: m.st === 'live' ? '进行中 · 实时 ' + m.score : (m.st === 'ft' ? '已完场 ' + m.score : m.dayLabel + ' ' + m.time) }));
+    const UP = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'fF', 'fN'];
     const myCount = all.filter((m) => m.hasMine && UP.indexOf(m.id) >= 0).length;
+
+    const hotM = all.find((m) => m.id === 'f1');
+    const firstTodo = all.find((m) => m.st === 'open' && !m.hasMine);
+    const hotP = s.preds.f1;
+    const hot = {
+      ...hotM, cd: cdOf(hotM.dl), fans: fmt(hotM.fans + (hotP ? 1 : 0)),
+      pH: hotM.pc[0] + '%', pD: hotM.pc[1] + '%', pA: hotM.pc[2] + '%',
+      consAria: '球迷作答分布：' + hotM.hn + '胜 ' + hotM.pc[0] + '%，平局 ' + hotM.pc[1] + '%，' + hotM.an + '胜 ' + hotM.pc[2] + '%'
+    };
 
     const sel = all.find((m) => m.id === s.sel);
     let d = { hForm: [], aForm: [] };
@@ -455,12 +931,14 @@ class Component extends DCLogic {
       d = {
         ...sel, hForm: fOf(sel.h), aForm: fOf(sel.a), pH: sel.pc[0] + '%', pD: sel.pc[1] + '%', pA: sel.pc[2] + '%',
         consAria: '主胜 ' + sel.pc[0] + '%，平局 ' + sel.pc[1] + '%，客胜 ' + sel.pc[2] + '%', fans: fmt(sel.fans + (p ? 1 : 0)), hasCreators: !!sel.creators,
+        stLabel: sel.st === 'open' ? (p ? '已交卷' : '待作答') : sel.st === 'live' ? 'LIVE ' + sel.minute : sel.st === 'ft' ? '等待改卷' : '已改卷',
+        stCls: sel.st === 'live' ? 'bl-tag-rf' : sel.st === 'open' ? (p ? 'bl-tag-y' : '') : sel.st === 'ft' ? 'bl-tag-info' : (sel.res === 'miss' ? 'bl-tag-err' : 'bl-tag-ok'),
         dayLabel: sel.st === 'open' ? sel.dayLabel : (sel.st === 'live' ? '进行中 ' + sel.minute : '全场结束'),
         cd: sel.dl ? cdOf(sel.dl) : '', editing, confirmed: sel.st === 'open' && s.confirm, locked: sel.st !== 'open',
-        predTitle: p ? '修改你的预测' : '你的比分预测', mine: p ? p.h + '–' + p.a : '',
-        lockTitle: sel.st === 'live' ? '预测已截止' : (sel.st === 'ft' ? '比赛已结束，等待结算' : '预测已完成'),
-        lockNote: sel.st === 'live' ? '比赛已开始，预测在开球前 15 分钟锁定。' : (sel.st === 'ft' ? '积分将在赛果确认后发放（演示流程）。' : '本场积分已计入你的总积分。'),
-        mineOr: p ? p.h + '–' + p.a : '未预测', resultLabel: sel.st === 'live' ? '当前比分' : '最终比分', resultScore: sel.score || '–',
+        predTitle: p ? '修改你的答案' : sel.hn + ' vs ' + sel.an + '，你猜比分是？', mine: p ? p.h + '–' + p.a : '',
+        lockTitle: sel.st === 'live' ? '本题已收卷' : (sel.st === 'ft' ? '比赛已结束，学长改卷中' : '本题已改卷'),
+        lockNote: sel.st === 'live' ? '比赛已开始，答案在开球前 15 分钟锁定。' : (sel.st === 'ft' ? '积分将在赛果确认后发放（演示流程）。' : '本题积分已计入你的总积分。'),
+        mineOr: p ? p.h + '–' + p.a : '未作答', resultLabel: sel.st === 'live' ? '当前比分' : '最终比分', resultScore: sel.score || '–',
         hasResult: !!r, resLabel: r ? r[0] : '', resCls: r ? r[1] : ''
       };
     }
@@ -470,16 +948,17 @@ class Component extends DCLogic {
       if (!sel) return;
       const had = !!s.preds[sel.id];
       this.setState({ preds: { ...s.preds, [sel.id]: { h: s.dh, a: s.da } }, confirm: true });
-      this.say((had ? '预测已更新' : '预测已提交') + (s.sync ? ' · 已同步到球迷区（演示）' : '（演示）'));
+      this.say((had ? '答案已更新' : '已交卷') + (s.sync ? ' · 已同步到球迷区（演示）' : '（演示）'));
     };
 
     const OFF = [
-      { id: 'o1', org: '英超同学会', orgImg: 'assets/img/epl-classmate-badge.png', orgBg: '#101114', kick: 'MW15 · 本周题', q: '本轮英超，哪支球队会取得最多进球？', state: 'open', meta: '截止 12月7日 周日 00:15 · 3,216 人已参与 · 答对 +30 积分', opts: [['MCI', '曼城', 34], ['ARS', '阿森纳', 27], ['LIV', '利物浦', 21], ['CHE', '切尔西', 11], ['ETC', '其他球队', 7]] },
-      { id: 'o2', org: 'Ball-lah', orgImg: 'assets/img/ball-lah-mark.png', orgBg: '#FFFFFF', kick: 'MW15 · 德比特别题', q: '曼联 vs 利物浦，谁会首开纪录？', state: 'sub', meta: '截止 12月7日 周日 00:15 · 5,904 人已参与 · 答对 +20 积分', opts: [['MUN', '曼联', 48], ['LIV', '利物浦', 41], ['NONE', '0–0 无进球', 11]] },
-      { id: 'o3', org: '英超同学会', orgImg: 'assets/img/epl-classmate-badge.png', orgBg: '#101114', kick: 'MW15 · 伦敦德比', q: '阿森纳 vs 切尔西，全场总进球数是多少？', state: 'closed', meta: '已于 12月6日 22:45 截止 · 4,388 人参与', mineAns: '2–3 球' },
-      { id: 'o4', org: '平台主办方', orgImg: 'assets/img/epl-classmate-logo.png', orgBg: '#101114', kick: 'MW14 · 已结算', q: '上轮英超，哪场比赛进球最多？', state: 'done', meta: '12月1日 结算 · 6,021 人参与', mineAns: '纽卡斯尔 vs 维拉', result: '纽卡斯尔 vs 维拉（5 球）', win: true },
-      { id: 'o5', org: 'Ball-lah', orgImg: 'assets/img/ball-lah-mark.png', orgBg: '#FFFFFF', kick: 'MW14 · 已结算', q: '上轮德甲，拜仁会零封对手吗？', state: 'done', meta: '11月30日 结算 · 2,875 人参与', mineAns: '会', result: '不会（拜仁 3–1）', win: false }
+      { id: 'o1', org: '英超同学会', orgImg: 'assets/img/epl-classmate-badge.png', kick: 'MW15 · 本周加分题', q: '本轮英超，哪支球队会取得最多进球？', state: 'open', meta: '截止 12月7日 周日 00:15 · 3,216 人已作答 · 答对 +30 积分', opts: [['MCI', '曼城', 34], ['ARS', '阿森纳', 27], ['LIV', '利物浦', 21], ['CHE', '切尔西', 11], ['ETC', '其他球队', 7]] },
+      { id: 'o2', org: 'Ball-lah', orgImg: 'assets/img/ball-lah-mark.png', kick: 'MW15 · 德比特别题', q: '曼联 vs 利物浦，谁会首开纪录？', state: 'sub', meta: '截止 12月7日 周日 00:15 · 5,904 人已作答 · 答对 +20 积分', opts: [['MUN', '曼联', 48], ['LIV', '利物浦', 41], ['NONE', '0–0 无进球', 11]] },
+      { id: 'o3', org: '英超同学会', orgImg: 'assets/img/epl-classmate-badge.png', kick: 'MW15 · 伦敦德比', q: '阿森纳 vs 切尔西，全场总进球数是多少？', state: 'closed', meta: '已于 12月6日 22:45 收卷 · 4,388 人作答', mineAns: '2–3 球' },
+      { id: 'o4', org: '英超同学会', orgImg: 'assets/img/epl-classmate-logo.png', kick: 'MW14 · 已改卷', q: '上轮英超，哪场比赛进球最多？', state: 'done', meta: '12月1日 改卷 · 6,021 人作答', mineAns: '水晶宫 vs 伊普斯维奇', result: '水晶宫 vs 伊普斯维奇（4 球）', win: true },
+      { id: 'o5', org: 'Ball-lah', orgImg: 'assets/img/ball-lah-mark.png', kick: 'MW14 · 已改卷', q: '上轮英超，切尔西会零封热刺吗？', state: 'done', meta: '12月1日 改卷 · 2,875 人作答', mineAns: '不会', result: '会（切尔西 1–0 热刺）', win: false }
     ];
+    const LET = 'ABCDE';
     const offs = OFF.filter((q) => s.offFilter === 'all' || (s.offFilter === 'open' && (q.state === 'open' || q.state === 'sub')) || (s.offFilter === 'closed' && q.state === 'closed') || (s.offFilter === 'done' && q.state === 'done')).map((q) => {
       let state = q.state;
       if (q.id === 'o1' && s.offSubmitted) state = 'sub';
@@ -487,33 +966,36 @@ class Component extends DCLogic {
       const pickKey = q.id === 'o1' ? 'offPick' : 'off2Pick';
       const cur = s[pickKey];
       const showPct = state === 'sub';
-      const opts = (q.opts || []).map(([code, label, pct]) => ({
-        label, pct, sel: cur === code, checked: cur === code ? 'true' : 'false', cls: cur === code ? 'sel' : '', fill: showPct ? pct + '%' : '0%',
+      const opts = (q.opts || []).map(([code, label, pct], i) => ({
+        letter: LET[i], label, pct, logo: LG[code] || '', hasLogo: !!LG[code],
+        sel: cur === code, checked: cur === code ? 'true' : 'false', cls: cur === code ? 'sel' : '', fill: showPct ? pct + '%' : '0%',
         pick: () => { if (state === 'open') this.setState({ [pickKey]: code }); }
       }));
       const curLabel = (q.opts || []).filter((o) => o[0] === cur).map((o) => o[1])[0] || '';
-      const labels = { open: '进行中 · 未参与', sub: '已提交', closed: '已截止', done: '已结算' };
+      const labels = { open: '待作答', sub: '已交卷', closed: '已收卷', done: q.win ? '答对 +30' : '未答对' };
+      const stCls = { open: '', sub: 's-mine', closed: 's-wait', done: q.win ? 's-ok' : 's-miss' };
       return {
-        ...q, muted: state === 'closed' || state === 'done' ? 'muted' : '', stLabel: labels[state],
-        interactive: state === 'open' || state === 'sub', opts, showPct,
+        ...q, muted: state === 'closed' || state === 'done' ? 'muted' : '', stLabel: labels[state], stCls: stCls[state],
+        interactive: state === 'open' || state === 'sub', locked: state !== 'open', opts, showPct,
         showAnswer: state === 'closed' || state === 'done', hasResult: state === 'done', mineAns: q.mineAns || curLabel, result: q.result || '',
-        outLabel: state === 'open' ? (q.id === 'o1' ? '答对 +30 积分 · 演示' : '答对 +20 积分 · 演示') : state === 'sub' ? '你选了：' + curLabel + ' · 截止前可改' : state === 'closed' ? '等待公布答案' : (q.win ? '答对 +30 积分' : '未答对 · 0'),
-        outCls: state === 'done' ? (q.win ? 'bl-tag-ok' : 'bl-tag-err') : state === 'sub' ? 'bl-tag-ok' : '',
+        outLabel: state === 'open' ? (cur ? '已选好答案，记得交卷' : (q.id === 'o1' ? '答对 +30 积分 · 演示' : '答对 +20 积分 · 演示')) : state === 'sub' ? '你的答案：' + curLabel + ' · 截止前可修改' : state === 'closed' ? '等待公布答案' : (q.win ? '答对，+30 积分已入账' : '这题没答对，下题加油'),
         canSubmit: state === 'open', noPick: !cur, btnCls: cur ? '' : 'dis', canEdit: state === 'sub',
-        submit: () => { if (!cur) return; if (q.id === 'o1') this.setState({ offSubmitted: true }); else this.setState({ off2Editing: false }); this.say('答案已提交（演示）'); },
+        submit: () => { if (!cur) return; if (q.id === 'o1') this.setState({ offSubmitted: true }); else this.setState({ off2Editing: false }); this.say('已交卷（演示）'); },
         edit: () => { if (q.id === 'o1') this.setState({ offSubmitted: false }); else this.setState({ off2Editing: true }); }
       };
     });
-    const offFilters = [['all', '全部'], ['open', '进行中'], ['closed', '已截止'], ['done', '已结算']].map(([id, label]) => ({ label, on: s.offFilter === id ? 'true' : 'false', cls: s.offFilter === id ? 'on' : '', pick: () => this.setState({ offFilter: id }) }));
+    const offFilters = [['all', '全部'], ['open', '进行中'], ['closed', '已收卷'], ['done', '已改卷']].map(([id, label]) => ({ label, on: s.offFilter === id ? 'true' : 'false', cls: s.offFilter === id ? 'on' : '', pick: () => this.setState({ offFilter: id }) }));
 
     return {
+      L,
+      gnClick: this.gnClick, gnOver: this.gnOver, gnLeave: this.gnLeave,
       myCount, tabIsMatch: s.tab === 'match' ? 'true' : 'false', tabIsOff: s.tab === 'off' ? 'true' : 'false',
       tabMatchCls: s.tab === 'match' ? 'on' : '', tabOffCls: s.tab === 'off' ? 'on' : '',
       goMatch: () => this.setState({ tab: 'match' }), goOff: () => this.setState({ tab: 'off' }),
       isMatchTab: s.tab === 'match', isOffTab: s.tab === 'off', offOpenCount: s.offSubmitted ? 0 : 1,
-      comps, dates, stats, groups, noMatches: groups.length === 0,
-      resetFilters: () => this.setState({ comp: 'all', date: 'all', st: 'all' }),
-      mine: mineList,
+      stats, groups, noMatches: groups.length === 0,
+      resetFilters: () => this.setState({ st: 'all' }),
+      mine: mineList, heroOpen: () => this.openMatch(firstTodo || hotM), heroCta: firstTodo ? '开始答题' : '修改答案',
       detailOpen: !!sel, d, close: () => this.setState({ sel: null, confirm: false }),
       dh: s.dh, da: s.da, outcome,
       hPlus: () => this.setState({ dh: clamp(s.dh + 1) }), hMinus: () => this.setState({ dh: clamp(s.dh - 1) }),
@@ -521,10 +1003,12 @@ class Component extends DCLogic {
       hMinDis: s.dh <= 0, hMaxDis: s.dh >= 9, aMinDis: s.da <= 0, aMaxDis: s.da >= 9,
       note: s.note, noteLen: s.note.length, onNote: (e) => this.setState({ note: e.target.value.slice(0, 140) }),
       sync: s.sync, toggleSync: () => this.setState({ sync: !s.sync }),
-      submit, submitLabel: sel && s.preds[sel.id] ? '更新预测' : '提交预测',
+      submit, submitLabel: sel && s.preds[sel.id] ? '更新答案' : '确认交卷',
       edit: () => this.setState({ confirm: false }),
       confirmNote: s.sync ? '已同步发布到球迷区。开球前 15 分钟截止，截止前可随时修改。' : '开球前 15 分钟截止，截止前可随时修改。',
       offs, offFilters,
+      pokeL: this.pokeL, pokeR: this.pokeR, sayL: s.sayl, sayR: s.sayr, sayLCls: s.jl % 2 ? 'pa' : 'pb', sayRCls: s.jr % 2 ? 'pa' : 'pb', hint: s.hint,
+      imgCls: s.jl + s.jr === 0 ? '' : ((s.jl + s.jr) % 2 ? 'ja' : 'jb'),
       notice: () => this.say('你有 3 条新通知（通知中心将在下一版设计）'),
       toast: s.toast
     };

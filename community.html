@@ -13,6 +13,20 @@
 body{margin:0;background:#FFE000}
 a{color:inherit}a:hover{color:inherit}
 .bl-app sc-for,.bl-app sc-if{display:contents}
+html[data-rvon] [data-rv]{opacity:0;translate:0 44px;transition:opacity .8s cubic-bezier(.2,.75,.2,1) var(--rv-d,0ms),translate .8s cubic-bezier(.2,.75,.2,1) var(--rv-d,0ms)}
+html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
+.bl-app .bl-nav{position:relative}
+.gn-defs{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none}
+.gn-goo{position:absolute;left:-16px;top:-16px;right:-16px;bottom:-16px;z-index:0;filter:url(#gnGoo);pointer-events:none}
+.gn-pill,.gn-d{position:absolute;left:0;top:0;display:block;border-radius:999px;background:#101114;will-change:transform}
+.gn-pill{width:0;height:0}
+.gn-d{width:16px;height:16px;opacity:0}
+.gn-hov{position:absolute;left:0;top:0;z-index:0;width:0;height:0;border-radius:999px;background:rgba(16,17,20,.1);opacity:0;pointer-events:none;transition:transform .24s cubic-bezier(.3,.7,.3,1),width .24s cubic-bezier(.3,.7,.3,1),opacity .2s ease}
+.bl-app .bl-nav > a{position:relative;z-index:1}
+.bl-app .bl-nav.gn-ready > a,.bl-app .bl-nav.gn-ready > a:hover,.bl-app .bl-nav.gn-ready > a.on{background:transparent;transition:color .25s ease}
+.bl-app .bl-nav.gn-ready > a.gn-off{color:#101114}
+.bl-app .bl-nav.gn-ready > a.gn-dst{color:#FFE000}
+.bl-app header.bl-top{border-bottom:3px solid #101114}
 .cm-head{padding:32px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .cm-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
 .cm-left{grid-column:span 3;display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -93,7 +107,7 @@ a{color:inherit}a:hover{color:inherit}
 }
 
 /* ===== simplified fan zone: stands carousel hero + polaroid feed ===== */
-.bl-app.y{overflow-x:hidden}
+.bl-app.y{overflow-x:clip}
 .y-it{font-family:"Barlow Condensed","Noto Sans SC",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase}
 .y-grain{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(150,60,0,.2) 1px,transparent 1.4px);background-size:5px 5px}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -258,7 +272,7 @@ a{color:inherit}a:hover{color:inherit}
 .y-st-card.p1{transform:perspective(1400px) translateX(calc(-250px + var(--dx))) translateY(50px) rotateY(22deg) rotate(-6deg) scale(.7)}
 .y-st-card.n1{transform:perspective(1400px) translateX(calc(250px + var(--dx))) translateY(50px) rotateY(-22deg) rotate(6deg) scale(.7)}
 .y-stp{padding:10px 10px 14px}
-.y .y-st-arr{top:auto;bottom:6px;width:52px;height:52px}
+.y .y-st-arr{display:none}
 .y-st-arr.p{left:calc(50% - 120px)}
 .y-st-arr.n{right:calc(50% - 120px)}
 .y-st-ctl{padding:0 20px;grid-template-columns:minmax(0,1fr) auto;gap:16px}
@@ -288,6 +302,125 @@ a{color:inherit}a:hover{color:inherit}
 .cm-pol:nth-child(5n+5) .cm-pin{--pin:#2B2C31;--pin2:#000000}
 .cm-pol:hover .cm-pin{transform:translateY(-3px) scale(1.08)}
 @media (max-width:640px){.cm-board{padding:48px 14px 32px;border-width:8px;border-radius:22px}.cm-board-tag{left:16px;padding:10px 16px}.cm-board-tag b{font-size:18px}.cm-board .cm-grid{gap:44px}}
+/* popup: slide-up entrance */
+@keyframes popUp{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@keyframes popFade{from{opacity:0}to{opacity:1}}
+.bl-modal > .bl-dialog{animation:popUp .5s cubic-bezier(.22,1,.36,1) both}
+.bl-modal > .bl-backdrop{animation:popFade .3s ease both}
+.bl-app :is(.bl-tab,.bl-chip).on :is(.bl-num,.bl-mut){color:#FFFFFF}
+/* page load-in (individual translate/scale so existing transforms keep working) */
+@keyframes ldUp{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+@keyframes ldDn{from{opacity:0;translate:0 -100%}to{opacity:1;translate:0 0}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldPop{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+.bl-app header.bl-top{animation:ldDn 0.6s cubic-bezier(.22,1,.36,1) 0s backwards}
+.cm-hero .y-st-mq{animation:ldFade 0.9s cubic-bezier(.22,1,.36,1) 0.1s backwards}
+.cm-hero .y-st-head{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.15s backwards}
+.cm-hero .y-st-stage{animation:ldUp 0.9s cubic-bezier(.22,1,.36,1) 0.28s backwards}
+.bl-app main > .cm-bar{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.42s backwards}
+.cm-board-tag{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.5s backwards}
+}
+/* ===== Mobile UX (≤767px): swipeable filters, floating post button, 2-column feed ===== */
+@media (max-width:767px){
+.bl-app .cm-bar{gap:10px}
+.bl-app .cm-bar-l{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 16px);margin-right:-16px;padding-right:16px}
+.bl-app .cm-bar-l::-webkit-scrollbar{display:none}
+.bl-app .cm-bar-l .cm-tab{flex:0 0 auto}
+.bl-app .cm-bar > .bl-btn{position:fixed;right:16px;bottom:86px;z-index:40;height:50px;padding:0 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 24px rgba(16,17,20,.35),0 0 0 3px #101114}
+.bl-app .cm-board{margin:22px -4px 0;padding:44px 4px 16px;border:0;border-radius:16px;box-shadow:inset 0 4px 12px rgba(0,0,0,.25)}
+.bl-app .cm-board .cm-grid{grid-template-columns:1fr 1fr;gap:16px 6px}
+.bl-app .cm-board .cm-pol:nth-child(n){transform:none}
+.bl-app .cm-board .cm-pin{top:-7px;width:14px;height:14px;margin-left:-7px}
+.bl-app .cm-board .y-stp{padding:6px 6px 8px;border-radius:10px}
+.bl-app .cm-board .y-pic{aspect-ratio:1/1}
+.bl-app .cm-board .pv-logo{width:34px;height:34px}
+.bl-app .cm-board .pv-sc{gap:6px}
+.bl-app .cm-board .pv-sc b{font-size:30px;line-height:28px}
+.bl-app .cm-board .pv-rank{font-size:56px;line-height:48px}
+.bl-app .cm-board .pv-rank-s{gap:8px}
+.bl-app .cm-board .pv-rank-s b{font-size:16px}
+.bl-app .cm-board .pv-topic{font-size:16px;line-height:22px;padding:0 6px}
+.bl-app .cm-board .pv-q{font-size:44px;line-height:24px;height:20px}
+.bl-app .cm-board .pv-qt{font-size:14px;line-height:20px;padding:0 8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bl-app .cm-board .y-cap{padding:8px 2px 0;gap:6px}
+.bl-app .cm-board .y-who{gap:6px}
+.bl-app .cm-board .y-who .bl-av{width:22px;height:22px;font-size:14px}
+.bl-app .cm-board .y-who .cl,.bl-app .cm-board .y-who .tm{display:none}
+.bl-app .cm-board .y-cat{height:24px;padding:0 8px}
+.bl-app .cm-board .y-ptxt{font-size:14px;line-height:20px;-webkit-line-clamp:2}
+.bl-app .cm-board .cm-acts{gap:0;margin-left:-6px;padding-top:0}
+.bl-app .cm-board .cm-act{height:30px;padding:0 6px;gap:4px}
+.bl-app .cm-board .cm-act svg{width:16px;height:16px}
+.bl-app .cm-board .cm-boost{display:none}
+}
+/* ===== Mobile simplify (≤767px): plain feed, sticky filters, no corkboard ===== */
+.y-mh,.y-mh-sub{display:none}
+@media (max-width:767px){
+.bl-app .bl-kicker{display:none}
+.cm-hero{margin:16px 16px 0;padding:24px 0 20px;border-radius:28px}
+.cm-hero .y-st-bg,.cm-hero .y-sh,.cm-hero .y-sh-zh{display:none}
+.cm-hero .y-st-head{flex-wrap:nowrap;align-items:center}
+.y .cm-hero .y-st-head > .y-pill{flex:0 0 auto;height:44px;padding:0 16px;font-size:14px;margin-bottom:0 !important}
+.bl-app .cm-bar > .bl-btn{display:none}
+.cm-hero .y-mh{display:block;margin:0;font-family:"Noto Sans SC",sans-serif;font-size:32px;line-height:40px;font-weight:900}
+.cm-hero .y-mh-sub{display:block;margin:2px 0 0;font-size:15px;line-height:22px;font-weight:700;opacity:.75}
+.cm-hero .y-st-head{padding:0 20px}
+.cm-hero .y-st-stage{height:440px;margin-top:12px}
+.cm-hero .y-st-num b{font-size:36px;line-height:36px}
+.cm-hero .y-st-num span{font-size:18px}
+.cm-hero .y-st-num small{display:none}
+.cm-main{padding-top:16px;padding-bottom:0}
+.bl-app .cm-bar{position:sticky;top:63px;z-index:30;margin:0 -8px;padding:10px 0 10px 16px;background:#FFE000}
+.bl-app .cm-board{margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.bl-app .cm-board .cm-pin{display:none}
+.bl-app .cm-board-tag{position:static;display:flex;margin:0 8px 14px;padding:0;transform:none;border:0;box-shadow:none;background:none;align-items:baseline;gap:8px}
+.bl-app .cm-board-tag b{font-size:22px;line-height:30px}
+.bl-app .cm-board-tag small{font-family:"Noto Sans SC",sans-serif;font-style:normal;text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;opacity:.6}
+.bl-app .cm-board .cm-grid{gap:10px 8px}
+.bl-app .cm-board .y-stp{padding:0 0 10px;border-radius:16px;overflow:hidden;border:0;box-shadow:0 1px 0 rgba(16,17,20,.08)}
+.bl-app .cm-board .y-stp .y-pic{border-radius:0}
+.bl-app .cm-board .y-cap{padding:10px 10px 0}
+.bl-app .cm-board .cm-acts{margin-left:4px}
+.cm-teambar{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:12px 14px;padding:18px;border-radius:24px}
+.cm-teambar > .bl-btn-g{grid-column:1 / -1;justify-self:start;height:36px;padding:0 12px}
+.cm-teambar .lg{width:56px;height:56px}
+.cm-teambar .bl-grow{min-width:0}
+.cm-teambar b{font-size:22px;line-height:28px}
+.cm-teambar small{line-height:20px}
+.cm-teambar > .bl-btn-lg{grid-column:1 / -1;width:100%;justify-content:center}
+}
+/* footer — same as home */
+.y-foot{position:relative;margin-top:150px;background:#101114;color:#F5F5F5;padding:96px 32px 40px}
+.y-foot::before{content:"";position:absolute;left:-8%;right:-8%;top:-96px;height:200px;background:#101114;border-radius:50% 50% 0 0/100% 100% 0 0}
+.y-foot-in{position:relative;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.y-foot-big{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:124px;line-height:1.08;letter-spacing:-.03em;color:#FFE000;transform:rotate(-3deg) skewX(-6deg);transform-origin:left bottom}
+.y-foot-big em{font-style:normal;color:#E31B23}
+.y-foot-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end}
+.y-foot-l{display:flex;flex-direction:column;gap:28px;min-width:0}
+.y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.y-soc{display:flex;flex-direction:column;gap:12px}
+.y-soc-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;background:#1D1E22;color:#F5F5F5}
+.y-ig-av{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:#101114;box-shadow:0 0 0 2px #FFE000}
+.y-ig-av.w{background:#FFFFFF}
+.y-ig-av img{width:100%;height:100%;object-fit:cover}
+.y-ig-av.w img{width:82%;height:82%;object-fit:contain}
+.y-soc-t{min-width:0}
+.y-soc-t b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:24px;font-weight:900}
+.y-soc-t small{display:block;margin-top:2px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA}
+.y-soc-btns{margin-left:auto;display:flex;gap:8px;flex:none}
+.y-soc-b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.6,.64,1)}
+.y-soc-b:hover{transform:translateY(-3px) rotate(-6deg)}
+.y-soc-b.ig{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 85%,#4F5BD5)}
+.y-soc-b.fb{background:#1877F2}
+.y-soc-b svg{width:24px;height:24px;stroke:#FFFFFF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.y-soc-b svg .f{fill:#FFFFFF;stroke:none}
+.y-foot-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #32343A}
+.y-foot-links{display:flex;gap:6px;flex-wrap:wrap}
+.y-foot-links a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#F5F5F5;text-decoration:none}
+.y-foot-links a:hover{background:#202227}
+@media (max-width:1100px){.y-foot-big{font-size:96px}.y-foot-top{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
+@media (max-width:767px){.y-foot{margin:56px 0 -72px;padding:36px 20px 112px;border-radius:28px 28px 0 0}.y-foot::before{display:none}.y-foot-big,.y-foot-links{display:none}.y-foot-in{gap:24px}.y-foot-top{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style>
 </head>
 <body>
@@ -298,22 +431,22 @@ a{color:inherit}a:hover{color:inherit}
 
 <header class="bl-top">
 <div class="bl-top-in">
-<a class="bl-lock" href="index.html" aria-label="Ball-lah × 英超同学会 首页">
+<a class="bl-lock" href="{{ L.Main }}" aria-label="Ball-lah × 英超同学会 首页">
 <span class="bl-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
 <span class="bl-lock-x">×</span>
 <img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
 </a>
-<nav class="bl-nav" aria-label="主导航">
-<a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a class="on" href="community.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
-<a href="predictions.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
-<a href="leaderboard.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="profile.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
+<a href="{{ L.Main }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a class="on" href="{{ L.Community }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a href="{{ L.Predictions }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
+<a href="{{ L.Leaderboard }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 <div class="bl-top-r">
 <div class="bl-pts" title="我的积分（演示）"><svg class="ic ic16 bl-y" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span class="bl-stat-sm">1,280</span><span class="bl-cap bl-sec">积分</span></div>
 <button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
-<a class="bl-me" href="profile.html" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
+<a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
 </div>
 </div>
 </header>
@@ -324,7 +457,7 @@ a{color:inherit}a:hover{color:inherit}
 <div class="y-st-mq b" aria-hidden="true"><div class="y-st-trk"><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span><span>EPL Classmate</span></div></div>
 </div>
 <div class="y-st-head">
-<div><div class="y-sh"><small>Fan zone · From the</small><b>Stands</b></div><p class="y-sh-zh">球迷区 · 左右滑动看精选，往下看全部帖子</p></div>
+<div><h1 class="y-mh">球迷区</h1><p class="y-mh-sub">今日精选 · 左右滑动</p><div class="y-sh"><small>Fan zone · From the</small><b>Stands</b></div><p class="y-sh-zh">球迷区 · 左右滑动看精选，往下看全部帖子</p></div>
 <button class="y-pill k" style="margin-bottom:8px" onClick="{{ openCmpView }}">发布观点<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
 </div>
 <div class="y-st-stage {{ stDragCls }}" tabindex="0" aria-label="球迷帖子轮播，可左右滑动或用方向键切换" onPointerDown="{{ stDown }}" onPointerMove="{{ stMove }}" onPointerUp="{{ stUp }}" onPointerCancel="{{ stUp }}" onKeyDown="{{ stKey }}">
@@ -422,16 +555,37 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 </sc-if>
 
-<footer class="bl-foot"><div class="bl-foot-in"><div class="bl-row" style="gap:16px;flex-wrap:wrap"><span class="bl-zh" style="font-size:24px;line-height:30px;font-weight:900">英超同学会 · 開波啦！</span><span class="bl-zh bl-sec">足球不止于90分钟。</span></div><p class="bl-cap bl-mut bl-zh">请友善发言 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p></div></footer>
 </main>
+
+<footer class="y-foot">
+<div class="y-foot-in">
+<div class="y-foot-top">
+<div class="y-foot-l">
+<div class="y-foot-big">英超同学会<br><em>開波啦！</em></div>
+<p class="bl-zh" style="font-size:18px;line-height:28px;font-weight:700">足球不止于90分钟。<span style="color:#A1A1AA;font-weight:500">Ball-lah × 英超同学会</span></p>
+</div>
+<div class="y-foot-r">
+<p class="y-ig-h">Follow us</p>
+<div class="y-soc">
+<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+<div class="y-soc-card"><span class="y-ig-av w"><img src="assets/img/ball-lah-mark.png" alt=""></span><span class="y-soc-t"><b>開波啦</b><small>@ball_lah</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/ball_lah/" target="_blank" rel="noopener" aria-label="開波啦 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/footballlah" target="_blank" rel="noopener" aria-label="開波啦 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+</div>
+</div>
+</div>
+<div class="y-foot-row">
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
+<p class="bl-cap bl-zh" style="color:#A1A1AA">请友善发言 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p>
+</div>
+</div>
+</footer>
 
 
 <nav class="bl-bnav" aria-label="底部导航">
-<a href="index.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a class="on" href="community.html" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
-<a class="mid-a" href="predictions.html"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
-<a href="leaderboard.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="profile.html"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a class="on" href="{{ L.Community }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="mid-a" href="{{ L.Predictions }}"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
+<a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
+<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
 </nav>
 
 <sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
@@ -595,6 +749,153 @@ a{color:inherit}a:hover{color:inherit}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.RV = [['.cm-bar', 0], ['.cm-board-tag', 0], ['.cm-grid .cm-pol', 90]];
+    this.rvBoot = () => {
+      const run = () => {
+        try {
+          if (!('IntersectionObserver' in window) || this.rvIO) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const root = document.querySelector('.bl-app');
+          if (!root) return;
+          const vh = window.innerHeight || 800;
+          const list = [];
+          (this.RV || []).concat([['main > section', 0], ['main > div', 0], ['.bl-foot', 0]]).forEach(([sel, stag]) => {
+            root.querySelectorAll(sel).forEach((el) => {
+              if (el.closest('[data-rv]') || el.querySelector('[data-rv]')) return;
+              const r = el.getBoundingClientRect();
+              if (!r.height || r.top < vh * 0.92) return;
+              el.setAttribute('data-rv', '');
+              el.__rvStag = stag;
+              list.push(el);
+            });
+          });
+          if (!list.length) return;
+          document.documentElement.setAttribute('data-rvon', '');
+          const io = new IntersectionObserver((entries) => {
+            const hits = entries.filter((en) => en.isIntersecting).map((en) => en.target);
+            hits.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+            hits.forEach((el, k) => {
+              io.unobserve(el);
+              const d = Math.min(k, 6) * (el.__rvStag || 0);
+              el.style.setProperty('--rv-d', d + 'ms');
+              el.setAttribute('data-rv-in', '');
+              setTimeout(() => { el.removeAttribute('data-rv'); el.removeAttribute('data-rv-in'); el.style.removeProperty('--rv-d'); }, 1000 + d);
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          list.forEach((el) => io.observe(el));
+          this.rvIO = io;
+        } catch (err) {}
+      };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.requestAnimationFrame(run)); else setTimeout(run, 60);
+    };
+    this.gnT = 620;
+    this.gn = null;
+    this.gnSetup = () => {
+      const nav = document.querySelector('.bl-top .bl-nav');
+      if (!nav || !nav.querySelector('.gn-goo') || this.gn) return;
+      const goo = nav.querySelector('.gn-goo');
+      const pill = goo.querySelector('.gn-pill');
+      const drops = Array.prototype.slice.call(goo.querySelectorAll('.gn-d'));
+      const hov = nav.querySelector('.gn-hov');
+      const links = Array.prototype.slice.call(nav.querySelectorAll(':scope > a'));
+      const box = (i, ref) => {
+        const g = (ref || goo).getBoundingClientRect(), r = links[i].getBoundingClientRect();
+        return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height };
+      };
+      const place = (i) => {
+        if (i < 0 || !links[i]) return;
+        const b = box(i);
+        if (!b.w) return;
+        pill.style.width = b.w + 'px'; pill.style.height = b.h + 'px';
+        pill.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      };
+      const g = { nav, goo, pill, drops, hov, links, box, place, cur: links.findIndex((a) => a.classList.contains('on')), busy: false, pass: false, anims: [] };
+      this.gn = g;
+      place(g.cur);
+      nav.classList.add('gn-ready');
+      if (window.ResizeObserver) { g.ro = new ResizeObserver(() => { if (!g.busy) place(g.cur); }); g.ro.observe(nav); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!g.busy) place(g.cur); });
+    };
+    this.gnBoot = () => {
+      const run = () => { try { this.gnSetup(); } catch (err) {} };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(() => window.requestAnimationFrame(run)); else setTimeout(run, 50);
+    };
+    this.gnFly = (fi, ti, done) => {
+      const g = this.gn;
+      if (!g || fi === ti || ti < 0) { if (done) done(); return; }
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const B = g.box(ti);
+      const A = fi >= 0 ? g.box(fi) : null;
+      if (reduced || !g.pill.animate || !A || !A.w || !B.w) { g.cur = ti; g.place(ti); if (done) done(); return; }
+      g.anims.forEach((a) => { try { a.cancel(); } catch (err) {} });
+      g.anims = [];
+      g.busy = true;
+      const T = this.gnT;
+      const tr = (x, y) => 'translate(' + x + 'px,' + y + 'px)';
+      g.anims.push(g.pill.animate([
+        { width: A.w + 'px', height: A.h + 'px', transform: tr(A.x, A.y) },
+        { width: A.h * 0.7 + 'px', height: A.h * 0.7 + 'px', transform: tr(A.x + A.w / 2 - A.h * 0.35, A.y + A.h * 0.15), offset: 0.22 },
+        { width: '0px', height: '0px', transform: tr(A.x + A.w / 2, A.y + A.h / 2), offset: 0.36 },
+        { width: '0px', height: '0px', transform: tr(B.x + B.w / 2, B.y + B.h / 2), offset: 0.58 },
+        { width: B.w * 1.1 + 'px', height: B.h * 1.08 + 'px', transform: tr(B.x - B.w * 0.05, B.y - B.h * 0.04), offset: 0.8 },
+        { width: B.w * 0.97 + 'px', height: B.h * 0.98 + 'px', transform: tr(B.x + B.w * 0.015, B.y + B.h * 0.01), offset: 0.91 },
+        { width: B.w + 'px', height: B.h + 'px', transform: tr(B.x, B.y) }
+      ], { duration: T * 1.5, easing: 'ease-in-out', fill: 'forwards' }));
+      g.drops.forEach((d) => {
+        const size = A.h * 0.42 * (0.7 + Math.random() * 0.6);
+        const ax = A.x + A.w / 2 + (Math.random() - 0.5) * A.w * 0.6, ay = A.y + A.h / 2 + (Math.random() - 0.5) * A.h * 0.3;
+        const bx = B.x + B.w / 2 + (Math.random() - 0.5) * B.w * 0.45, by = B.y + B.h / 2 + (Math.random() - 0.5) * B.h * 0.2;
+        const sp = 20 * (0.7 + Math.random() * 0.6), a1 = Math.random() * Math.PI * 2, a2 = Math.random() * Math.PI * 2;
+        const p1x = ax + Math.cos(a1) * sp, p1y = ay + Math.sin(a1) * sp * 0.5;
+        const p2x = (ax + bx) / 2 + Math.cos(a2) * sp * 1.2, p2y = (ay + by) / 2 + Math.sin(a2) * sp * 0.5;
+        const t = T * (0.75 + Math.random() * 0.45), delay = T * 0.12 + Math.random() * T * 0.18;
+        d.style.width = size + 'px'; d.style.height = size + 'px';
+        const at = (x, y, s) => 'translate(' + (x - size / 2) + 'px,' + (y - size / 2) + 'px) scale(' + s + ')';
+        g.anims.push(d.animate([
+          { transform: at(ax, ay, 0.3), opacity: 1 },
+          { transform: at(p1x, p1y, 1), opacity: 1, offset: 0.2 },
+          { transform: at(p2x, p2y, 1), opacity: 1, offset: 0.62 },
+          { transform: at(bx, by, 0.85), opacity: 1, offset: 0.9 },
+          { transform: at(bx, by, 0), opacity: 0 }
+        ], { duration: t, delay, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }));
+      });
+      clearTimeout(g.t1); clearTimeout(g.t2); clearTimeout(g.t3); clearTimeout(g.t4);
+      g.t1 = setTimeout(() => { g.links[fi].classList.remove('gn-dst'); g.links[fi].classList.add('gn-off'); }, T * 0.45);
+      g.t2 = setTimeout(() => { g.links[ti].classList.remove('gn-off'); g.links[ti].classList.add('gn-dst'); }, T * 0.85);
+      g.t3 = setTimeout(() => { if (done) done(); }, T * 1.3);
+      g.t4 = setTimeout(() => {
+        g.cur = ti; g.place(ti);
+        g.anims.forEach((a) => { try { a.cancel(); } catch (err) {} });
+        g.anims = []; g.busy = false;
+      }, T * 1.6 + 60);
+    };
+    this.gnClick = (e) => {
+      const g = this.gn;
+      if (!g) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      const i = a ? g.links.indexOf(a) : -1;
+      if (i < 0) return;
+      if (g.pass) { g.pass = false; return; }
+      if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || i === g.cur) return;
+      e.preventDefault();
+      if (g.busy) return;
+      this.gnFly(g.cur, i, () => { g.pass = true; a.click(); });
+    };
+    this.gnOver = (e) => {
+      const g = this.gn;
+      if (!g || !g.hov) return;
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      const i = a ? g.links.indexOf(a) : -1;
+      if (i < 0) return;
+      const b = g.box(i, g.nav);
+      const fresh = g.hov.style.opacity !== '1';
+      if (fresh) g.hov.style.transition = 'none';
+      g.hov.style.width = b.w + 'px'; g.hov.style.height = b.h + 'px';
+      g.hov.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)';
+      if (fresh) { void g.hov.offsetWidth; g.hov.style.transition = ''; }
+      g.hov.style.opacity = i === g.cur ? '0' : '1';
+    };
+    this.gnLeave = () => { const g = this.gn; if (g && g.hov) g.hov.style.opacity = '0'; };
     const v = (props && props.view) || 'none';
     this.seq = 0;
     this.state = {
@@ -668,6 +969,7 @@ class Component extends DCLogic {
       ]
     };
   }
+  componentDidMount() { this.gnBoot(); this.rvBoot(); }
   componentWillUnmount() { clearTimeout(this.tt); }
   say(msg) {
     this.setState({ toast: msg });
@@ -675,7 +977,14 @@ class Component extends DCLogic {
     this.tt = setTimeout(() => this.setState({ toast: '' }), 2400);
   }
   openCmp(cat) { this.setState({ cmp: true, cmpCat: cat, menuFor: null }); }
+  // inside a phone artboard (mobile="yes") links go to the phone artboards, not the desktop ones
+  links() {
+    const p = this.props || {};
+    const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
+    return m ? { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' } : { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' };
+  }
   renderVals() {
+    const L = this.links();
     const s = this.state;
     const CC = { MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', JUV: '#9A9BA1', PSG: '#004170' };
     const CAT = { pred: ['赛果预测', 'bl-tag-y'], view: ['赛前观点', ''], cheer: ['球队应援', 'bl-tag-line'], lb: ['排行榜', ''], topic: ['主办方话题', 'bl-tag-rf'], after: ['赛后讨论', ''], live: ['现场直击', 'bl-tag-y'] };
@@ -851,6 +1160,8 @@ class Component extends DCLogic {
     });
     const sec = s.section;
     return {
+      L,
+      gnClick: this.gnClick, gnOver: this.gnOver, gnLeave: this.gnLeave,
       feat, stDots, stBg: pc.bg, stInk: pc.ink, stMq: pc.mq, stNo: pad2(cur + 1), stLabel: pc.name + ' · ' + pc.cat,
       stDragCls: s.stDrag ? 'drag' : '', stPrev: this.stPrev, stNext: this.stNext, stKey: this.stKey, stDown: this.stDown, stMove: this.stMove, stUp: this.stUp,
       openFeat: () => this.setState({ postOpen: pc.pid }), barTabs, notTeam: sec !== 'team',
