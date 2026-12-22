@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英超同学会 × Ball-lah · 開波啦！</title>
-<meta name="description" content="英超同学会 × Ball-lah 球迷社区：每周课题、球迷区、预测与排行榜。開波啦！">
+<title>英超同学会 × Ball-lah · 8 连胜挑战</title>
+<meta name="description" content="英超同学会 × Ball-lah 8 连胜挑战：每周两题，答齐就能抽 RM50 TNG Credit；连续答对 8 题，参加 iPhone 抽奖。">
 <link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -461,7 +461,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .y-foot-big em{font-style:normal;color:#E31B23}
 .y-foot-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end}
 .y-foot-l{display:flex;flex-direction:column;gap:28px;min-width:0}
-.y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.bl-app .y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
 .y-soc{display:flex;flex-direction:column;gap:12px}
 .y-soc-card{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px;border-radius:22px;background:#1D1E22;color:#F5F5F5}
 .y-ig-av{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:#101114;box-shadow:0 0 0 2px #FFE000}
@@ -880,11 +880,644 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .y-bento{grid-template-areas:"off off fx fx" "lb lb ms ms"}
 @media (max-width:1100px){.y-bento{grid-template-areas:"off off" "fx fx" "lb lb" "ms ms"}}
 @media (max-width:640px){.y-bento{grid-template-areas:"off" "fx" "lb" "ms"}}
+/* ===== 登录状态（手机号 + OTP，演示存在本机）===== */
+.bl-app.auth-out .need-auth{display:none !important}
+.bl-app.auth-in .guest-only{display:none !important}
+.bl-app .bl-top a.bl-login{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;text-decoration:none;white-space:nowrap}
+.bl-app .bl-top a.bl-login:hover{background:#26272C;color:#FFE000}
+.bl-app .bl-top a.bl-login svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:767px){.bl-app .bl-top a.bl-login{height:40px;padding:0 14px;font-size:14px}}
+
+/* ===== 暂时隐藏：旧玩法（焦点课题、学长考考你、每周功课、旧排行榜卡片、标语带）===== */
+.x-old{display:none !important}
+/* ===== 8 连胜挑战：首页入口 ===== */
+.h8-week{position:relative;z-index:5;max-width:1216px;margin:-86px auto 0;background:#101114;color:#F5F5F5;border-radius:32px;padding:40px 44px;box-shadow:0 12px 0 rgba(140,70,0,.25);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.h8-tag{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900}
+.bl-app .h8-wk-t{margin:28px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:40px;line-height:50px;font-weight:900;letter-spacing:-.01em}
+.h8-wk-t em{font-style:normal;color:#FFE000}
+.bl-app .h8-wk-p{margin:12px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:26px;color:#C9CAD0}
+.h8-cd{margin-top:28px;padding:20px 22px;border-radius:20px;background:#1D1E22;display:flex;flex-direction:column;gap:6px}
+.h8-cd-k{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#A1A1AA}
+.h8-cd-v{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.h8-cd-v b{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:52px;line-height:52px;color:#FFE000;font-variant-numeric:tabular-nums}
+.h8-cd-v small{font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#F5F5F5;margin-right:10px}
+.h8-cd-dl{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#D4D4D8}
+.h8-wk-r{display:flex;flex-direction:column;gap:14px}
+.h8-q{display:flex;align-items:center;gap:16px;min-height:96px;padding:16px 18px;border-radius:20px;background:#FFFFFF;color:#101114;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.5,.64,1)}
+.h8-q:hover{transform:translateY(-3px)}
+.h8-q-no{width:40px;height:40px;border-radius:999px;background:#FFE000;color:#101114;display:grid;place-items:center;flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:22px}
+.h8-q-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.h8-q-k{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#52525B}
+.h8-q-m{display:flex;align-items:center;gap:8px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:26px}
+.h8-q-m img{width:24px;height:24px;object-fit:contain;flex:0 0 auto}
+.h8-q-m b{font-weight:900;white-space:nowrap;color:#101114}
+.h8-q-m i{font-family:"Barlow Condensed",sans-serif;font-style:normal;font-weight:800;font-size:15px;color:#71717A}
+.h8-q-w{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#52525B}
+.h8-st{flex:0 0 auto;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;white-space:nowrap}
+.h8-st.ok{background:#FFE000;color:#101114}
+.h8-st.no{background:#FFFFFF;color:#101114;box-shadow:inset 0 0 0 2px #D4D4D8}
+.h8-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 16px;border-radius:16px;background:#1D1E22;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700}
+.h8-prog > b{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:900;color:#FFE000}
+.h8-dots{display:inline-flex;gap:6px}
+.h8-dots i{width:22px;height:8px;border-radius:999px;background:#3A3B41}
+.h8-dots i.on{background:#FFE000}
+.h8-prog-t{font-size:14px;line-height:22px;color:#D4D4D8;font-weight:600}
+.h8-crowd{display:flex;align-items:center;gap:6px;font-family:"Noto Sans SC",sans-serif;font-size:15px;color:#D4D4D8}
+.h8-crowd b{color:#FFE000;font-size:17px}
+.h8-fire svg{width:20px;height:20px;stroke:#FFE000;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.h8-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.h8-cta .y-pill{height:56px;padding:0 28px;font-size:17px}
+.h8-sec{max-width:1216px;margin:0 auto;padding:96px 0 0}
+.h8-hd{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.h8-kick{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:26px;text-transform:uppercase;letter-spacing:.02em;color:rgba(16,17,20,.55)}
+.h8-h2{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:40px;line-height:50px;font-weight:900;letter-spacing:-.01em}
+.h8-pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.h8-pz-c{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.h8-pz-c.w{background:#FFFFFF;color:#101114;box-shadow:0 8px 0 rgba(140,70,0,.16)}
+.h8-pz-c.k{background:#101114;color:#F5F5F5;box-shadow:0 8px 0 rgba(140,70,0,.25)}
+.h8-pz-top{display:flex;align-items:center;gap:12px}
+.h8-pz-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;background:#101114;color:#FFE000}
+.h8-pz-c.k .h8-pz-ic{background:#FFE000;color:#101114}
+.h8-pz-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h8-pz-k{font-family:"Noto Sans SC",sans-serif;font-size:20px;font-weight:900}
+.h8-pz-big{display:flex;align-items:flex-end;gap:12px;min-height:84px}
+.h8-pz-big b{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:96px;line-height:80px;color:#101114}
+.h8-pz-c .h8-pz-big{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px}
+.h8-pz-c .h8-pz-big span{padding:0}
+.h8-pz-c.w .h8-pz-big b.sm{color:#101114}
+.h8-pz-big b.sm{font-size:52px;line-height:56px;color:#FFE000}
+.h8-pz-big span{font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:26px;font-weight:800;padding-bottom:4px}
+.h8-pz-ul{list-style:none;margin:0;padding:16px 0 0;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(16,17,20,.1)}
+.h8-pz-c.k .h8-pz-ul{border-top-color:rgba(255,255,255,.12)}
+.h8-pz-ul li{display:flex;align-items:flex-start;gap:10px;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:24px}
+.h8-pz-ul svg{width:20px;height:20px;flex:0 0 auto;margin-top:2px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.h8-pz-c.k .h8-pz-ul svg{stroke:#FFE000}
+.h8-mew{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:#FFF5B8;font-family:"Noto Sans SC",sans-serif;font-size:14px}
+.h8-mew b{font-size:15px;font-weight:900}
+.h8-mew a{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:40px;font-weight:900;color:#101114;text-decoration:none}
+.h8-mew a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.h8-me8{margin-top:auto;padding:14px 16px;border-radius:16px;background:#1D1E22;display:flex;flex-direction:column;gap:10px}
+.h8-me8-t{display:flex;align-items:baseline;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#D4D4D8}
+.h8-me8-t b{font-size:17px;color:#FFE000;font-weight:900}
+.h8-me8-t span:last-child{margin-left:auto}
+.h8-bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.h8-bar i{height:10px;border-radius:999px;background:#3A3B41}
+.h8-bar i.on{background:#FFE000}
+.h8-bar i.goal{background:transparent;box-shadow:inset 0 0 0 2px #FFE000}
+.h8-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.h8-steps li{position:relative;background:#FFFFFF;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 0 rgba(140,70,0,.16)}
+.h8-n{width:44px;height:44px;border-radius:999px;background:#101114;color:#FFE000;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:24px;margin-bottom:6px}
+.h8-steps b{font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900}
+.h8-steps p{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:24px;color:#3F3F46}
+.h8-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:16px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;color:#101114;text-decoration:none}
+.h8-more svg,.h8-card-h a svg,.h8-lb-in > svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.h8-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.h8-lb > .h8-lb-me{margin-top:auto}
+.bl-app .h8-win > .h8-note{margin-top:auto}
+.h8-lb,.h8-win{border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.h8-lb{background:#101114;color:#F5F5F5;box-shadow:0 8px 0 rgba(140,70,0,.25)}
+.h8-win{background:#FFFFFF;color:#101114;box-shadow:0 8px 0 rgba(140,70,0,.16);gap:12px}
+.h8-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.h8-card-h b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900}
+.h8-card-h span{display:block;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA}
+.h8-win .h8-card-h span{color:#52525B}
+.h8-card-h a{display:inline-flex;align-items:center;gap:4px;min-height:40px;flex:0 0 auto;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;color:#FFE000;text-decoration:none}
+.h8-lb-r,.h8-lb-me{display:flex;align-items:center;gap:12px;min-height:60px;font-family:"Noto Sans SC",sans-serif}
+.h8-lb-r + .h8-lb-r,.h8-lb-mine{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.h8-rk{width:36px;height:36px;border-radius:999px;flex:0 0 auto;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:20px;color:#A1A1AA;background:#1D1E22}
+.h8-rk.top{background:#FFE000;color:#101114}
+.h8-rk.me{background:#101114;color:#FFE000}
+.h8-lb-n{flex:1;min-width:0;display:flex;flex-direction:column}
+.h8-lb-n b{font-size:15px;font-weight:800}
+.h8-lb-n span{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#A1A1AA}
+.h8-lb-n img{width:16px;height:16px;object-fit:contain}
+.h8-lb-v{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:28px;color:#FFE000;font-variant-numeric:tabular-nums}
+.h8-lb-v small{margin-left:3px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#D4D4D8}
+.h8-lb-me{margin-top:8px;padding:0 16px;border-radius:18px;background:#FFE000;color:#101114;text-decoration:none}
+.h8-lb-me .h8-lb-n span{color:#3F3F46}
+.h8-lb-me .h8-lb-v,.h8-lb-me .h8-lb-v small{color:#101114}
+.h8-pod{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:20px;background:#FFE000}
+.h8-pod-ic{width:44px;height:44px;border-radius:999px;background:#101114;color:#FFE000;display:grid;place-items:center;flex:0 0 auto}
+.h8-pod-ic{overflow:hidden;box-shadow:0 0 0 2px #101114}
+.h8-pod-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.h8-pod-ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h8-pod > div > b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900}
+.h8-pod > div > span{display:block;margin-top:2px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#3F3F46}
+.h8-wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.h8-wl-r{display:flex;align-items:center;gap:10px;min-height:44px;box-shadow:inset 0 -1px 0 rgba(16,17,20,.07);font-family:"Noto Sans SC",sans-serif;font-size:15px}
+.h8-wl-r b{flex:1;min-width:0;font-weight:800}
+.h8-wl-n{width:24px;flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px;color:#71717A}
+.h8-wait{flex:0 0 auto;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;background:#FFF5B8;color:#101114;font-size:14px;font-weight:800}
+.bl-app .h8-note{margin:4px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#52525B}
+@media (max-width:1100px){
+.h8-week{margin:-60px 24px 0;grid-template-columns:minmax(0,1fr);gap:28px}
+.h8-sec{padding:72px 24px 0}
+.h8-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+.h8-week{margin:-32px 12px 0;padding:24px 18px;border-radius:24px;gap:20px}
+.bl-app .h8-wk-t{font-size:28px;line-height:36px;margin-top:20px}
+.h8-wk-p{font-size:15px;line-height:24px}
+.h8-cd{margin-top:18px;padding:14px 16px;border-radius:16px}
+.h8-cd-v b{font-size:38px;line-height:40px}
+.h8-cd-v small{font-size:14px;margin-right:6px}
+.h8-q{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;row-gap:10px;min-height:84px;padding:14px 16px;border-radius:18px}
+.h8-q .h8-st{grid-column:2;justify-self:start}
+.h8-q-no{width:34px;height:34px;font-size:19px;border-radius:999px}
+.h8-q-m{font-size:15px;gap:6px}
+.h8-q-m img{width:20px;height:20px}
+.h8-q-w{display:none}
+.h8-st{height:28px;padding:0 10px}
+.h8-cta .y-pill{flex:1;height:52px;padding:0 16px;font-size:16px;justify-content:center}
+.h8-sec{padding:56px 16px 0}
+.h8-hd{margin-bottom:20px;gap:4px}
+.h8-kick{font-size:18px;line-height:20px}
+.h8-h2{font-size:26px;line-height:34px}
+.h8-pz{grid-template-columns:minmax(0,1fr);gap:16px}
+.h8-pz-c{padding:20px;border-radius:24px;gap:14px}
+.h8-pz-big{min-height:0}
+.h8-pz-big b{font-size:72px;line-height:62px}
+.h8-pz-big b.sm{font-size:32px;line-height:38px}
+.h8-pz-big span{font-size:16px;line-height:22px}
+.h8-steps{grid-template-columns:minmax(0,1fr);gap:12px}
+.h8-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:18px;border-radius:20px}
+.h8-n{grid-row:span 2;margin:0}
+.h8-steps b{font-size:17px;line-height:26px}
+.h8-steps p{font-size:14px;line-height:22px}
+.h8-lb,.h8-win{padding:18px;border-radius:24px}
+.h8-card-h b{font-size:18px;line-height:26px}
+.h8-wl{grid-template-columns:minmax(0,1fr)}
+.h8-pod{padding:14px;border-radius:16px}
+}
+
+/* ===== 奖品学长：阿柒拿 TNG 红包、阿碌举 iPhone ===== */
+.h8-pz-c{position:relative}
+.h8-pz-c.w,.h8-pz-c.k{padding-right:28px}
+.h8-pz-c .h8-pz-top,.h8-pz-c .h8-pz-big{padding-right:214px}
+.h8-pz-c .h8-pz-big{min-height:142px}
+.h8-pz-ip{position:absolute;right:28px;top:64px;width:190px;height:190px;border-radius:999px;background:#FFE000;box-shadow:0 0 0 4px #101114;pointer-events:none;user-select:none;transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.h8-pz-c.k .h8-pz-ip{box-shadow:0 0 0 4px #101114}
+.h8-pz-ip img{position:absolute;left:0;bottom:0;width:100%;height:130%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#000,#000) top/100% 61.6% no-repeat,radial-gradient(circle closest-side at 50% 61.54%,#000 98%,transparent 100%);mask:linear-gradient(#000,#000) top/100% 61.6% no-repeat,radial-gradient(circle closest-side at 50% 61.54%,#000 98%,transparent 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.h8-pz-c:hover .h8-pz-ip{transform:translateY(-4px)}
+.h8-pz-big b.sm{font-size:34px;line-height:40px}
+.h8-win-h{position:relative}
+.h8-win-ip{position:absolute;right:-6px;bottom:-12px;height:96px;width:auto;pointer-events:none}
+@media (max-width:1100px){
+.h8-pz-c .h8-pz-top,.h8-pz-c .h8-pz-big{padding-right:180px}
+.h8-pz-c .h8-pz-big{min-height:108px}
+.h8-pz-ip{width:156px;height:156px;top:64px}
+.h8-pz-big b.sm{font-size:32px;line-height:38px}
+}
+@media (max-width:767px){
+.h8-pz-c.w,.h8-pz-c.k{padding-right:20px}
+.h8-pz-c .h8-pz-top,.h8-pz-c .h8-pz-big{padding-right:128px}
+.h8-pz-c .h8-pz-big{min-height:70px}
+.h8-pz-ip{top:52px;right:20px;width:112px;height:112px;box-shadow:0 0 0 3px #101114}
+.h8-pz-c.k .h8-pz-ip{box-shadow:0 0 0 3px #101114}
+.h8-pz-big b.sm{font-size:28px;line-height:34px;max-width:200px}
+.h8-pz-c .h8-pz-ul{margin-top:0}
+
+
+}
+
+/* ===== 连胜榜样式（来自连胜榜页） ===== */
+.lb-arena{position:relative;display:flex;flex-direction:column;padding:28px 28px 24px;border-radius:32px;background:#101114;color:#F5F5F5;overflow:clip}
+.lb-ghost{position:absolute;left:50%;top:96px;transform:translateX(-50%);white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:112px;line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.lb-a-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lb-a-ttl{display:flex;align-items:center;gap:12px}
+.lb-logo{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:52px;letter-spacing:.01em;color:#FFE000}
+.lb-a-sub{position:relative;margin:30px 0 96px;text-align:center}
+.lb-glow{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:30px;line-height:38px;font-weight:900;color:#FFE000;text-shadow:0 0 2px rgba(255,224,0,.9),0 0 18px rgba(255,224,0,.55),0 0 42px rgba(255,224,0,.25)}
+.bl-app .lb-upd{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA}
+.lb-podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;padding:0 8px}
+.bl-app .lb-arena .lb-pod{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;min-height:300px;padding:70px 16px 22px;border-radius:24px;text-align:center;border:0;box-shadow:0 10px 0 rgba(0,0,0,.35);animation:podUp .7s cubic-bezier(.22,1,.36,1) both}
+.bl-app .lb-arena .lb-pod.p1{min-height:356px;background:#FFE000;color:#101114;animation-delay:.08s}
+.bl-app .lb-arena .lb-pod.p2{background:#FFFFFF;color:#101114;animation-delay:.2s}
+.bl-app .lb-arena .lb-pod.p3{background:#E31B23;color:#FFFFFF;animation-delay:.32s}
+@keyframes podUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+.lb-pod-ghost{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);overflow:hidden;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:132px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(16,17,20,.1);pointer-events:none;user-select:none}
+.lb-pod.p3 .lb-pod-ghost{-webkit-text-stroke-color:rgba(255,255,255,.2)}
+.bl-app .lb-arena .lb-pod-ghost{inset:0;top:0;transform:none;display:grid;place-items:center end;padding-right:14px;border-radius:inherit;font-size:300px;line-height:.82;-webkit-text-stroke-width:3px}
+.bl-app .lb-arena .lb-pod.p1 .lb-pod-ghost{font-size:380px}
+.lb-pod-av{position:absolute;left:50%;top:-46px;width:92px;height:92px;transform:translateX(-50%)}
+.lb-pod.p1 .lb-pod-av{top:-56px;width:104px;height:104px}
+.lb-pod .lb-sq{width:100%;height:100%;border-radius:22px;border:4px solid #101114;font-size:36px;box-shadow:0 6px 0 rgba(16,17,20,.35)}
+.lb-pod.p1 .lb-sq{font-size:40px}
+.lb-club{position:absolute;left:50%;bottom:-14px;width:32px;height:32px;padding:3px;transform:translateX(-50%);border-radius:50%;border:2px solid #101114;background:#FFFFFF;object-fit:contain}
+.lb-crown{position:absolute;left:50%;top:-30px;width:48px;height:32px;transform:translateX(-50%);fill:#FFE000;stroke:#101114;stroke-width:3;stroke-linejoin:round}
+.lb-pod-name{position:relative;max-width:100%;padding:6px 16px;border-radius:10px;background:#101114;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900}
+.lb-pod-meta{position:relative;display:flex;align-items:center;gap:8px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700}
+.lb-pod-lv{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:2px solid currentColor;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:14px;font-weight:800}
+.lb-pod-lab{position:relative;margin-top:6px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;font-weight:700}
+.lb-pod-val{position:relative;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:52px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-pod.p1 .lb-pod-val{font-size:68px;line-height:62px}
+.lb-podium{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr) minmax(0,1fr)}
+.bl-app .lb-arena .lb-pod{min-height:286px;gap:10px}
+.bl-app .lb-arena .lb-pod.p1{min-height:380px;box-shadow:0 12px 0 rgba(0,0,0,.35),0 0 0 4px #101114,0 0 0 7px rgba(255,224,0,.35)}
+.bl-app .lb-arena .lb-pod.p2,.bl-app .lb-arena .lb-pod.p3{background:#2E2F35;color:#FFFFFF}
+.lb-pod.p2 .lb-pod-ghost,.lb-pod.p3 .lb-pod-ghost{-webkit-text-stroke-color:rgba(255,255,255,.12)}
+.lb-pod.p2 .lb-pod-name,.lb-pod.p3 .lb-pod-name{background:rgba(255,255,255,.12)}
+.lb-pod-name{font-size:16px;line-height:22px}
+.lb-pod.p1 .lb-pod-name{font-size:20px;line-height:28px;padding:6px 18px}
+.lb-pod-score{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.lb-pod-val{font-size:46px;line-height:46px}
+.lb-pod.p1 .lb-pod-val{font-size:84px;line-height:76px}
+.lb-pod-lab{margin-top:0;font-size:14px;line-height:18px;opacity:.8}
+.lb-pod-meta{width:100%;justify-content:center;margin-top:6px;padding-top:12px;border-top:2px solid rgba(16,17,20,.14);font-weight:600}
+.lb-pod.p2 .lb-pod-meta,.lb-pod.p3 .lb-pod-meta{border-top-color:rgba(255,255,255,.16)}
+.bl-app .lb-arena .lb-pod{min-height:252px}
+.bl-app .lb-arena .lb-pod.p1{min-height:318px}
+.lb-podium{margin-bottom:28px}
+.bl-app .lb-arena .lb-list{display:flex;flex-direction:column;gap:10px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.bl-app .lb-arena .lb-row{position:relative;display:grid;border:0;grid-template-columns:52px 56px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:80px;padding:10px 22px 10px 14px;border-radius:18px;background:#1D1E22;overflow:hidden}
+.lb-gap{display:grid;place-items:center;height:28px;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:900;letter-spacing:.2em;color:#75777F}
+.bl-app .lb-arena .lb-row.me{margin-bottom:0;border:2px solid #FFE000;background:#26272D}
+.lb-you{position:absolute;right:150px;top:50%;transform:translateY(-50%);font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:96px;line-height:1;color:rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.lb-hex{position:relative;display:grid;place-items:center;width:52px;height:58px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#3A3B42}
+.lb-hex::before{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#26272C}
+.lb-hex b{position:relative;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:26px;line-height:1;font-weight:900;color:#FFFFFF}
+.lb-row.me .lb-hex,.lb-row.me .lb-hex::before{background:#FFE000}
+.lb-row.me .lb-hex b{color:#101114;font-size:22px}
+.lb-row .lb-sq{width:56px;height:56px;border-radius:14px;border:2px solid #3A3B42;font-size:22px}
+.lb-row.me .lb-sq{border-color:#FFE000}
+.lb-who{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.lb-nm{display:flex;align-items:center;gap:8px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#FFFFFF}
+.lb-sub{display:flex;align-items:center;gap:6px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA;white-space:nowrap}
+.lb-tl{width:20px;height:20px;flex:0 0 auto;object-fit:contain}
+.lb-score{position:relative;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.lb-score small{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;color:#A1A1AA}
+.lb-score b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:30px;line-height:34px;font-weight:900;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb-row.me .lb-score b{color:#FFE000}
+.bl-app .lb-rule{margin:14px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#75777F}
+@media (prefers-reduced-motion:reduce){
+.lb-pod{animation:none}
+}
+@media (max-width:767px){
+.lb-arena{padding:20px 12px 16px;border-radius:24px}
+.lb-logo{font-size:34px;line-height:34px}
+.lb-ghost{top:120px;font-size:64px}
+.lb-a-sub{margin:20px 0 60px}
+.lb-glow{font-size:22px;line-height:30px}
+.lb-podium{gap:8px;padding:0}
+.bl-app .lb-arena .lb-pod{min-height:214px;padding:46px 6px 14px;border-radius:16px;gap:6px}
+.bl-app .lb-arena .lb-pod.p1{min-height:244px}
+.lb-pod-av{top:-32px;width:64px;height:64px}
+.lb-pod.p1 .lb-pod-av{top:-38px;width:72px;height:72px}
+.lb-pod .lb-sq{border-width:3px;border-radius:14px;font-size:24px}
+.lb-pod.p1 .lb-sq{font-size:28px}
+.lb-club{width:24px;height:24px;bottom:-10px;padding:2px}
+.lb-crown{top:-22px;width:36px;height:24px}
+.lb-pod-name{padding:4px 8px;font-size:14px;line-height:20px}
+.lb-pod-meta > span:last-child{display:none}
+.bl-app .lb-arena .lb-pod-ghost{font-size:200px;-webkit-text-stroke-width:2px}
+.bl-app .lb-arena .lb-pod.p1 .lb-pod-ghost{font-size:240px}
+.lb-pod-val{font-size:30px;line-height:30px}
+.lb-pod.p1 .lb-pod-val{font-size:42px;line-height:40px}
+.lb-podium{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr)}
+.bl-app .lb-arena .lb-pod{min-height:214px}
+.bl-app .lb-arena .lb-pod.p1{min-height:256px}
+.lb-pod-name,.lb-pod.p1 .lb-pod-name{font-size:14px;line-height:20px;padding:4px 8px}
+.lb-pod-meta{margin-top:2px;padding-top:8px}
+.bl-app .lb-arena .lb-pod{min-height:190px}
+.bl-app .lb-arena .lb-pod.p1{min-height:224px}
+.bl-app .lb-arena .lb-row{grid-template-columns:42px 44px minmax(0,1fr) auto;gap:10px;min-height:68px;padding:8px 14px 8px 8px}
+.lb-hex{width:42px;height:48px}
+.lb-hex b{font-size:20px}
+.lb-row.me .lb-hex b{font-size:17px}
+.lb-row .lb-sq{width:44px;height:44px;border-radius:12px;font-size:18px}
+.lb-nm{font-size:15px;line-height:22px}
+.lb-sub{display:block;overflow:hidden;text-overflow:ellipsis}
+.lb-sub .lb-tl{display:inline-block;width:18px;height:18px;margin-right:4px;vertical-align:-4px}
+.lb-score b{font-size:24px;line-height:28px}
+.lb-you{right:84px;font-size:60px}
+}
+@media (prefers-reduced-motion:no-preference){
+.bl-app .lb-arena{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.05s backwards}
+.lb-ghost{animation:ldFade 1.4s cubic-bezier(.22,1,.36,1) 0.2s backwards}
+.lb-a-top{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.15s backwards}
+.lb-a-sub{animation:ldUp 0.7s cubic-bezier(.22,1,.36,1) 0.22s backwards}
+.bl-app .lb-arena .lb-list{animation:ldUp 0.8s cubic-bezier(.22,1,.36,1) 0.62s backwards}
+.bl-app .lb-arena .lb-podium .lb-pod.p1{animation-delay:.36s}
+.bl-app .lb-arena .lb-podium .lb-pod.p2{animation-delay:.46s}
+.bl-app .lb-arena .lb-podium .lb-pod.p3{animation-delay:.56s}
+}
+.border-glow-card{--edge-proximity:0;--cursor-angle:45deg;--edge-sensitivity:25;--color-sensitivity:calc(var(--edge-sensitivity) + 20);--glow-padding:40px;--cone-spread:25;--fill-opacity:.5;isolation:isolate}
+.bl-app .lb-arena .lb-pod.p1.border-glow-card{--card-bg:#FFE000;--gradient-one:radial-gradient(at 80% 55%,#FFFFFF 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#E31B23 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#FF8A00 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#FFFFFF 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#E31B23 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#FF8A00 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#E31B23 0px,transparent 50%);--gradient-base:linear-gradient(#FFFFFF 0 100%);--glow-color:hsl(52deg 100% 62% / 100%);--glow-color-60:hsl(52deg 100% 62% / 96%);--glow-color-50:hsl(52deg 100% 62% / 80%);--glow-color-40:hsl(52deg 100% 62% / 64%);--glow-color-30:hsl(52deg 100% 62% / 48%);--glow-color-20:hsl(52deg 100% 62% / 32%);--glow-color-10:hsl(52deg 100% 62% / 16%);}
+.bl-app .lb-arena .lb-pod.p2.border-glow-card{--card-bg:#2E2F35;--gradient-one:radial-gradient(at 80% 55%,#FFE000 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#E31B23 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#FFFFFF 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#FFE000 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#E31B23 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#FFFFFF 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#E31B23 0px,transparent 50%);--gradient-base:linear-gradient(#FFE000 0 100%);--glow-color:hsl(52deg 100% 62% / 100%);--glow-color-60:hsl(52deg 100% 62% / 75%);--glow-color-50:hsl(52deg 100% 62% / 62.5%);--glow-color-40:hsl(52deg 100% 62% / 50%);--glow-color-30:hsl(52deg 100% 62% / 37.5%);--glow-color-20:hsl(52deg 100% 62% / 25%);--glow-color-10:hsl(52deg 100% 62% / 12.5%);}
+.bl-app .lb-arena .lb-pod.p3.border-glow-card{--card-bg:#2E2F35;--gradient-one:radial-gradient(at 80% 55%,#FFE000 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#E31B23 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#FFFFFF 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#FFE000 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#E31B23 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#FFFFFF 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#E31B23 0px,transparent 50%);--gradient-base:linear-gradient(#FFE000 0 100%);--glow-color:hsl(52deg 100% 62% / 100%);--glow-color-60:hsl(52deg 100% 62% / 75%);--glow-color-50:hsl(52deg 100% 62% / 62.5%);--glow-color-40:hsl(52deg 100% 62% / 50%);--glow-color-30:hsl(52deg 100% 62% / 37.5%);--glow-color-20:hsl(52deg 100% 62% / 25%);--glow-color-10:hsl(52deg 100% 62% / 12.5%);}
+.border-glow-card::before,.border-glow-card::after,.border-glow-card > .edge-light{content:"";position:absolute;inset:0;border-radius:inherit;transition:opacity .25s ease-out;z-index:-1;pointer-events:none}
+.border-glow-card:not(:hover):not(.sweep-active)::before,.border-glow-card:not(:hover):not(.sweep-active)::after,.border-glow-card:not(:hover):not(.sweep-active) > .edge-light{opacity:0;transition:opacity .75s ease-in-out}
+.border-glow-card::before{border:2px solid transparent;background:linear-gradient(var(--card-bg) 0 100%) padding-box,linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,var(--gradient-one) border-box,var(--gradient-two) border-box,var(--gradient-three) border-box,var(--gradient-four) border-box,var(--gradient-five) border-box,var(--gradient-six) border-box,var(--gradient-seven) border-box,var(--gradient-base) border-box;opacity:calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%));mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%))}
+.border-glow-card::after{border:1px solid transparent;background:var(--gradient-one) padding-box,var(--gradient-two) padding-box,var(--gradient-three) padding-box,var(--gradient-four) padding-box,var(--gradient-five) padding-box,var(--gradient-six) padding-box,var(--gradient-seven) padding-box,var(--gradient-base) padding-box;mask-image:linear-gradient(to bottom,black,black),radial-gradient(ellipse at 50% 50%,black 40%,transparent 65%),radial-gradient(ellipse at 66% 66%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 66% 33%,black 5%,transparent 40%),radial-gradient(ellipse at 33% 66%,black 5%,transparent 40%),conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%);mask-composite:subtract,add,add,add,add,add;opacity:calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));mix-blend-mode:soft-light}
+.border-glow-card > .edge-light{inset:calc(var(--glow-padding) * -1);z-index:1;-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);mask-image:conic-gradient(from var(--cursor-angle) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);opacity:calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));mix-blend-mode:plus-lighter}
+.border-glow-card > .edge-light::before{content:"";position:absolute;inset:var(--glow-padding);border-radius:inherit;box-shadow:inset 0 0 0 1px var(--glow-color),inset 0 0 1px 0 var(--glow-color-60),inset 0 0 3px 0 var(--glow-color-50),inset 0 0 6px 0 var(--glow-color-40),inset 0 0 15px 0 var(--glow-color-30),inset 0 0 25px 2px var(--glow-color-20),inset 0 0 50px 2px var(--glow-color-10),0 0 1px 0 var(--glow-color-60),0 0 3px 0 var(--glow-color-50),0 0 6px 0 var(--glow-color-40),0 0 15px 0 var(--glow-color-30),0 0 25px 2px var(--glow-color-20),0 0 50px 2px var(--glow-color-10)}
+.border-glow-card--light::after{mix-blend-mode:normal}
+.border-glow-card > :not(.edge-light){z-index:2}
+@media (max-width:767px){
+.lb-ghost{display:none}
+.lb-a-top{order:1;gap:12px}
+.lb-a-sub{order:3;margin:22px 0 58px}
+.lb-podium{order:4}
+.bl-app .lb-arena .lb-list{order:5}
+.lb-rule{order:6}
+.bl-app .lb-arena .lb-row.me{position:sticky;bottom:80px;z-index:6;box-shadow:0 -6px 18px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5)}
+}
+@media (max-width:767px){
+.lb-a-top{flex-wrap:nowrap}
+}
+@media (max-width:767px){
+.bl-app .lb-arena .lb-score small{display:none}
+.bl-app .lb-arena .lb-row{min-height:60px}
+}
+.lb-8link{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;color:#FFE000;text-decoration:none}
+.lb-8link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lb-score b .lb-u{margin-left:3px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:15px;font-weight:800}
+.lb-pod-meta .lb-pod-lv{font-family:"Noto Sans SC",sans-serif;font-style:normal;font-weight:800}
+.lb-pod-val small{margin-left:4px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:16px;font-weight:800}
+.lb-tie{display:inline-flex;align-items:center;flex:0 0 auto;height:22px;padding:0 8px;border-radius:999px;background:#2E2F35;color:#D4D4D8;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+@media (max-width:767px){
+.lb-8link{display:none}
+}
+/* ===== 首页连胜榜：沿用连胜榜页的领奖台 + 六角名次行 ===== */
+.h8-two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.h8-lb.lb-arena{gap:0;padding:28px 24px 24px;border-radius:28px;box-shadow:0 8px 0 rgba(140,70,0,.25)}
+.h8-lbx .lb-logo{display:block;font-size:48px;line-height:46px}
+.h8-lbx .lb-ghost{font-size:96px;top:92px}
+.bl-app .h8-lbx .lb-a-sub{margin:22px 0 92px}
+.bl-app .h8-lbx .lb-pod{animation:none}
+html[data-rvon] .h8-lbx[data-rv-in] .lb-pod{animation:podUp .7s cubic-bezier(.22,1,.36,1) backwards}
+html[data-rvon] .h8-lbx[data-rv-in] .lb-pod.p1{animation-delay:.2s}
+html[data-rvon] .h8-lbx[data-rv-in] .lb-pod.p2{animation-delay:.3s}
+html[data-rvon] .h8-lbx[data-rv-in] .lb-pod.p3{animation-delay:.4s}
+.bl-app .h8-lbx .lb-podium{margin-bottom:22px}
+.bl-app .h8-lbx .lb-row.me{position:relative;bottom:auto;box-shadow:none}
+.bl-app .h8-lbx a.lb-row.h8-lbx-in{grid-template-columns:52px minmax(0,1fr) auto;text-decoration:none;color:inherit}
+.bl-app .h8-lbx .lb-a-sub{margin:18px 0 26px}
+.h8-lbx .lb-ghost{top:78px}
+.h8-lbx .lb-list{flex:1}
+.bl-app .h8-lbx .lb-list > .lb-gap,.bl-app .h8-lbx .lb-list > .h8-lbx-in{margin-top:auto}
+.h8-lbx .lb-row.top .lb-hex{background:#FFE000}
+.h8-lbx .lb-row.top .lb-hex b{color:#FFE000}
+.bl-app .h8-lbx .lb-pod-meta{flex-wrap:wrap;row-gap:6px}
+.h8-lbx .lb-pod-lv{white-space:nowrap}
+.h8-lbx .lb-8link{white-space:nowrap}
+.h8-lbx-go{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;background:#FFE000;color:#101114}
+.h8-lbx-go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1100px){
+.h8-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+.h8-lb.lb-arena{padding:20px 12px 16px;border-radius:24px}
+.h8-lbx .lb-logo{font-size:34px;line-height:34px}
+.bl-app .h8-lbx .lb-8link{display:inline-flex}
+.bl-app .h8-lbx .lb-a-sub{margin:14px 0 20px}
+.bl-app .h8-lbx a.lb-row.h8-lbx-in{grid-template-columns:42px minmax(0,1fr) auto}
+}
+
+/* ===== 完成标记（首页） ===== */
+.bl-app .ck.h8-q-ck{--ck:40px;font-size:20px}
+.h8-cks{gap:6px}
+.h8-8cks{justify-content:space-between;gap:4px}
+@media (max-width:767px){.bl-app .ck.h8-q-ck{--ck:34px;font-size:18px}}
+/* [common-ui] */
+/* ===== 统一完成标记：黄色圆圈 + 黑色勾 ===== */
+.ck{--ck:28px;position:relative;display:inline-grid;place-items:center;flex:0 0 auto;width:var(--ck);height:var(--ck);box-sizing:border-box;border-radius:999px;border:2px dashed rgba(16,17,20,.3);background:transparent;color:rgba(16,17,20,.5);font-family:"Barlow Condensed",sans-serif;font-style:normal;font-weight:900;font-size:15px;line-height:1;transition:background .25s,border-color .25s}
+.ck > b{font:inherit;color:inherit}
+.bl-app .ck b span{font:inherit;color:inherit;margin:0;padding:0;text-align:center}
+/* 页脚：Telegram 按钮，悬停只上浮不倾斜 */
+.y-soc-b.tg{background:#229ED9}
+.y-foot .y-soc-b:hover{transform:translateY(-3px)}
+.y-foot .y-soc-t{min-width:0}
+.y-foot .y-soc-t b,.y-foot .y-soc-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:767px){.y-foot .y-soc-btns{gap:6px}.y-foot .y-soc-b{width:40px;height:40px;border-radius:12px}.y-foot .y-soc-b svg{width:21px;height:21px}}
+.ck > .ck-ic{display:none;width:58%;height:58%;stroke:#101114;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ck.on{border:2px solid #101114;background:#FFE000;color:#101114}
+.ck.on > .ck-ic{display:block}
+.ck.on > b{display:none}
+.ck.goal{border:2px solid #101114;color:#101114}
+.ck.dk{border-color:rgba(255,255,255,.3);color:#8B8C93}
+.ck.dk.on{border-color:#FFE000;color:#101114}
+.ck.dk.goal{border-color:#FFE000;color:#FFE000}
+.ck.sm{--ck:24px}
+.ck.md{--ck:34px;font-size:17px}
+.ck.lg{--ck:46px;font-size:22px}
+.ck.lg.on,.ck.md.on{border-width:3px}
+.ck-row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+
+/* ===== 通知弹窗 ===== */
+.bl-app button.np-bell{border:0;cursor:pointer;font:inherit}
+.np-scrim{position:fixed;inset:0;z-index:300;background:transparent}
+.np-pop{position:fixed;z-index:310;width:420px;max-height:min(680px,calc(100vh - 100px));display:flex;flex-direction:column;border-radius:24px;background:#FFFFFF;color:#101114;box-shadow:0 0 0 3px #101114,0 20px 44px rgba(16,17,20,.3);overflow:hidden;font-family:"Noto Sans SC",sans-serif;animation:npIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes npIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes npUp{from{transform:translateY(100%)}to{transform:none}}
+.np-grab{display:none}
+.np-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:18px 18px 12px}
+.np-hd-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.bl-app .np-t{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:22px;line-height:28px;font-weight:900;color:#101114}
+.np-sub{font-size:14px;line-height:20px;color:#52525B}
+.bl-app .np-all{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.bl-app .np-all.off{background:#F4F4F5;color:#71717A;cursor:default}
+.bl-app .np-x{width:36px;height:36px;border:0;border-radius:999px;background:#F4F4F5;color:#101114;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.bl-app .np-x:hover{background:#E4E4E7}
+.np-all svg,.np-x svg,.np-wk-cta svg,.np-cta svg,.np-set-h svg,.np-ic svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.np-all svg{width:18px;height:18px;stroke-width:2.4}
+.np-x svg{width:18px;height:18px;stroke-width:2.6}
+.np-seg{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:2px 18px 14px}
+.np-seg::-webkit-scrollbar{display:none}
+.bl-app .np-seg button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:999px;background:#F4F4F5;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;cursor:pointer}
+.bl-app .np-seg button.on{background:#101114;color:#FFE000}
+.np-seg b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E31B23;color:#FFFFFF;font-size:14px;line-height:20px;text-align:center}
+.np-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 14px;box-shadow:inset 0 1px 0 rgba(16,17,20,.08)}
+.bl-app .np-wk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 8px 2px;padding:14px 16px;border-radius:18px;background:#101114;color:#F5F5F5;text-decoration:none}
+.np-wk-l{display:flex;align-items:center;gap:10px;min-width:0}
+.np-wk-k{font-size:15px;line-height:22px;font-weight:900;white-space:nowrap}
+.np-wk-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.np-wk-d{font-size:14px;line-height:20px;color:#A1A1AA}
+.np-wk-cta{display:inline-flex;align-items:center;gap:2px;font-size:14px;line-height:20px;font-weight:900;color:#FFE000;white-space:nowrap}
+.np-wk-cta svg{width:16px;height:16px;stroke-width:2.6}
+.bl-app .np-grp-h{margin:14px 10px 6px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:900;color:#52525B}
+.np-item{display:flex;gap:12px;padding:12px 10px;border-radius:16px;cursor:pointer;transition:background .2s}
+.np-item + .np-item{margin-top:2px}
+.np-item.unread{background:#FFFBE0}
+.np-item:hover{background:#FFF6B8}
+.np-ic{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;flex:0 0 auto;background:#F4F4F5;color:#101114}
+.np-ic svg{width:20px;height:20px;stroke-width:2}
+.np-ic.y{background:#FFE000}
+.np-ic.k{background:#101114;color:#FFE000}
+.np-ic.r{background:#E31B23;color:#FFFFFF}
+.np-ic.ip{display:block;overflow:hidden}
+.np-ic.ip img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%}
+.np-ic.ph{background:#F4F4F5}
+.np-ic.ph img{object-fit:contain;object-position:50% 50%;padding:5px;box-sizing:border-box}
+.np-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.np-it{display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:22px}
+.np-it b{font-weight:900}
+.np-dot{width:8px;height:8px;margin-top:7px;border-radius:999px;background:#E31B23;flex:0 0 auto}
+.bl-app .np-p{margin:0;font-size:14px;line-height:21px;color:#3F3F46}
+.np-meta{font-size:14px;line-height:20px;color:#71717A}
+.bl-app .np-cta{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #101114;color:#101114;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.bl-app .np-cta.y{background:#FFE000;box-shadow:none}
+.np-cta svg{width:16px;height:16px;stroke-width:2.6}
+.np-empty{margin:14px 8px 0;padding:28px 16px;border-radius:18px;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.np-empty b{font-size:16px;font-weight:900}
+.bl-app .np-empty p{margin:0;font-size:14px;color:#52525B}
+.np-set{margin:12px 8px 0;border-radius:16px;background:#F4F4F5}
+.bl-app .np-set-h{width:100%;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:0;background:transparent;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:800;cursor:pointer}
+.np-set-h > span{flex:1;text-align:left}
+.np-set-h svg{width:20px;height:20px;stroke-width:2}
+.np-set-h .np-chev{transition:transform .2s}
+.np-set-h[aria-expanded="true"] .np-chev{transform:scaleY(-1)}
+.np-set-b{padding:0 14px 10px}
+.np-sw{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;box-shadow:inset 0 -1px 0 rgba(16,17,20,.08)}
+.np-sw > span{flex:1;min-width:0;display:flex;flex-direction:column}
+.np-sw b{font-size:15px;font-weight:800}
+.np-sw small{font-size:14px;line-height:20px;color:#52525B}
+.np-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.np-sw i{position:relative;width:48px;height:28px;border-radius:999px;background:#D4D4D8;flex:0 0 auto;transition:background .2s}
+.np-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.np-sw input:checked + i{background:#101114}
+.np-sw input:checked + i::after{transform:translateX(20px);background:#FFE000}
+.np-sw input:focus-visible + i{outline:3px solid #101114;outline-offset:2px}
+.bl-app .np-set-n{margin:10px 0 4px;font-size:14px;line-height:21px;color:#52525B}
+@media (prefers-reduced-motion:reduce){.np-pop{animation:none}}
+@media (max-width:767px){
+.np-scrim{background:rgba(16,17,20,.5)}
+.np-pop{top:auto !important;right:0 !important;left:0;bottom:0;width:auto;max-height:86vh;border-radius:24px 24px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.3);animation:npUp .3s cubic-bezier(.22,1,.36,1)}
+.np-grab{display:block;width:44px;height:5px;margin:10px auto 0;border-radius:999px;background:#D4D4D8;flex:0 0 auto}
+.np-hd{padding:10px 16px 12px}
+.np-seg{padding:2px 16px 14px}
+.np-body{padding:0 8px calc(16px + env(safe-area-inset-bottom))}
+.bl-app .np-wk{flex-direction:column;align-items:stretch;gap:8px}
+.np-wk-r{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+/* ===== 球迷资料卡 ===== */
+.bl-app [data-up]{cursor:pointer}
+.bl-app [data-up]:focus-visible{outline:3px solid #FFE000;outline-offset:2px}
+.up-scrim{position:fixed;inset:0;z-index:600;background:rgba(16,17,20,.6)}
+.up-pop{position:fixed;z-index:610;top:50%;left:50%;transform:translate(-50%,-50%);width:540px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:28px;background:#FFFFFF;color:#101114;box-shadow:0 0 0 3px #101114,0 10px 0 3px #101114,0 30px 60px rgba(0,0,0,.45);overflow:hidden;font-family:"Noto Sans SC",sans-serif;animation:upIn .26s cubic-bezier(.22,1,.36,1)}
+@keyframes upIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes upUp{from{transform:translateY(100%)}to{transform:none}}
+.up-grab{display:none}
+.up-hd{position:relative;flex:0 0 auto;padding:24px 24px 20px;background:#FFE000;color:#101114;overflow:hidden}
+.up-wm{position:absolute;right:-28px;top:-24px;width:190px;height:190px;object-fit:contain;opacity:.16;pointer-events:none}
+.bl-app .up-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border:0;border-radius:999px;background:#101114;color:#FFE000;display:grid;place-items:center;cursor:pointer}
+.up-x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round}
+.up-me-row{position:relative;display:flex;align-items:center;gap:18px;padding-right:44px}
+.up-avw{position:relative;flex:0 0 auto;padding-bottom:10px}
+.up-av{width:80px;height:80px;border-radius:22px;display:grid;place-items:center;font-size:36px;font-weight:900;color:#FFFFFF;box-shadow:0 0 0 3px #101114,0 5px 0 3px #101114}
+.up-av.c1{background:#5B3E6E}.up-av.c2{background:#6E3B36}.up-av.c3{background:#2E5254}.up-av.c4{background:#6A5230}.up-av.c5{background:#384E6E}.up-av.c6{background:#5A2F45}
+.up-lv{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:999px;background:#101114;color:#FFE000;font-size:14px;line-height:24px;font-weight:900;white-space:nowrap}
+.up-id{position:relative;min-width:0;display:flex;flex-direction:column;gap:6px}
+.bl-app .up-nm{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:28px;line-height:34px;font-weight:900;color:#101114;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-club{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:700;color:#3F3F46}
+.up-club img{width:20px;height:20px;object-fit:contain}
+.up-tags{display:flex;flex-wrap:wrap;gap:6px}
+.up-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;color:#101114;font-size:14px;font-weight:800}
+.up-tag.k{background:#101114;color:#FFE000}
+.bl-app a.up-tag-a{gap:2px;text-decoration:none;transition:transform .15s}
+.bl-app a.up-tag-a:hover{transform:translateY(-1px);box-shadow:0 3px 0 rgba(16,17,20,.3)}
+.up-tag-a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.up-flash{animation:upFlash 1.8s ease-out}
+@keyframes upFlash{0%,40%{box-shadow:0 0 0 4px #FFE000,0 0 28px rgba(255,224,0,.8)}100%{box-shadow:0 0 0 0 rgba(255,224,0,0)}}
+.up-like-row{position:relative;display:flex;align-items:center;gap:12px;margin-top:18px}
+.bl-app .up-like{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(16,17,20,.25);transition:transform .15s,background .2s}
+.bl-app .up-like:active{transform:translateY(2px)}
+.up-like svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linejoin:round}
+.bl-app .up-like.on{background:#E31B23;color:#FFFFFF}
+.up-like.on svg{fill:currentColor;animation:upPop .35s cubic-bezier(.22,1.6,.36,1)}
+@keyframes upPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.bl-app .up-like[disabled]{background:rgba(16,17,20,.12);color:#3F3F46;box-shadow:none;cursor:default}
+.up-likes{display:inline-flex;align-items:baseline;gap:4px;font-size:14px;font-weight:700;color:#3F3F46}
+.up-likes b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:28px;line-height:28px;font-weight:900;color:#101114}
+.up-login{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:#101114;color:#F5F5F5;font-size:14px}
+.bl-app .up-login a{color:#FFE000;font-weight:900;text-decoration:none;white-space:nowrap}
+.up-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.up-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#101114;color:#F5F5F5;padding:20px 12px 14px}
+.up-st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+.up-st + .up-st{box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
+.bl-app .up-st b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:58px;line-height:56px;font-weight:900;color:#FFE000;text-shadow:0 0 20px rgba(255,224,0,.4)}
+.up-st b small{margin-left:3px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:18px;font-weight:900;color:#FFE000;text-shadow:none}
+.bl-app .up-st b span{font:inherit;color:inherit;margin:0;padding:0;text-shadow:inherit}
+.up-st > span{margin-top:4px;font-size:14px;line-height:20px;font-weight:700;color:#D4D4D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.up-8{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 4px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.up-8-k{font-size:14px;font-weight:900;white-space:nowrap;color:#F5F5F5}
+.up-8cks{gap:5px}
+.up-sec{padding:4px 24px 24px}
+.bl-app .up-h{display:flex;align-items:baseline;gap:8px;margin:20px 0 10px;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#101114}
+.up-h small{font-size:14px;font-weight:700;color:#71717A}
+.up-wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.up-wk-c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 12px;border-radius:18px;box-shadow:inset 0 0 0 2px #101114;text-align:center;min-width:0}
+.up-wk-k{font-size:14px;line-height:20px;font-weight:800;color:#52525B}
+.up-wk-m{display:flex;align-items:center;gap:10px}
+.up-wk-m img{width:34px;height:34px;object-fit:contain}
+.up-wk-m i{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:16px;font-weight:900;color:#A1A1AA}
+.up-wk-n{font-size:14px;line-height:20px;color:#52525B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.up-wk-a{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:4px;border-radius:12px;background:#FFE000;color:#101114;font-weight:900}
+.up-wk-a.t{font-size:18px}
+.up-wk-a.s{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:32px;letter-spacing:.02em}
+.up-wk-a.none{background:#F4F4F5;color:#71717A;font-size:15px;font-family:"Noto Sans SC",sans-serif;font-style:normal}
+.bl-app .up-note{margin:8px 0 0;font-size:14px;line-height:20px;color:#71717A}
+.up-hist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.up-hc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 8px;border-radius:14px;background:#F4F4F5}
+.up-hc:last-child{background:#FFFBE0;box-shadow:inset 0 0 0 2px #101114}
+.up-hc-r{font-size:14px;line-height:20px;font-weight:800;color:#52525B}
+.up-m{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;box-sizing:border-box}
+.up-m svg{width:16px;height:16px;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;display:none}
+.up-m.ok{background:#FFE000;border:2px solid #101114}
+.up-m.ok .i-ok{display:block;stroke:#101114}
+.up-m.bad{background:#E31B23;border:2px solid #E31B23}
+.up-m.bad .i-bad{display:block;stroke:#FFFFFF}
+.up-hc-s{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:20px;line-height:22px;font-weight:900;color:#101114}
+.bl-app .up-cta{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin-top:18px;border-radius:999px;background:#101114;color:#FFE000;font-size:15px;font-weight:900;text-decoration:none}
+.up-cta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.up-pop,.up-like.on svg{animation:none}}
+@media (max-width:767px){
+.up-pop{top:auto;left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;max-height:90vh;border-radius:24px 24px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.35);animation:upUp .3s cubic-bezier(.22,1,.36,1)}
+.up-grab{display:block;position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:999px;background:rgba(16,17,20,.35);z-index:3}
+.up-hd{padding:26px 16px 16px}
+.up-wm{width:150px;height:150px}
+.up-me-row{gap:14px}
+.up-av{width:64px;height:64px;font-size:28px;border-radius:18px}
+.bl-app .up-nm{font-size:22px;line-height:28px}
+.up-stats{padding:14px 4px 12px}
+.bl-app .up-st b{font-size:42px;line-height:42px}
+.up-st b small{font-size:15px}
+.up-8{flex-direction:column;align-items:stretch;gap:8px;padding:12px 10px 0}
+.up-8cks{justify-content:space-between}
+.up-sec{padding:2px 16px calc(20px + env(safe-area-inset-bottom))}
+.up-wk-c{padding:12px 8px 10px}
+.up-wk-m img{width:28px;height:28px}
+.up-wk-a.t{font-size:16px}
+.up-wk-a.s{font-size:28px}
+.up-hist{gap:4px}
+.up-m{width:26px;height:26px}
+}
+
+/* ===== 换页过场：黑色圆圈从中间展开 / 收开 ===== */
+.tr-ov{position:fixed;inset:0;z-index:2000;pointer-events:none;visibility:hidden;overflow:hidden}
+.tr-ov.on{visibility:visible;pointer-events:auto}
+.tr-c,.tr-h{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%)}
+.tr-c{background:#101114;box-shadow:0 0 0 14px #FFE000}
+.tr-h{display:none;background:transparent;box-shadow:0 0 0 14px #FFE000,0 0 0 200vmax #101114}
+/* 离开：黑色圆圈从中间撑满画面 */
+.tr-ov.cover .tr-c{animation:trGrow .5s cubic-bezier(.7,0,.25,1) forwards}
+/* 到达：黑幕中间开一个圆洞，越开越大露出新页面 */
+.tr-ov.reveal .tr-c{display:none}
+.tr-ov.reveal .tr-h{display:block;animation:trOpen .58s cubic-bezier(.65,0,.3,1) .08s forwards}
+@keyframes trGrow{from{width:0;height:0}to{width:170vmax;height:170vmax}}
+@keyframes trOpen{from{width:0;height:0}to{width:170vmax;height:170vmax}}
+@media (max-width:767px){
+.tr-c{box-shadow:0 0 0 10px #FFE000}
+.tr-h{box-shadow:0 0 0 10px #FFE000,0 0 0 200vmax #101114}
+}
+@media (prefers-reduced-motion:reduce){.tr-ov{display:none}}
+/* [/common-ui] */
 </style>
 </head>
 <body>
-<template id="dc-template" data-props='{"view":{"editor":"enum","options":["none","missions","quiz"],"default":"none"},"intro":{"editor":"enum","options":["auto","always","off"],"default":"auto"},"$preview":{"width":1440,"height":4600}}'>
-<div class="bl-app y" style="background:#FFE000;color:#101114">
+<template id="dc-template" data-props='{"view":{"editor":"enum","options":["none","missions","quiz"],"default":"none"},"intro":{"editor":"enum","options":["auto","always","off"],"default":"auto"},"auth":{"editor":"enum","options":["auto","in","out"],"default":"auto"},"np":{"editor":"enum","options":["closed","open"],"default":"closed"},"$preview":{"width":1440,"height":4600}}'>
+<div class="bl-app y {{ authCls }}" style="background:#FFE000;color:#101114">
 
 <sc-if value="{{ intro }}" hint-placeholder-val="{{ false }}">
 <div class="it" role="presentation">
@@ -1013,15 +1646,15 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <img class="bl-lock-epl" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
 </a>
 <nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
-<a class="on" href="{{ L.Main }}" aria-current="page">首页</a>
-<a class="x-ugc" href="{{ L.Community }}">球迷区</a>
-<a href="{{ L.Predictions }}">预测</a>
-<a href="{{ L.Leaderboard }}">排行榜</a>
-<a href="{{ L.Profile }}">我的</a>
+<a class="on" href="{{ L.Main }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
+<a href="{{ L.Predictions }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
+<a href="{{ L.Leaderboard }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>连胜榜</a>
+<a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>个人</a>
 </nav>
 <div class="bl-top-r">
-<button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ openNotice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
-<a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:700">阿凯</span></a>
+<button class="bl-icon-btn need-auth np-bell" aria-label="{{ npBellLabel }}" aria-haspopup="dialog" aria-expanded="{{ npExp }}" onClick="{{ npToggle }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{ npHasUnread }}" hint-placeholder-val="{{ true }}"><span class="bl-dot"></span></sc-if></button>
+<a class="bl-me need-auth" href="{{ L.Profile }}" aria-label="我的战绩"><span class="bl-av sm av5">{{ meIni }}</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:700">{{ meName }}</span></a>
+<a class="bl-login guest-only" href="{{ L.Login }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>登录 / 注册</a>
 </div>
 </div>
 </header>
@@ -1066,14 +1699,123 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="y-hero-in">
 <h1 class="y-ttl"><span class="y-ttl-s">英超同学会</span><span class="y-ttl-b"><span class="y-3d"><span class="y-l x" aria-hidden="true" style="--k:14;--ca:#E87500;--cb:#36040A"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:13;--ca:#FF8E00;--cb:#65090E"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:12;--ca:#FF9100;--cb:#6C0A0F"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:11;--ca:#FF9500;--cb:#730B10"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:10;--ca:#FF9800;--cb:#7A0C12"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:9;--ca:#FF9C00;--cb:#810D13"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:8;--ca:#FF9F00;--cb:#880E14"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:7;--ca:#FFA300;--cb:#8E0E15"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:6;--ca:#FFA600;--cb:#950F16"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:5;--ca:#FFAA00;--cb:#9C1017"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:4;--ca:#FFAD00;--cb:#A31119"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:3;--ca:#FFB100;--cb:#AA121A"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:2;--ca:#FFB400;--cb:#B1131B"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l x" aria-hidden="true" style="--k:1;--ca:#FFB800;--cb:#B8141C"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span><span class="y-l f"><span class="ch a" style="--i:0">開</span><span class="ch a" style="--i:1">波</span><span class="ch b" style="--i:2">啦</span><span class="ch b bang" style="--i:3">！</span></span></span></span></h1>
 <div class="y-cta">
-<button class="y-pill k" onClick="{{ openQuiz }}">{{ heroQuizLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
-<a class="x-ugc y-pill w" href="{{ L.Community }}">进入球迷区</a>
+<a class="y-pill k" href="{{ L.Predictions }}">答本周两题<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<a class="y-pill w" href="{{ L.Rules }}">看规则</a>
 </div>
 </div>
 <button class="y-replay" onClick="{{ replayIntro }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>重播开场</button>
 </section>
 
-<section class="y-match" aria-label="本周焦点课题">
+
+<section class="h8-week" aria-label="本周两题">
+<div class="h8-wk-l">
+<span class="h8-tag">{{ roundName8 }} · {{ roundDates8 }}</span>
+<h2 class="h8-wk-t">本周两题，<em>答齐就能抽奖</em></h2>
+<p class="h8-wk-p">截止前交齐两题，无论对错都能参加本周 RM50 TNG Credit 抽奖。每答对一题，连胜 +1。</p>
+<div class="h8-cd" role="timer" aria-label="距离截止 {{ cdAria8 }}">
+<span class="h8-cd-k">距离截止</span>
+<div class="h8-cd-v"><b>{{ cdD8 }}</b><small>天</small><b>{{ cdH8 }}</b><small>时</small><b>{{ cdM8 }}</b><small>分</small><b>{{ cdS8 }}</b><small>秒</small></div>
+<span class="h8-cd-dl">截止：12月26日（周六）20:30（马来西亚时间）</span>
+</div>
+</div>
+<div class="h8-wk-r">
+<sc-for list="{{ qs8 }}" as="q" hint-placeholder-count="2">
+<a class="h8-q" href="{{ L.Predictions }}" aria-label="{{ q.aria }}">
+<span class="ck md h8-q-ck {{ q.ckCls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>{{ q.no }}</b></span>
+<span class="h8-q-b"><span class="h8-q-k">{{ q.type }}</span><span class="h8-q-m"><img src="{{ q.hl }}" alt=""><b>{{ q.hn }}</b><i>vs</i><b>{{ q.an }}</b><img src="{{ q.al }}" alt=""></span><span class="h8-q-w">{{ q.when }}</span></span>
+<span class="h8-st {{ q.stCls }}">{{ q.st }}</span>
+</a>
+</sc-for>
+<div class="h8-prog need-auth"><span>你已交</span><b>{{ done8 }}/2</b><span class="ck-row h8-cks"><span class="ck dk sm {{ dot1 }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>1</b></span><span class="ck dk sm {{ dot2 }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>2</b></span></span><span class="h8-prog-t">{{ progTip8 }}</span></div>
+<div class="h8-prog guest-only"><span class="h8-prog-t">可以先看题，交题时再用手机号登录。</span></div>
+<div class="h8-crowd"><span class="h8-fire"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span>本周已有 <b>{{ crowd8 }}</b> 位球迷交齐两题</div>
+<div class="h8-cta"><a class="y-pill y" href="{{ L.Predictions }}">{{ cta8 }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a><a class="y-pill o" href="{{ L.Rules }}">看规则</a></div>
+</div>
+</section>
+
+<section class="h8-sec" aria-labelledby="h8-how-h">
+<div class="h8-hd"><span class="h8-kick">How to play</span><h2 class="h8-h2" id="h8-how-h">三步就会玩</h2></div>
+<ol class="h8-steps">
+<li><span class="h8-n">1</span><b>每周答两题</b><p>团队每周挑两场比赛出题，英超优先；形式可能是猜胜平负、猜比分或选择题。</p></li>
+<li><span class="h8-n">2</span><b>截止前可以改</b><p>本轮英超首场开赛时，两题同时锁定。以最后一次保存的答案为准。</p></li>
+<li><span class="h8-n">3</span><b>抽周奖，冲 8 连胜</b><p>交齐两题就能抽 RM50；连续答对 8 题，参加 iPhone 抽奖。</p></li>
+</ol>
+<a class="h8-more" href="{{ L.Rules }}">看完整规则<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</section>
+
+<section class="h8-sec" aria-labelledby="h8-pz-h">
+<div class="h8-hd"><span class="h8-kick">Two prizes</span><h2 class="h8-h2" id="h8-pz-h">两种奖励，答题就有机会</h2></div>
+<div class="h8-pz">
+<article class="h8-pz-c w">
+<span class="h8-pz-ip"><img src="assets/img/prize-tng.webp" alt="阿柒学长拿着 Touch 'n Go eWallet 红包" draggable="false"></span>
+<div class="h8-pz-top"><span class="h8-pz-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg></span><span class="h8-pz-k">每周抽奖</span></div>
+<div class="h8-pz-big"><b class="sm">RM50 TNG Credit</b><span>抽奖 · 每周 10 位</span></div>
+<ul class="h8-pz-ul">
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>截止前交齐两题，<b>无论对错</b>都能参加</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>每个账号每周一次机会，改答案不加机会</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>周三至周四抽出，周五 Podcast 公布</li>
+</ul>
+<div class="h8-mew need-auth"><span>你的周抽奖记录</span><b>参加 5 次 · 中奖 1 次</b><a href="{{ L.Profile }}">我的战绩<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+</article>
+<article class="h8-pz-c k">
+<span class="h8-pz-ip"><img src="assets/img/prize-iphone.webp" alt="阿碌学长举着 iPhone" draggable="false"></span>
+<div class="h8-pz-top"><span class="h8-pz-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></span><span class="h8-pz-k">8 连胜大奖</span></div>
+<div class="h8-pz-big"><b class="sm">iPhone 18 Pro Max</b><span>抽奖 · 共 1 部</span></div>
+<ul class="h8-pz-ul">
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>每答对一题连胜 +1，跨周累计</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>连续答对 8 题，就能参加抽奖</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>答错或漏答，连胜归零；抽奖时间待定</li>
+</ul>
+<div class="h8-me8 need-auth"><div class="h8-me8-t"><span>你现在</span><b>5 连胜</b><span>还差 3 题</span></div><div class="ck-row h8-8cks" aria-hidden="true"><span class="ck dk sm on"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>1</b></span><span class="ck dk sm on"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>2</b></span><span class="ck dk sm on"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>3</b></span><span class="ck dk sm on"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>4</b></span><span class="ck dk sm on"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>5</b></span><span class="ck dk sm "><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>6</b></span><span class="ck dk sm "><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>7</b></span><span class="ck dk sm goal"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>8</b></span></div></div>
+</article>
+</div>
+</section>
+
+<section class="h8-sec" aria-labelledby="h8-lb-h">
+<div class="h8-hd"><span class="h8-kick">Streaks &amp; winners</span><h2 class="h8-h2" id="h8-lb-h">连胜榜与得奖名单</h2></div>
+<div class="h8-two">
+<article class="h8-lb lb-arena h8-lbx" aria-label="当前连胜榜">
+<span class="lb-ghost" aria-hidden="true">8 IN A ROW</span>
+<div class="lb-a-top"><div class="lb-a-ttl"><span class="lb-logo">LEADERBOARD</span></div><a class="lb-8link" href="{{ L.Leaderboard }}">完整榜单<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+<div class="lb-a-sub"><h3 class="lb-glow">当前连胜榜</h3><p class="lb-upd">统计至第 17 轮 · 12月22日（周二）更新</p></div>
+<div class="lb-list" aria-label="前 5 名与我的名次">
+<sc-for list="{{ rows8 }}" as="u" hint-placeholder-count="5">
+<div class="lb-row {{ u.topCls }}" data-up="{{ u.name }}" data-cl="{{ u.club }}" data-sn="{{ u.n }}" data-ok="{{ u.ok }}" data-rk="{{ u.rank }}" role="button" tabindex="0" aria-label="查看 {{ u.name }} 的资料" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}">
+<span class="lb-hex" aria-label="{{ u.rankAria }}"><b>{{ u.rank }}</b></span>
+<span class="bl-av lb-sq {{ u.avc }}">{{ u.ini }}</span>
+<span class="lb-who"><span class="lb-nm"><b class="bl-ell">{{ u.name }}</b><sc-if value="{{ u.tie }}" hint-placeholder-val="{{ false }}"><span class="lb-tie">并列</span></sc-if></span><span class="lb-sub"><img class="lb-tl" src="{{ u.logo }}" alt="">{{ u.clubName }} · {{ u.sub }}</span></span>
+<span class="lb-score"><small>连胜</small><b>{{ u.n }}<span class="lb-u">题</span></b></span>
+</div>
+</sc-for>
+<div class="lb-gap need-auth" aria-hidden="true">• • •</div>
+<div class="lb-row me need-auth" data-up="me" data-me="1" role="button" tabindex="0" aria-label="查看我的资料卡" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}">
+<span class="lb-you" aria-hidden="true">YOU</span>
+<span class="lb-hex" aria-label="我的名次 第 33 名，并列"><b>33</b></span>
+<span class="bl-av lb-sq av5">{{ meIni }}</span>
+<span class="lb-who"><span class="lb-nm"><b class="bl-ell">{{ meName }}（我）</b><span class="lb-tie">并列</span></span><span class="lb-sub"><sc-if value="{{ meHasClub8 }}" hint-placeholder-val="{{ true }}"><img class="lb-tl" src="{{ meLogo8 }}" alt=""></sc-if>{{ meClub8 }} · 共答对 8 题</span></span>
+<span class="lb-score"><small>连胜</small><b>5<span class="lb-u">题</span></b></span>
+</div>
+<a class="lb-row me guest-only h8-lbx-in" href="{{ L.Login }}">
+<span class="lb-hex"><b>?</b></span>
+<span class="lb-who"><span class="lb-nm"><b>登录后看你的连胜和名次</b></span><span class="lb-sub">手机号 + 短信验证码</span></span>
+<span class="h8-lbx-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+</a>
+</div>
+</article>
+<article class="h8-win">
+<div class="h8-pod"><span class="h8-pod-ic"><img src="assets/img/epl-classmate-badge.png" alt="英超同学会"></span><div><b>每周五 Podcast 公布得奖者</b><span>只读出获奖者的昵称，不会披露手机号或领奖资料。</span></div></div>
+<div class="h8-card-h h8-win-h"><div><b>第 16 轮 · 周抽奖得奖名单</b><span>10 位 × RM50 TNG Credit · 12月18日（周五）公布</span></div></div>
+<div class="h8-wl">
+<sc-for list="{{ wins8 }}" as="w" hint-placeholder-count="10">
+<div class="h8-wl-r" data-up="{{ w.name }}" data-cl="{{ w.cl }}" data-tag="第 16 轮周抽奖得奖" role="button" tabindex="0" aria-label="查看 {{ w.name }} 的资料" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}"><span class="h8-wl-n">{{ w.no }}</span><b class="bl-ell">{{ w.name }}</b><sc-if value="{{ w.wait }}" hint-placeholder-val="{{ false }}"><span class="h8-wait">审核中</span></sc-if></div>
+</sc-for>
+</div>
+<p class="h8-note">点昵称可以看 TA 的战绩和本周预测。第 16 轮新达成 8 连胜：球场诗人。</p>
+</article>
+</div>
+</section>
+
+<section class="x-old y-match" aria-label="本周焦点课题">
 <span class="y-stk">本周焦点课题</span>
 <span class="y-stk2">Premier League · MW15</span>
 <div class="y-m-grid">
@@ -1095,12 +1837,12 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </section>
 
-<div class="y-sec">
+<div class="x-old y-sec">
 <div><h2 class="y-mh">本周比赛日</h2><div class="y-sh"><small>This week on</small><b>Matchday</b></div><p class="y-sh-zh">本周比赛日 · 赛程、学长考考你、每周功课和排行榜</p></div>
 <svg class="y-squig" viewBox="0 0 120 22" aria-hidden="true" style="margin:0 0 12px"><path d="M4 11 L14 3 L24 19 L34 3 L44 19 L54 3 L64 19 L74 3 L84 19 L94 3 L104 19 L116 9"></path></svg>
 </div>
 
-<div class="y-bento">
+<div class="x-old y-bento">
 
 <article class="y-card r ga-off" aria-label="学长考考你">
 <div class="y-card-h">
@@ -1116,7 +1858,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="y-offtip"><img src="assets/img/char-right.webp" alt=""><p><b>阿柒学长：</b>曼城近 3 场场均 3 球，阿森纳主场也很猛，这题别想太多～</p></div>
 <div class="y-offfoot">
 <p class="y-meta-w">截止 周日 00:15 · {{ offCount }} 人已参与<br>答对 +30 积分（演示规则）</p>
-<sc-if value="{{ offOpen }}" hint-placeholder-val="{{ true }}"><button class="y-pill w {{ offBtnCls }}" disabled="{{ offNoPick }}" onClick="{{ submitOff }}">{{ offBtnLabel }}</button></sc-if>
+<sc-if value="{{ offOpen }}" hint-placeholder-val="{{ true }}"><button class="y-pill w need-auth {{ offBtnCls }}" disabled="{{ offNoPick }}" onClick="{{ submitOff }}">{{ offBtnLabel }}</button><a class="y-pill w guest-only" href="{{ L.Login }}">登录后交卷</a></sc-if>
 <sc-if value="{{ offSubmitted }}" hint-placeholder-val="{{ false }}"><div class="y-offdone"><span>✓ 已提交，截止前可修改</span><button class="y-pill sm w" onClick="{{ editOff }}">修改</button></div></sc-if>
 </div>
 </article>
@@ -1142,13 +1884,14 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 
 <article class="y-card k ga-ms" aria-label="每周功课">
 <div class="y-card-h"><div><div class="y-kick">Weekly homework</div><h3 class="y-h3">每周功课</h3></div><span class="y-cat k">剩 1 天</span></div>
-<div><div class="y-big">{{ misDone }}<em> / {{ misTotal }}</em></div><p class="bl-zh" style="font-size:14px;color:#A1A1AA;margin-top:6px">本周可得 <b style="color:#FFE000">{{ misMax }}</b> 积分 · 已获得 {{ misPts }}</p></div>
-<ol class="y-steps">
+<div class="need-auth"><div class="y-big">{{ misDone }}<em> / {{ misTotal }}</em></div><p class="bl-zh" style="font-size:14px;color:#A1A1AA;margin-top:6px">本周可得 <b style="color:#FFE000">{{ misMax }}</b> 积分 · 已获得 {{ misPts }}</p></div>
+<p class="guest-only bl-zh" style="font-size:15px;line-height:24px;color:#D4D4D8;margin:0">本周 {{ misTotal }} 项功课，做完一项学长盖一个章，集满再送 +20 分。登录后就能开始盖章。</p>
+<ol class="y-steps need-auth">
 <sc-for list="{{ missions }}" as="m" hint-placeholder-count="4">
 <li class="y-step {{ m.stepCls }}"><span class="st"><sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-label="已完成" role="img"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span class="nm">{{ m.short }}</span><span class="pg">{{ m.prog }}</span></li>
 </sc-for>
 </ol>
-<button class="y-pill y" style="margin-top:auto;box-shadow:none" onClick="{{ openMissions }}">查看功课</button>
+<button class="y-pill y need-auth" style="margin-top:auto;box-shadow:none" onClick="{{ openMissions }}">查看功课</button><a class="y-pill y guest-only" style="margin-top:auto;box-shadow:none;justify-content:center" href="{{ L.Login }}">登录开始做功课</a>
 </article>
 
 <article class="y-card w ga-lb" aria-label="预测排行榜 Top 10">
@@ -1159,12 +1902,13 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div><sc-for list="{{ lbB }}" as="u" hint-placeholder-count="5"><div class="y-lb-row"><span class="y-rk {{ u.rankCls }}">{{ u.rank }}</span><span class="bl-av sm {{ u.avc }}">{{ u.ini }}</span><span class="y-lb-n">{{ u.name }}</span><span class="y-lb-v">{{ u.val }}<small>{{ u.unit }}</small></span></div></sc-for></div>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-<div class="y-lb-me" style="flex:1;min-width:240px"><span class="y-rk" style="width:auto;color:#101114">#128</span><span class="bl-av sm av5">凯</span><span class="y-lb-n">阿凯（我）</span><span class="y-lb-v">{{ meVal }}<small>{{ meUnit }}</small></span></div>
+<div class="y-lb-me need-auth" style="flex:1;min-width:240px"><span class="y-rk" style="width:auto;color:#101114">#128</span><span class="bl-av sm av5">{{ meIni }}</span><span class="y-lb-n">{{ meName }}（我）</span><span class="y-lb-v">{{ meVal }}<small>{{ meUnit }}</small></span></div>
+<a class="y-lb-me guest-only" href="{{ L.Login }}" style="flex:1;min-width:240px;text-decoration:none;color:#101114">登录查看我的排名</a>
 <a class="y-link" href="{{ L.Leaderboard }}">完整排行榜<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
 </div>
 </article>
 
-<a class="x-ugc y-card o ga-hub" href="team.html" style="text-decoration:none" aria-label="球队社群">
+<a class="x-ugc y-card o ga-hub" href="index.html" style="text-decoration:none" aria-label="球队社群">
 <div><div class="y-kick">Club communities</div><h3 class="y-h3">36 个球队社群</h3></div>
 <div class="y-bub" aria-hidden="true">
 <span style="left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;z-index:2"><img src="assets/logos/MUN.webp" alt=""></span>
@@ -1178,7 +1922,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 
 </div>
 
-<div class="y-tapes" aria-hidden="true">
+<div class="x-old y-tapes" aria-hidden="true">
 <div class="y-tape a"><div class="y-track"><span>英超 <i></i> Premier League <i></i> 西甲 <i></i> LaLiga <i></i> 德甲 <i></i> Bundesliga <i></i> 意甲 <i></i> Serie A <i></i> 法甲 <i></i> Ligue 1 <i></i> 欧冠 <i></i> Champions League <i></i></span><span>英超 <i></i> Premier League <i></i> 西甲 <i></i> LaLiga <i></i> 德甲 <i></i> Bundesliga <i></i> 意甲 <i></i> Serie A <i></i> 法甲 <i></i> Ligue 1 <i></i> 欧冠 <i></i> Champions League <i></i></span></div></div>
 <div class="y-tape b"><div class="y-track"><span>预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i> 预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i></span><span>预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i> 预测 <i></i> 开聊 <i></i> 做功课 <i></i> 冲榜 <i></i> Beyond the 90 <i></i></span></div></div>
 </div>
@@ -1217,7 +1961,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="y-st-ctl">
 <div class="y-st-num" aria-live="polite"><b>{{ stNo }}</b><span>/ 08</span><small>{{ stLabel }}</small></div>
 <div class="y-st-dots" role="tablist" aria-label="选择帖子"><sc-for list="{{ stDots }}" as="d" hint-placeholder-count="8"><button class="y-st-dot {{ d.cls }}" role="tab" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"></button></sc-for></div>
-<a class="y-pill w y-st-go y-st-pill" href="post.html">查看这条帖子<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<a class="y-pill w y-st-go y-st-pill" href="index.html">查看这条帖子<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
 </div>
 </section>
 </main>
@@ -1232,24 +1976,24 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="y-foot-r">
 <p class="y-ig-h">Follow us</p>
 <div class="y-soc">
-<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a><a class="y-soc-b tg" href="https://t.me/EPLClassmate" target="_blank" rel="noopener" aria-label="英超同学会 Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21.4 3.7 2.8 10.9c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.4-1.7Zm-3.9 3.7-8 7.2-.3 3.3-1.5-4.7 9.3-5.9c.4-.3.9-.2.5.1Z"></path></svg></a></span></div>
 <div class="y-soc-card"><span class="y-ig-av w"><img src="assets/img/ball-lah-mark.png" alt=""></span><span class="y-soc-t"><b>開波啦</b><small>@ball_lah</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/ball_lah/" target="_blank" rel="noopener" aria-label="開波啦 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/footballlah" target="_blank" rel="noopener" aria-label="開波啦 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
 </div>
 </div>
 </div>
 <div class="y-foot-row">
-<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a class="x-ugc" href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
-<p class="bl-cap bl-zh" style="color:#A1A1AA">免费参与 · 无投注、无赔率、无现金奖励 · 原型演示数据</p>
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">连胜榜</a><a href="{{ L.Profile }}">我的战绩</a><a href="{{ L.Rules }}">规则</a></nav>
+<p class="bl-cap bl-zh" style="color:#A1A1AA">免费参与，不涉及任何投注 · 题目、人数与名单为原型演示数据</p>
 </div>
 </div>
 </footer>
 
 <nav class="bl-bnav" aria-label="底部导航">
 <a class="on" href="{{ L.Main }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a class="x-ugc" href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>连胜榜</a>
 <a class="mid-a" href="{{ L.Predictions }}"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
-<a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>战绩</a>
+<a href="{{ L.Rules }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path></svg>规则</a>
 </nav>
 
 <sc-if value="{{ missionsOpen }}" hint-placeholder-val="{{ false }}">
@@ -1287,7 +2031,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 <p class="ms-note">每周一 00:00（马来西亚时间）重置 · 功课内容与积分为演示数据</p>
 </div>
-<div class="ms-f"><button class="y-pill y" style="box-shadow:none" onClick="{{ closeMissions }}">知道了，去做功课</button></div>
+<div class="ms-f"><button class="y-pill y need-auth" style="box-shadow:none" onClick="{{ closeMissions }}">知道了，去做功课</button><a class="y-pill y guest-only" style="box-shadow:none" href="{{ L.Login }}">登录开始做功课</a></div>
 </div>
 </div>
 </sc-if>
@@ -1303,7 +2047,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <p class="qz-school">EPL Classmate · Matchday 15</p>
 <h2 class="qz-title">英超同学会 · 本周课题</h2>
 <div class="qz-fields">
-<span class="qz-f"><em>姓名</em><b class="hw">阿凯</b></span>
+<span class="qz-f"><em>姓名</em><b class="hw">{{ meName }}</b></span>
 <span class="qz-f"><em>日期</em><b class="hw">{{ quizDate }}</b></span>
 <span class="qz-f"><em>得分</em><b class="hw red">{{ quizScoreLabel }}</b></span>
 </div>
@@ -1327,7 +2071,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </section>
 <footer class="qz-foot">
 <sc-if value="{{ quizErr }}" hint-placeholder-val="{{ false }}"><p class="qz-err hw" role="alert">{{ quizErr }}</p></sc-if>
-<div class="qz-btns"><button class="y-pill w" onClick="{{ closeQuiz }}">稍后再写</button><button class="y-pill k qz-submit" onClick="{{ submitQuiz }}">{{ quizBtn }}</button></div>
+<div class="qz-btns"><button class="y-pill w" onClick="{{ closeQuiz }}">稍后再写</button><button class="y-pill k qz-submit need-auth" onClick="{{ submitQuiz }}">{{ quizBtn }}</button><a class="y-pill k qz-submit guest-only" href="{{ L.Login }}">登录后交卷</a></div>
 </footer>
 </div>
 </div>
@@ -1338,6 +2082,117 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </sc-if>
 </div>
 
+<!-- 通知弹窗（铃铛） -->
+<sc-if value="{{ npOpen }}" hint-placeholder-val="{{ false }}">
+<div class="np-scrim" onClick="{{ npClose }}"></div>
+<section class="np-pop" role="dialog" aria-labelledby="np-t" style="top: {{ npTop }}px; right: {{ npRight }}px">
+<span class="np-grab" aria-hidden="true"></span>
+<div class="np-hd">
+<div class="np-hd-t"><h2 class="np-t" id="np-t">通知</h2><span class="np-sub">{{ npLine }}</span></div>
+<button class="np-all {{ npAllCls }}" aria-disabled="{{ npNoUnread }}" onClick="{{ npReadAll }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg><span>全部已读</span></button>
+<button class="np-x" aria-label="关闭通知" onClick="{{ npClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div class="np-seg" role="tablist" aria-label="通知类型"><sc-for list="{{ npFilters }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}<sc-if value="{{ f.hasN }}" hint-placeholder-val="{{ false }}"><b>{{ f.n }}</b></sc-if></button></sc-for></div>
+<div class="np-body">
+<sc-for list="{{ npGroups }}" as="g" hint-placeholder-count="2">
+<div class="np-grp">
+<h3 class="np-grp-h">{{ g.label }}</h3>
+<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="2">
+<div class="np-item {{ n.cls }}" onClick="{{ n.read }}">
+<span class="np-ic {{ n.icCls }}">
+<sc-if value="{{ n.isClock }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+<sc-if value="{{ n.isFire }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></sc-if>
+<sc-if value="{{ n.isGift }}" hint-placeholder-val="{{ false }}"><img src="assets/img/prize-tng-bust.webp" alt="" draggable="false"></sc-if>
+<sc-if value="{{ n.isPhone }}" hint-placeholder-val="{{ false }}"><img src="assets/img/prize-iphone-product.webp" alt="" draggable="false"></sc-if>
+<sc-if value="{{ n.isList }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"></path><path d="M9 12h11"></path><path d="M9 18h11"></path><path d="m3 6 1 1 2-2"></path><path d="m3 12 1 1 2-2"></path><path d="m3 18 1 1 2-2"></path></svg></sc-if>
+<sc-if value="{{ n.isBell }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></sc-if>
+</span>
+<div class="np-tx">
+<div class="np-it"><b>{{ n.title }}</b><sc-if value="{{ n.unread }}" hint-placeholder-val="{{ true }}"><i class="np-dot" aria-label="未读"></i></sc-if></div>
+<p class="np-p">{{ n.body }}</p>
+<span class="np-meta">{{ n.time }} · {{ n.typeLabel }}</span>
+<sc-if value="{{ n.hasCta }}" hint-placeholder-val="{{ true }}"><a class="np-cta {{ n.ctaCls }}" href="{{ n.href }}">{{ n.cta }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ npEmpty }}" hint-placeholder-val="{{ false }}">
+<div class="np-empty"><span class="np-ic k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg></span><b>没有未读通知</b><p>新的截止提醒和结算结果会出现在这里。</p></div>
+</sc-if>
+<div class="np-set">
+<button class="np-set-h" aria-expanded="{{ npSetExp }}" onClick="{{ npSetToggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>提醒设置</span><svg class="np-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{ npSetOpen }}" hint-placeholder-val="{{ false }}">
+<div class="np-set-b">
+<sc-for list="{{ npSets }}" as="t" hint-placeholder-count="4">
+<label class="np-sw"><span><b>{{ t.label }}</b><small>{{ t.hint }}</small></span><input type="checkbox" role="switch" checked="{{ t.on }}" onChange="{{ t.flip }}"><i aria-hidden="true"></i></label>
+</sc-for>
+<p class="np-set-n">提醒方式（站内、短信或 WhatsApp）待定，原型只做站内通知。通知保留 90 天。</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ upShow }}" hint-placeholder-val="{{ false }}">
+<div class="up-scrim" onClick="{{ upClose }}"></div>
+<section class="up-pop" role="dialog" aria-modal="true" aria-labelledby="up-t">
+<span class="up-grab" aria-hidden="true"></span>
+<div class="up-hd">
+<img class="up-wm" src="{{ upLogo }}" alt="" aria-hidden="true">
+<button class="up-x" aria-label="关闭资料卡" onClick="{{ upClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<div class="up-me-row">
+<div class="up-avw"><span class="up-av {{ upAvc }}" aria-hidden="true">{{ upIni }}</span><span class="up-lv">{{ upLv }}</span></div>
+<div class="up-id">
+<h2 class="up-nm" id="up-t">{{ upName }}</h2>
+<span class="up-club"><img src="{{ upLogo }}" alt="">{{ upClub }} · {{ upJoin }}</span>
+<span class="up-tags"><sc-if value="{{ upHasRank }}" hint-placeholder-val="{{ true }}"><a class="up-tag k up-tag-a" href="{{ L.Leaderboard }}" onClick="{{ upRankGo }}">连胜榜第 {{ upRank }} 名<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if><sc-if value="{{ upHasTag }}" hint-placeholder-val="{{ false }}"><span class="up-tag">{{ upTag }}</span></sc-if></span>
+</div>
+</div>
+<div class="up-like-row">
+<button class="up-like {{ upLikeCls }}" aria-pressed="{{ upLiked }}" aria-label="{{ upLikeAria }}" disabled="{{ upIsMe }}" onClick="{{ upLike }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>{{ upLikeBtn }}</span></button>
+<span class="up-likes"><b>{{ upLikes }}</b>人赞了{{ upWho }}</span>
+</div>
+<sc-if value="{{ upNeedLogin }}" hint-placeholder-val="{{ false }}"><div class="up-login">登录后才能点赞<a href="{{ L.Login }}">手机号登录 ›</a></div></sc-if>
+</div>
+<div class="up-body">
+<div class="up-stats">
+<div class="up-st"><b>{{ upSn }}<small>题</small></b><span>当前连胜</span></div>
+<div class="up-st"><b>{{ upBest }}<small>题</small></b><span>最长连胜</span></div>
+<div class="up-st"><b>{{ upRate }}<small>%</small></b><span>胜率 · {{ upOk }}/{{ upTot }}</span></div>
+<div class="up-st"><b>{{ upPart }}<small>轮</small></b><span>参与</span></div>
+<div class="up-8"><span class="up-8-k">8 连胜进度</span><span class="ck-row up-8cks" role="img" aria-label="连胜进度 {{ upSn8 }} / 8"><sc-for list="{{ upEight }}" as="e" hint-placeholder-count="8"><span class="ck dk sm {{ e.cls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>{{ e.n }}</b></span></sc-for></span></div>
+</div>
+<div class="up-sec">
+<h3 class="up-h">本周预测<small>第 18 轮</small></h3>
+<div class="up-wk">
+<sc-for list="{{ upWeek }}" as="w" hint-placeholder-count="2">
+<div class="up-wk-c" aria-label="{{ w.aria }}">
+<span class="up-wk-k">{{ w.no }} · {{ w.type }}</span>
+<span class="up-wk-m"><img src="{{ w.hl }}" alt=""><i>VS</i><img src="{{ w.al }}" alt=""></span>
+<span class="up-wk-n">{{ w.hn }} vs {{ w.an }}</span>
+<b class="up-wk-a {{ w.cls }}">{{ w.a }}</b>
+</div>
+</sc-for>
+</div>
+<p class="up-note">{{ upWkNote }}</p>
+<h3 class="up-h">参与历史<small>最近 6 轮</small></h3>
+<div class="up-hist" role="list">
+<sc-for list="{{ upHist }}" as="h" hint-placeholder-count="6">
+<div class="up-hc" role="listitem" aria-label="{{ h.aria }}"><span class="up-hc-r">{{ h.rd }}</span><span class="up-m {{ h.a }}"><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><svg class="i-bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><span class="up-m {{ h.b }}"><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><svg class="i-bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><b class="up-hc-s">{{ h.sn }}</b></div>
+</sc-for>
+</div>
+<p class="up-note">黄勾是答对、红叉是答错，最下面的数字是那轮结束后的连胜。</p>
+<sc-if value="{{ upIsMe }}" hint-placeholder-val="{{ false }}"><a class="up-cta" href="{{ L.Profile }}">去我的战绩<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+<div class="tr-ov" aria-hidden="true">
+<div class="tr-c"></div>
+<div class="tr-h"></div>
+</div>
+<!-- /通知弹窗 -->
 </div>
 </template>
 <script src="js/dc-lite.js"></script>
@@ -1345,7 +2200,239 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.RV = [['.y-match', 0], ['.y-sec', 0], ['.y-bento > *', 110], ['.y-tapes', 0], ['.y-stands', 0], ['.y-foot-top > *', 140]];
+    // [np-js]
+    // 通知弹窗：铃铛打开，电脑在铃铛下方，手机从底部弹出
+    this.npToggle = () => {
+      if (this.state.npOpen) { this.npClose(); return; }
+      let top = 76, right = 24;
+      try {
+        const b = document.querySelector('.np-bell');
+        if (b) { const r = b.getBoundingClientRect(); top = Math.round(r.bottom + 12); right = Math.max(12, Math.round(window.innerWidth - r.right - 4)); }
+      } catch (x) {}
+      this.setState({ npOpen: true, npTop: top, npRight: right });
+      try { if (!this.npKey) { this.npKey = (ev) => { if (ev.key === 'Escape') this.npClose(); }; window.addEventListener('keydown', this.npKey); } } catch (x) {}
+    };
+    this.npShow = () => { if (!this.state.npOpen) this.npToggle(); };
+    // 画布上的「通知弹窗」画板：np="open" 时打开后直接展开
+    try { if (props && props.np === 'open') setTimeout(() => { if (!this.state.npOpen) this.npToggle(); }, 700); } catch (x) {}
+    this.npClose = () => {
+      if (this.state.npOpen) this.setState({ npOpen: false });
+      try { if (this.npKey) { window.removeEventListener('keydown', this.npKey); this.npKey = null; } } catch (x) {}
+    };
+    this.npVals = (L) => {
+      const s = this.state;
+      const read = s.npRead || {};
+      const sets0 = s.npSets || { a: true, b: true, c: true, d: false };
+      const filt = s.npFilt || 'all';
+      let P = { q1: 'H' };
+      try { const v = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null'); if (v && typeof v === 'object') P = v; } catch (e) {}
+      const has = (k) => P[k] !== undefined && P[k] !== null;
+      const done = (has('q1') ? 1 : 0) + (has('q2') ? 1 : 0);
+      // id, 分组, 类型, 图标, 标题, 内容, 时间, 按钮, 去哪里, 一开始是否未读
+      const N = [
+        done >= 2
+          ? ['n1', 'today', 'remind', 'clock', '本周两题已交齐', '你已列入第 18 轮 RM50 抽奖名单。12月26日（周六）20:30 截止前，还能修改答案。', '10:00', '查看答案', L.Predictions, true]
+          : ['n1', 'today', 'remind', 'clock', '本周两题还差 ' + (2 - done) + ' 题', '第 18 轮在 12月26日（周六）20:30 截止。交齐两题，就能参加本周 RM50 TNG Credit 抽奖。', '10:00', done === 1 ? '去答第 2 题' : '去答题', L.Predictions, true],
+        ['n2', 'today', 'result', 'phone', '第 17 轮已结算：两题都答对', '当前连胜 5 题，还差 3 题就能参加 iPhone 18 Pro Max 抽奖。', '09:30', '看我的战绩', L.Profile, true],
+        ['n3', 'yday', 'draw', 'gift', '已列入第 17 轮周抽奖', '你交齐了第 17 轮两题，12月23日–24日抽出 10 位，周五 Podcast 公布。', '12月21日 18:00', '', '', true],
+        ['n4', 'yday', 'remind', 'list', '第 18 轮题目已公布', '第 1 题：曼联 vs 纽卡斯尔（猜胜平负）。第 2 题：利物浦 vs 阿斯顿维拉（猜比分）。', '12月21日 12:00', '去看题目', L.Predictions, false],
+        ['n5', 'older', 'draw', 'gift', '第 16 轮周抽奖：这次没有抽中', '得奖名单已在 12月18日（周五）的 Podcast 公布。这周交齐两题，可以再抽一次。', '12月18日', '看得奖名单', L.Main, false],
+        ['n6', 'older', 'result', 'fire', '第 15 轮已结算：答对 1 题', '第 1 题答错，连胜归零后又从第 2 题重新开始，现在是 1 题。', '12月9日', '', '', false],
+        ['n7', 'older', 'remind', 'clock', '第 14 轮只交了 1 题', '这轮没交齐两题，所以不能参加周抽奖；漏答的第 2 题也让连胜归零。', '11月30日', '看规则', L.Rules, false],
+        ['n8', 'older', 'draw', 'gift', '恭喜！你抽中第 13 轮周抽奖', 'RM50 TNG Credit 已发放。领奖详情以主办方的通知为准。', '11月27日', '', '', false],
+        ['n9', 'older', 'sys', 'bell', '欢迎加入英超同学会', '每周两题，答齐就能抽 RM50；连续答对 8 题，参加 iPhone 18 Pro Max 抽奖。', '2026年8月', '看规则', L.Rules, false]
+      ];
+      const TYPES = { remind: '答题提醒', result: '结算与连胜', draw: '抽奖', sys: '系统' };
+      const IC = { clock: 'y', fire: 'k', gift: 'y ip', phone: 'ph ip', list: 'y', bell: '' };
+      const items = N.map(([id, grp, type, icon, title, body, time, cta, href, unread0]) => {
+        const unread = unread0 && !read[id];
+        return { id, grp, type, title, body, time, cta, href, unread, typeLabel: TYPES[type], icCls: IC[icon], cls: unread ? 'unread' : '',
+          isClock: icon === 'clock', isFire: icon === 'fire', isGift: icon === 'gift', isPhone: icon === 'phone', isList: icon === 'list', isBell: icon === 'bell',
+          hasCta: !!cta, ctaCls: unread ? 'y' : '', read: () => { const r0 = this.state.npRead || {}; if (!r0[id]) this.setState({ npRead: { ...r0, [id]: true } }); } };
+      });
+      const nUnread = items.filter((n) => n.unread).length;
+      const F = [['all', '全部'], ['unread', '未读'], ['remind', '提醒'], ['result', '结算'], ['draw', '抽奖']];
+      const npFilters = F.map(([id, label]) => ({ label, n: nUnread, hasN: id === 'unread' && nUnread > 0, on: filt === id ? 'true' : 'false', cls: filt === id ? 'on' : '', pick: () => this.setState({ npFilt: id }) }));
+      const shown = items.filter((n) => filt === 'all' || (filt === 'unread' ? n.unread : n.type === filt));
+      const npGroups = [['today', '今天 · 12月22日（周二）'], ['yday', '昨天'], ['older', '更早']]
+        .map(([g, label]) => ({ label, items: shown.filter((n) => n.grp === g) })).filter((g) => g.items.length);
+      const SET = [['a', '截止前提醒', '每轮截止前一天，没交齐会提醒你'], ['b', '结算与连胜', '每轮结算后，告诉你答对几题、连胜多少'], ['c', '抽奖结果', '周抽奖和 8 连胜大奖的结果与领奖'], ['d', 'Podcast 上线', '每周五节目上线时通知你']];
+      const npSets = SET.map(([k, label, hint]) => ({ label, hint, on: !!sets0[k], flip: () => { const c = this.state.npSets || { a: true, b: true, c: true, d: false }; this.setState({ npSets: { ...c, [k]: !c[k] } }); } }));
+      return {
+        npOpen: !!s.npOpen, npExp: s.npOpen ? 'true' : 'false', npTop: s.npTop || 76, npRight: s.npRight || 24,
+        npToggle: this.npToggle, npClose: this.npClose, npShow: this.npShow,
+        npHasUnread: nUnread > 0, npBellLabel: nUnread ? ('通知，' + nUnread + ' 条未读') : '通知',
+        npLine: nUnread ? ('你有 ' + nUnread + ' 条未读') : '全部都已读', npNoUnread: nUnread === 0 ? 'true' : 'false', npAllCls: nUnread === 0 ? 'off' : '',
+        npReadAll: () => { if (!nUnread) return; const r = {}; items.forEach((n) => { r[n.id] = true; }); this.setState({ npRead: r }); },
+        npFilters, npGroups, npEmpty: npGroups.length === 0, npSets,
+        npSetOpen: !!s.npSetOpen, npSetExp: s.npSetOpen ? 'true' : 'false', npSetToggle: () => this.setState({ npSetOpen: !this.state.npSetOpen }),
+        npDone: done, npDots: [1, 2].map((n) => ({ n, cls: done >= n ? 'on' : '' })),
+        npWkCta: done >= 2 ? '查看答案' : (done === 1 ? '去答第 2 题' : '去答题'),
+        npWkAria: '本周两题，已交 ' + done + ' 题，' + (done >= 2 ? '查看答案' : '去答题'),
+        ...(this.upVals ? this.upVals() : {})
+      };
+    };
+    // 球迷资料卡：点名单或连胜榜里的球迷（带 data-up 的元素）打开
+    this.upOpen = (e) => {
+      const el = e && e.target && e.target.closest ? e.target.closest('[data-up]') : null;
+      if (!el) return;
+      const d = el.dataset || {};
+      if (!d.up) return;
+      this.setState({ upU: { name: d.up, cl: d.cl || '', sn: d.sn || '', ok: d.ok || '', rk: d.rk || '', tag: d.tag || '', me: d.me === '1' }, upNeed: false });
+      try { if (!this.upEsc) { this.upEsc = (ev) => { if (ev.key === 'Escape') this.upClose(); }; window.addEventListener('keydown', this.upEsc); } } catch (x) {}
+    };
+    this.upRankGo = (e) => {
+      // 已经在连胜榜页：关掉资料卡，滚到这位球迷并闪一下；其他页照常跳到连胜榜
+      if (!document.querySelector('.lb-cols')) return;
+      try { e.preventDefault(); } catch (x) {}
+      const nm = this.state.upU && this.state.upU.name;
+      this.upClose();
+      setTimeout(() => {
+        const t = [...document.querySelectorAll('.lb-cols [data-up]')].find((x) => x.getAttribute('data-up') === nm);
+        if (!t) return;
+        try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { t.scrollIntoView(); }
+        t.classList.remove('up-flash'); void t.offsetWidth; t.classList.add('up-flash');
+        setTimeout(() => t.classList.remove('up-flash'), 1900);
+      }, 60);
+    };
+    this.upKey = (e) => { if (e && (e.key === 'Enter' || e.key === ' ')) { try { e.preventDefault(); } catch (x) {} this.upOpen(e); } };
+    this.upClose = () => {
+      if (this.state.upU) this.setState({ upU: null, upNeed: false });
+      try { if (this.upEsc) { window.removeEventListener('keydown', this.upEsc); this.upEsc = null; } } catch (x) {}
+    };
+    this.upVals = () => {
+      const base = { upOpen: this.upOpen, upKey: this.upKey, upClose: this.upClose, upRankGo: this.upRankGo };
+      const u = this.state.upU;
+      if (!u) return { ...base, upShow: false };
+      const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+      const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
+      let auth = this.state.auth || null;
+      if (!auth) { try { auth = JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); } catch (e) { auth = null; } }
+      const me = !!u.me;
+      const name = me ? ((auth && auth.name) || '同学') : u.name;
+      let h = 2166136261;
+      for (const ch of String(name)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+      const seed = h;
+      let xr = (seed % 2147483646) + 1;
+      const rnd = () => { xr = (xr * 16807) % 2147483647; return (xr - 1) / 2147483646; };
+      const codes = Object.keys(CN);
+      let cl = me ? ((auth && auth.club) || 'MUN') : u.cl;
+      if (!CN[cl]) cl = codes[seed % codes.length];
+      const sn = u.sn !== '' && !isNaN(+u.sn) ? +u.sn : (me ? 5 : Math.floor(rnd() * 6));
+      // 第 12–17 轮的 12 题，最新的在前：连胜的题都答对，之前一题答错，其余按种子分配
+      const okT0 = u.ok !== '' && !isNaN(+u.ok) ? +u.ok : (me ? 8 : Math.min(12, sn + Math.round(Math.max(0, 11 - sn) * (0.5 + rnd() * 0.3))));
+      const ans = [];
+      for (let i = 0; i < 12; i++) ans.push(i < sn ? 'ok' : (i === sn ? 'bad' : ''));
+      const restIdx = []; for (let i = sn + 1; i < 12; i++) restIdx.push(i);
+      let need = Math.max(0, Math.min(restIdx.length, okT0 - Math.min(sn, 12)));
+      for (let i = restIdx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = restIdx[i]; restIdx[i] = restIdx[j]; restIdx[j] = t; }
+      restIdx.forEach((k) => { ans[k] = need > 0 ? 'ok' : 'bad'; if (need > 0) need--; });
+      const ok12 = ans.filter((a) => a === 'ok').length;
+      // 连胜在每轮结束时的数值（从最旧往新算）
+      const chrono = ans.slice().reverse();
+      let run = sn > 12 ? sn - 12 : 0, best = run;
+      const after = [];
+      chrono.forEach((a, i) => { run = a === 'ok' ? run + 1 : 0; best = Math.max(best, run); if (i % 2 === 1) after.push(run); });
+      const hist = [];
+      for (let r = 0; r < 6; r++) {
+        const a = ans[r * 2 + 1], b = ans[r * 2];
+        const n = (a === 'ok' ? 1 : 0) + (b === 'ok' ? 1 : 0);
+        const rd = '第 ' + (17 - r) + ' 轮';
+        hist.push({ rd, a, b, sn: after[5 - r], txt: n === 2 ? '两题都答对' : (n === 1 ? '答对 1 题' : '两题都答错'), aria: rd + '，' + (n === 2 ? '两题都答对' : '答对 ' + n + ' 题') + '，之后连胜 ' + after[5 - r] + ' 题' });
+      }
+      const early = me ? 0 : (seed >>> 4) % 12;
+      const earlyOk = Math.round(early * 2 * (0.45 + rnd() * 0.3));
+      const tot = 12 + early * 2, okAll = ok12 + earlyOk;
+      best = Math.max(best, sn, me ? 5 : 3 + ((seed >>> 8) % 4));
+      const rk = u.rk !== '' && !isNaN(+u.rk) ? +u.rk : (me ? 33 : 0);
+      let likes = me ? 36 : 4 + ((seed >>> 3) % 120) + (rk && rk <= 20 ? (21 - rk) * 9 : 0);
+      let liked = false;
+      const lk = this.state.upLk || (() => { try { return JSON.parse(localStorage.getItem('bl_likes_v1') || '{}') || {}; } catch (e) { return {}; } })();
+      if (!me && lk[name]) { liked = true; likes += 1; }
+      // 本周预测
+      let q1 = ['曼联胜', '平局', '纽卡斯尔胜'][seed % 3];
+      let q2 = ((seed >>> 5) % 4) + ' : ' + ((seed >>> 7) % 3);
+      let q1c = '', q2c = '';
+      if (me) {
+        let P = {};
+        try { P = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null') || { q1: 'H' }; } catch (e) { P = { q1: 'H' }; }
+        q1 = P.q1 === 'H' ? '曼联胜' : (P.q1 === 'A' ? '纽卡斯尔胜' : (P.q1 === 'D' ? '平局' : '还没作答'));
+        q1c = P.q1 ? '' : 'none';
+        const v = P.q2;
+        q2 = v && typeof v === 'object' ? (v.h + ' : ' + v.a) : (v ? '已作答' : '还没作答');
+        q2c = v ? '' : 'none';
+      }
+      const like = () => {
+        if (me) return;
+        if (!auth) { this.setState({ upNeed: true }); return; }
+        const cur = this.state.upLk || lk;
+        const next = { ...cur };
+        if (next[name]) delete next[name]; else next[name] = 1;
+        try { localStorage.setItem('bl_likes_v1', JSON.stringify(next)); } catch (e) {}
+        this.setState({ upLk: next, upNeed: false });
+      };
+      return {
+        ...base, upShow: true, upIsMe: me,
+        upName: name + (me ? '（我）' : ''), upIni: String(name).charAt(0), upAvc: 'c' + ((seed % 6) + 1),
+        upLogo: LG[cl] || '', upClub: CN[cl], upJoin: '加入于 2026年' + (8 + (seed % 5)) + '月',
+        upHasRank: rk > 0, upRank: rk, upHasTag: !!u.tag, upTag: u.tag,
+        upLikes: likes, upLiked: liked ? 'true' : 'false', upLikeCls: liked ? 'on' : '', upWho: me ? '你' : 'TA',
+        upLikeBtn: me ? '这是你' : (liked ? '已赞' : '点赞'), upLikeAria: me ? '不能给自己点赞' : (liked ? '取消点赞' : '给 ' + name + ' 点赞'),
+        upLike: like, upNeedLogin: !!this.state.upNeed,
+        upLv: sn + ' 连胜', upSn: sn, upSn8: Math.min(sn, 8), upBest: best, upOk: okAll, upTot: tot, upRate: Math.round(okAll * 100 / Math.max(1, tot)), upPart: 6 + early,
+        upEight: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ n, cls: n <= sn ? 'on' : (n === 8 ? 'goal' : '') })),
+        upWeek: [{ no: '第 1 题', type: '猜胜平负', hl: LG.MUN, al: LG.NEW, hn: '曼联', an: '纽卡斯尔', a: q1, cls: q1c + ' t', aria: '第 1 题，曼联 vs 纽卡斯尔，猜' + q1 },
+                 { no: '第 2 题', type: '猜比分', hl: LG.LIV, al: LG.AVL, hn: '利物浦', an: '维拉', a: q2, cls: q2c + (q2c ? ' t' : ' s'), aria: '第 2 题，利物浦 vs 阿斯顿维拉，猜' + q2 }],
+        upWkNote: me ? '这是你本周的答案。截止前还能修改。' : '截止前 TA 还可以修改答案，仅供参考。',
+        upHist: hist.slice().reverse().map((x) => ({ ...x, rd: x.rd.replace('第 ', '').replace(' 轮', '轮') }))
+      };
+    };
+    // 换页过场：点站内链接时黑色圆圈从中间撑满画面；到新页面后圆圈从中间打开
+    try {
+      const trReduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+      // 幕布挂在 body 上（复制页面里的模板），页面重画时不会被重置
+      const trOv = () => {
+        let ov = document.querySelector('body > .tr-ov.tr-live');
+        if (ov) return ov;
+        const tpl = document.querySelector('.tr-ov');
+        if (!tpl) return null;
+        ov = tpl.cloneNode(true); ov.classList.add('tr-live'); document.body.appendChild(ov);
+        return ov;
+      };
+      if (!window.__blTr) {
+        window.__blTr = true;
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+          const href = a.getAttribute('href') || '';
+          if (!/\.html(\?|#|$)/.test(href) || /^([a-z]+:)?\/\//i.test(href)) return;
+          const here = location.pathname.split('/').pop() || 'index.html';
+          if (href.split('#')[0].split('?')[0] === here) return;
+          try { sessionStorage.setItem('bl_tr', String(Date.now())); } catch (x) {}
+          if (/\.dc\.html/.test(href) || trReduce()) return;
+          const ov = trOv();
+          if (!ov) return;
+          e.preventDefault();
+          ov.classList.remove('reveal'); ov.classList.add('on', 'cover');
+          setTimeout(() => { location.href = href; }, 540);
+        });
+        window.addEventListener('pageshow', (ev) => { if (!ev.persisted) return; const ov = document.querySelector('body > .tr-ov.tr-live'); if (ov) ov.classList.remove('on', 'cover', 'reveal'); });
+      }
+      const trReveal = (n) => {
+        if (!document.querySelector('.tr-ov')) { if (n < 40) requestAnimationFrame(() => trReveal(n + 1)); return; }
+        let t = 0;
+        try { t = +sessionStorage.getItem('bl_tr') || 0; if (t) sessionStorage.removeItem('bl_tr'); } catch (x) {}
+        if (!t || Date.now() - t > 3000 || trReduce()) return;
+        const ov = trOv();
+        if (!ov) return;
+        ov.classList.remove('cover'); ov.classList.add('on', 'reveal');
+        setTimeout(() => ov.classList.remove('on', 'reveal'), 720);
+      };
+      trReveal(0);
+    } catch (x) {}
+    // [/np-js]
+    this.RV = [['.h8-week', 0], ['.h8-hd', 0], ['.h8-pz > *', 120], ['.h8-steps > li', 100], ['.h8-two > *', 120], ['.h8-more', 0], ['.y-match', 0], ['.y-sec', 0], ['.y-bento > *', 110], ['.y-tapes', 0], ['.y-stands', 0], ['.y-foot-top > *', 140]];
     this.rvBoot = () => {
       const run = () => {
         try {
@@ -1501,7 +2588,7 @@ class Component extends DCLogic {
     }
     try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) play = false; } catch (e) {}
     this.t0 = Date.now();
-    this.state = { intro: play, comp: 'all', lb: 'streak', offPick: null, offSubmitted: false, missions: v === 'missions', toast: '', now: Date.now(), scrub: null,
+    this.state = { auth: this.readAuth(), picks: this.loadPicks(), intro: play, comp: 'all', lb: 'streak', offPick: null, offSubmitted: false, missions: v === 'missions', toast: '', now: Date.now(), scrub: null,
       st: 0, stDrag: false, jl: 0, jr: 0, nl: 0, nr: 0, sayl: '', sayr: '', hint: true, played: play, quiz: v === 'quiz', qa: {}, s1: '', s2: '', reason: '', quizErr: '', quizTried: false, quizDone: false };
     this.openQuiz = () => this.setState({ quiz: true, quizErr: '' });
     this.closeQuiz = () => { clearTimeout(this.qt); this.setState({ quiz: false }); };
@@ -1518,8 +2605,8 @@ class Component extends DCLogic {
       this.qt = setTimeout(() => this.setState({ quiz: false }), 1900);
     };
     this.LINES = {
-      l: [['这轮曼联稳赢！', '上次你也这么说。'], ['我预测 2–1，记住了！', '截图了，猜错别删帖。'], ['同学们，開波啦！', '开波前先交预测！'], ['B费今晚梅开二度！', '先进一个再说～']],
-      r: [['来，单挑预测！', '谁怕谁！'], ['我连胜 4 场了哦～', '才 4 场，嚣张什么。'], ['别戳了，去预测吧！', '走，交卷！'], ['你的连胜要断啦～', '乌鸦嘴！']]
+      l: [['这轮曼联稳赢！', '上次你也这么说。'], ['我预测 2–1，记住了！', '截图了，猜错别删帖。'], ['同学们，開波啦！', '开波前先交两题！'], ['B费今晚梅开二度！', '先进一个再说～']],
+      r: [['来，单挑预测！', '谁怕谁！'], ['我已经 5 连胜了哦～', '还差 3 题才到 8 连胜！'], ['别戳了，去答题吧！', '走，答本周两题！'], ['你的连胜要断啦～', '乌鸦嘴！']]
     };
     this.poke = (w) => {
       const o = w === 'l' ? 'r' : 'l';
@@ -1618,12 +2705,12 @@ class Component extends DCLogic {
     if (String(s.reason).trim().length < 4) m.push('q2');
     return m;
   }
-  componentDidMount() {
+  componentDidMount() { this.authBoot();
     this.gnBoot(); this.rvBoot();
     if (this.state.intro) this.armIntro();
     this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
   }
-  componentWillUnmount() {
+  componentWillUnmount() { this.authStop();
     clearInterval(this.timer);
     clearTimeout(this.tt);
     clearTimeout(this.it);
@@ -1640,9 +2727,25 @@ class Component extends DCLogic {
   links() {
     const p = this.props || {};
     const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
-    return m ? { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' } : { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' };
+    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
+             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
   }
+  // 登录状态：演示原型存在本机 localStorage；画板可用 auth 属性固定成已登录 / 未登录
+  readAuth() {
+    const a = (this.props || {}).auth;
+    if (a === 'in') return { phone: '+60 12-345 6789', cc: '60', name: '阿凯', club: 'MUN' };
+    if (a === 'out') return null;
+    try { const v = JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); return v && v.phone ? v : null; } catch (e) { return null; }
+  }
+  authBoot() {
+    this.onAuth = (e) => { if (!e || !('key' in e) || e.key === 'bl_auth_v1' || e.key === null) this.authChanged(this.readAuth()); };
+    try { window.addEventListener('storage', this.onAuth); window.addEventListener('pageshow', this.onAuth); } catch (e) {}
+  }
+  authStop() { try { window.removeEventListener('storage', this.onAuth); window.removeEventListener('pageshow', this.onAuth); } catch (e) {} }
+  loadPicks() { try { const v = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null'); if (v && typeof v === 'object') return v; } catch (e) {} return { q1: 'H' }; }
+  authChanged(a) { this.setState({ auth: a, picks: this.loadPicks() }); }
   renderVals() {
+    const npV = this.npVals(this.links());
     const L = this.links();
     const s = this.state;
     const CC = { NEW: '#241F20', AVL: '#670E36', EVE: '#003399', NFO: '#DD0000', MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', ATM: '#CB3524', SEV: '#D71920', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', MIL: '#FB090B', PSG: '#004170', OM: '#2FAEE0' };
@@ -1679,7 +2782,7 @@ class Component extends DCLogic {
       { k: 'Pred', title: '完成3场赛事预测', short: '3 场赛事预测', desc: '本周任意联赛，提交 3 场比分预测即可。', have: 3, need: 3, pts: 20, href: L.Predictions },
       { k: 'Post', title: '发布1篇球迷观点', short: '1 篇球迷观点', desc: '在球迷区发布赛前观点、预测或应援帖。', have: 1, need: 1, pts: 15, href: L.Composer },
       { k: 'Chat', title: '参与3次球迷区讨论', short: '3 次球迷区讨论', desc: '评论或回复其他球迷的帖子。', have: 1, need: 3, pts: 15, href: L.Community },
-      { k: 'Quiz', title: '参与1次学长考考你', short: '1 次学长考考你', desc: '回答本周「学长考考你」的题目。', have: s.offSubmitted ? 1 : 0, need: 1, pts: 30, href: 'official.html' }
+      { k: 'Quiz', title: '参与1次学长考考你', short: '1 次学长考考你', desc: '回答本周「学长考考你」的题目。', have: s.offSubmitted ? 1 : 0, need: 1, pts: 30, href: 'predictions.html' }
     ];
     const UGC_ON = false; // 暂时隐藏 UGC 与球队社群；改成 true 即恢复
     const missions = misBase.filter((m) => UGC_ON || !['Post', 'Chat'].includes(m.k)).map((m) => {
@@ -1735,9 +2838,46 @@ class Component extends DCLogic {
     const dt = new Date();
     const quizDate = dt.getFullYear() + '.' + pad(dt.getMonth() + 1) + '.' + pad(dt.getDate());
     const sc = s.scrub;
+    const H8 = (() => {
+    const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
+    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+      if (!this.dl8) this.dl8 = Date.now() + (((4 * 24 + 10) * 60 + 26) * 60 + 3) * 1000;
+      const left = Math.max(0, Math.floor((this.dl8 - s.now) / 1000));
+      const p2 = (n) => String(n).padStart(2, '0');
+      const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, mi = Math.floor(left / 60) % 60, se = left % 60;
+      const P = s.auth ? (s.picks || {}) : {};
+      const has = (k) => P[k] !== undefined && P[k] !== null;
+      const n = (has('q1') ? 1 : 0) + (has('q2') ? 1 : 0);
+      const q1t = P.q1 === 'H' ? '曼联胜' : (P.q1 === 'A' ? '纽卡斯尔胜' : '平局');
+      const q2t = (P.q2 && typeof P.q2 === 'object') ? (P.q2.h + ' : ' + P.q2.a) : '已保存';
+      const Q = [
+        { no: 1, type: '猜胜平负', h: 'MUN', a: 'NEW', when: '12月27日（周日）00:00 开球 · 老特拉福德', k: 'q1', t: q1t },
+        { no: 2, type: '猜比分', h: 'LIV', a: 'AVL', when: '12月28日（周一）03:00 开球 · 安菲尔德', k: 'q2', t: q2t }
+      ].map((q) => ({ ...q, hn: CN[q.h], an: CN[q.a], hl: LG[q.h], al: LG[q.a], st: has(q.k) ? '已保存 · ' + q.t : '未作答', ckCls: has(q.k) ? 'on' : '', stCls: has(q.k) ? 'ok' : 'no',
+        aria: '第 ' + q.no + ' 题，' + q.type + '：' + CN[q.h] + ' 对 ' + CN[q.a] + '，' + (has(q.k) ? '已保存' : '未作答') }));
+      const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
+      const top = [['球场诗人', 'ARS', 10, 1, false, 11], ['预测机器Jason', 'MCI', 9, 2, false, 10], ['胜负师阿龙', 'LIV', 8, 3, false, 9], ['吉隆坡蓝月', 'MCI', 7, 4, true, 9], ['红魔老陈', 'MUN', 7, 4, true, 8]]
+        .map(([name, club, sn, rank, tie, ok], i) => ({ name, club, ok, n: sn, rank, tie, rkCls: rank <= 3 ? 'top' : '', logo: LG[club], clubName: CN[club], ini: name.charAt(0), avc: avs[(name.length + i) % 8],
+          sub: '共答对 ' + ok + ' 题', hit: sn >= 8, rankAria: '第 ' + rank + ' 名' + (tie ? '，并列' : '') }));
+      const rows8 = top.map((r) => ({ ...r, topCls: r.rank <= 3 ? 'top' : '' }));
+      const wins = [['喜鹊迷Leo', 'NEW', false], ['北区枪手阿豪', 'ARS', false], ['怡保蓝军', 'CHE', false], ['槟城红魔仔', 'MUN', false], ['数据控小林', 'TOT', false], ['水晶宫老张', 'CRY', false], ['海鸥阿Paul', 'BHA', false], ['蜜蜂阿伟', 'BRE', false], ['新山太妃糖', 'EVE', true], ['森林红军', 'NFO', true]]
+        .map(([name, cl, wait], i) => ({ no: i + 1, name, cl, wait }));
+      return {
+        roundName8: '英超第 18 轮', roundDates8: '12月26日–28日',
+        cdD8: d, cdH8: p2(h), cdM8: p2(mi), cdS8: p2(se), cdAria8: d + ' 天 ' + h + ' 小时 ' + mi + ' 分',
+        qs8: Q, done8: n, dot1: n >= 1 ? 'on' : '', dot2: n >= 2 ? 'on' : '',
+        progTip8: n >= 2 ? '已列入本周抽奖名单，截止前还能改' : (n === 1 ? '再答 1 题就能参加周抽奖' : '答齐两题就能参加周抽奖'),
+        crowd8: 368 + (n >= 2 ? 1 : 0), cta8: !s.auth ? '去看本周两题' : (n >= 2 ? '查看或修改答案' : (n === 1 ? '继续答第 2 题' : '去答本周两题')),
+        top8: top, wins8: wins, rows8,
+        meHasClub8: !!(s.auth && LG[s.auth.club]), meLogo8: (s.auth && LG[s.auth.club]) || '', meClub8: (s.auth && CN[s.auth.club]) || '还没选主队'
+      };
+    })();
     return {
+      ...npV,
+      ...H8,
       L,
       gnClick: this.gnClick, gnOver: this.gnOver, gnLeave: this.gnLeave,
+      authIn: !!s.auth, authOut: !s.auth, authCls: s.auth ? 'auth-in' : 'auth-out', meName: ((s.auth && s.auth.name) || '同学'), meIni: String(((s.auth && s.auth.name) || '同学')).charAt(0),
       intro: s.intro, siteCls: s.intro ? 'y-site reveal play' : (s.played ? 'y-site play' : 'y-site'),
       skipIntro: this.skipIntro, replayIntro: this.replayIntro,
       cd, comps, fx, fxEmpty: fx.length === 0,

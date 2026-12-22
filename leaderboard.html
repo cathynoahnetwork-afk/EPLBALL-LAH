@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>排行榜 · 英超同学会</title>
-<meta name="description" content="英超同学会 × Ball-lah 球迷社区：每周课题、球迷区、预测与排行榜。開波啦！">
+<title>连胜榜 · 8 连胜挑战</title>
+<meta name="description" content="英超同学会 × Ball-lah 8 连胜挑战：每周两题，答齐就能抽 RM50 TNG Credit；连续答对 8 题，参加 iPhone 抽奖。">
 <link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .bl-app .lb-arena .lb-per button.on{background:#FFE000;color:#101114}
 .lb-a-sub{position:relative;margin:30px 0 96px;text-align:center}
 .lb-glow{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:30px;line-height:38px;font-weight:900;color:#FFE000;text-shadow:0 0 2px rgba(255,224,0,.9),0 0 18px rgba(255,224,0,.55),0 0 42px rgba(255,224,0,.25)}
-.lb-upd{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA}
+.bl-app .lb-upd{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#A1A1AA}
 .lb-podium{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;padding:0 8px}
 .bl-app .lb-arena .lb-pod{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;min-height:300px;padding:70px 16px 22px;border-radius:24px;text-align:center;border:0;box-shadow:0 10px 0 rgba(0,0,0,.35);animation:podUp .7s cubic-bezier(.22,1,.36,1) both}
 .bl-app .lb-arena .lb-pod.p1{min-height:356px;background:#FFE000;color:#101114;animation-delay:.08s}
@@ -109,7 +109,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .lb-score small{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;color:#A1A1AA}
 .lb-score b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:30px;line-height:34px;font-weight:900;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lb-row.me .lb-score b{color:#FFE000}
-.lb-rule{margin:14px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#75777F}
+.bl-app .lb-rule{margin:14px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#75777F}
 .lb-tabs{position:sticky;bottom:20px;z-index:5;align-self:center;display:flex;gap:4px;margin-top:20px;padding:5px;border-radius:999px;background:#2A2B30;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .bl-app .lb-tabs button{min-width:132px;height:48px;padding:0 24px;border:0;border-radius:999px;background:transparent;color:#A1A1AA;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:background .2s ease,color .2s ease}
 .bl-app .lb-tabs button:hover{color:#FFFFFF}
@@ -244,6 +244,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .bl-app .lb-arena .lb-row{min-height:60px}
 }
 /* footer — same as home */
+.bl-app{overflow-x:clip}
 .y-foot{position:relative;margin-top:150px;background:#101114;color:#F5F5F5;padding:96px 32px 40px}
 .y-foot::before{content:"";position:absolute;left:-8%;right:-8%;top:-96px;height:200px;background:#101114;border-radius:50% 50% 0 0/100% 100% 0 0}
 .y-foot-in{position:relative;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
@@ -251,7 +252,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .y-foot-big em{font-style:normal;color:#E31B23}
 .y-foot-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end}
 .y-foot-l{display:flex;flex-direction:column;gap:28px;min-width:0}
-.y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.bl-app .y-ig-h{margin:0 0 12px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
 .y-soc{display:flex;flex-direction:column;gap:12px}
 .y-soc-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;background:#1D1E22;color:#F5F5F5}
 .y-ig-av{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:#101114;box-shadow:0 0 0 2px #FFE000}
@@ -277,13 +278,279 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 /* ===== 暂时隐藏：UGC 内容 + 球队社群（恢复方法：删掉这一段，并把脚本里的 UGC_ON 改成 true）===== */
 .x-ugc{display:none !important}
 .lb-sh-opts.c3{grid-template-columns:1fr 1fr}
+/* ===== 登录状态（手机号 + OTP，演示存在本机）===== */
+.bl-app.auth-out .need-auth{display:none !important}
+.bl-app.auth-in .guest-only{display:none !important}
+.bl-app .bl-top a.bl-login{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;text-decoration:none;white-space:nowrap}
+.bl-app .bl-top a.bl-login:hover{background:#26272C;color:#FFE000}
+.bl-app .bl-top a.bl-login svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:767px){.bl-app .bl-top a.bl-login{height:40px;padding:0 14px;font-size:14px}}
+
+/* ===== 8 连胜挑战：连胜榜 ===== */
+.lb-8link{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;color:#FFE000;text-decoration:none}
+.lb-8link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lb-score b .lb-u{margin-left:3px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:15px;font-weight:800}
+.lb-pod-meta .lb-pod-lv{font-family:"Noto Sans SC",sans-serif;font-style:normal;font-weight:800}
+.lb-pod-val small{margin-left:4px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:16px;font-weight:800}
+.lb-tie{display:inline-flex;align-items:center;flex:0 0 auto;height:22px;padding:0 8px;border-radius:999px;background:#2E2F35;color:#D4D4D8;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.bl-card .lb-tie{background:#F4F4F5;color:#52525B}
+.lb-8cks{justify-content:space-between;gap:4px;margin-top:16px}
+.lb-8bar i{height:10px;border-radius:999px;background:#E4E4E7}
+.lb-8bar i.on{background:#101114}
+.lb-8bar i.goal{background:#FFE000;box-shadow:inset 0 0 0 2px #101114}
+.lb-8prize{position:relative;display:flex;align-items:center;gap:12px;min-height:112px;margin-top:28px;padding:14px 132px 14px 16px;border-radius:16px;background:#FFE000;color:#101114}
+.bl-app .lb-8ip{position:absolute;right:6px;bottom:0;height:142px;width:auto;display:block;pointer-events:none}
+.lb-8ic{width:44px;height:44px;border-radius:12px;background:#101114;color:#FFE000;display:grid;place-items:center;flex:0 0 auto}
+.lb-8ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb-8prize b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:22px;font-weight:900}
+.lb-8prize span{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:600}
+.lb-8hd{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid rgba(16,17,20,.08);font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#52525B}
+.lb-8hd b{font-size:15px;color:#101114}
+.lb-8row{display:flex;align-items:center;gap:10px;min-height:44px;font-family:"Noto Sans SC",sans-serif;font-size:14px}
+.lb-8row b{flex:1;min-width:0;font-weight:800}
+.lb-8row > span:last-child{color:#52525B;font-weight:600;white-space:nowrap}
+@media (max-width:767px){.lb-8link{display:none}}
+/* [common-ui] */
+/* ===== 统一完成标记：黄色圆圈 + 黑色勾 ===== */
+.ck{--ck:28px;position:relative;display:inline-grid;place-items:center;flex:0 0 auto;width:var(--ck);height:var(--ck);box-sizing:border-box;border-radius:999px;border:2px dashed rgba(16,17,20,.3);background:transparent;color:rgba(16,17,20,.5);font-family:"Barlow Condensed",sans-serif;font-style:normal;font-weight:900;font-size:15px;line-height:1;transition:background .25s,border-color .25s}
+.ck > b{font:inherit;color:inherit}
+.bl-app .ck b span{font:inherit;color:inherit;margin:0;padding:0;text-align:center}
+/* 页脚：Telegram 按钮，悬停只上浮不倾斜 */
+.y-soc-b.tg{background:#229ED9}
+.y-foot .y-soc-b:hover{transform:translateY(-3px)}
+.y-foot .y-soc-t{min-width:0}
+.y-foot .y-soc-t b,.y-foot .y-soc-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:767px){.y-foot .y-soc-btns{gap:6px}.y-foot .y-soc-b{width:40px;height:40px;border-radius:12px}.y-foot .y-soc-b svg{width:21px;height:21px}}
+.ck > .ck-ic{display:none;width:58%;height:58%;stroke:#101114;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ck.on{border:2px solid #101114;background:#FFE000;color:#101114}
+.ck.on > .ck-ic{display:block}
+.ck.on > b{display:none}
+.ck.goal{border:2px solid #101114;color:#101114}
+.ck.dk{border-color:rgba(255,255,255,.3);color:#8B8C93}
+.ck.dk.on{border-color:#FFE000;color:#101114}
+.ck.dk.goal{border-color:#FFE000;color:#FFE000}
+.ck.sm{--ck:24px}
+.ck.md{--ck:34px;font-size:17px}
+.ck.lg{--ck:46px;font-size:22px}
+.ck.lg.on,.ck.md.on{border-width:3px}
+.ck-row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+
+/* ===== 通知弹窗 ===== */
+.bl-app button.np-bell{border:0;cursor:pointer;font:inherit}
+.np-scrim{position:fixed;inset:0;z-index:300;background:transparent}
+.np-pop{position:fixed;z-index:310;width:420px;max-height:min(680px,calc(100vh - 100px));display:flex;flex-direction:column;border-radius:24px;background:#FFFFFF;color:#101114;box-shadow:0 0 0 3px #101114,0 20px 44px rgba(16,17,20,.3);overflow:hidden;font-family:"Noto Sans SC",sans-serif;animation:npIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes npIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes npUp{from{transform:translateY(100%)}to{transform:none}}
+.np-grab{display:none}
+.np-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:18px 18px 12px}
+.np-hd-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.bl-app .np-t{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:22px;line-height:28px;font-weight:900;color:#101114}
+.np-sub{font-size:14px;line-height:20px;color:#52525B}
+.bl-app .np-all{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.bl-app .np-all.off{background:#F4F4F5;color:#71717A;cursor:default}
+.bl-app .np-x{width:36px;height:36px;border:0;border-radius:999px;background:#F4F4F5;color:#101114;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.bl-app .np-x:hover{background:#E4E4E7}
+.np-all svg,.np-x svg,.np-wk-cta svg,.np-cta svg,.np-set-h svg,.np-ic svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.np-all svg{width:18px;height:18px;stroke-width:2.4}
+.np-x svg{width:18px;height:18px;stroke-width:2.6}
+.np-seg{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:2px 18px 14px}
+.np-seg::-webkit-scrollbar{display:none}
+.bl-app .np-seg button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:999px;background:#F4F4F5;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:800;cursor:pointer}
+.bl-app .np-seg button.on{background:#101114;color:#FFE000}
+.np-seg b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E31B23;color:#FFFFFF;font-size:14px;line-height:20px;text-align:center}
+.np-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 14px;box-shadow:inset 0 1px 0 rgba(16,17,20,.08)}
+.bl-app .np-wk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 8px 2px;padding:14px 16px;border-radius:18px;background:#101114;color:#F5F5F5;text-decoration:none}
+.np-wk-l{display:flex;align-items:center;gap:10px;min-width:0}
+.np-wk-k{font-size:15px;line-height:22px;font-weight:900;white-space:nowrap}
+.np-wk-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.np-wk-d{font-size:14px;line-height:20px;color:#A1A1AA}
+.np-wk-cta{display:inline-flex;align-items:center;gap:2px;font-size:14px;line-height:20px;font-weight:900;color:#FFE000;white-space:nowrap}
+.np-wk-cta svg{width:16px;height:16px;stroke-width:2.6}
+.bl-app .np-grp-h{margin:14px 10px 6px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:900;color:#52525B}
+.np-item{display:flex;gap:12px;padding:12px 10px;border-radius:16px;cursor:pointer;transition:background .2s}
+.np-item + .np-item{margin-top:2px}
+.np-item.unread{background:#FFFBE0}
+.np-item:hover{background:#FFF6B8}
+.np-ic{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;flex:0 0 auto;background:#F4F4F5;color:#101114}
+.np-ic svg{width:20px;height:20px;stroke-width:2}
+.np-ic.y{background:#FFE000}
+.np-ic.k{background:#101114;color:#FFE000}
+.np-ic.r{background:#E31B23;color:#FFFFFF}
+.np-ic.ip{display:block;overflow:hidden}
+.np-ic.ip img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%}
+.np-ic.ph{background:#F4F4F5}
+.np-ic.ph img{object-fit:contain;object-position:50% 50%;padding:5px;box-sizing:border-box}
+.np-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.np-it{display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:22px}
+.np-it b{font-weight:900}
+.np-dot{width:8px;height:8px;margin-top:7px;border-radius:999px;background:#E31B23;flex:0 0 auto}
+.bl-app .np-p{margin:0;font-size:14px;line-height:21px;color:#3F3F46}
+.np-meta{font-size:14px;line-height:20px;color:#71717A}
+.bl-app .np-cta{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #101114;color:#101114;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.bl-app .np-cta.y{background:#FFE000;box-shadow:none}
+.np-cta svg{width:16px;height:16px;stroke-width:2.6}
+.np-empty{margin:14px 8px 0;padding:28px 16px;border-radius:18px;background:#F4F4F5;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.np-empty b{font-size:16px;font-weight:900}
+.bl-app .np-empty p{margin:0;font-size:14px;color:#52525B}
+.np-set{margin:12px 8px 0;border-radius:16px;background:#F4F4F5}
+.bl-app .np-set-h{width:100%;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:0;background:transparent;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:800;cursor:pointer}
+.np-set-h > span{flex:1;text-align:left}
+.np-set-h svg{width:20px;height:20px;stroke-width:2}
+.np-set-h .np-chev{transition:transform .2s}
+.np-set-h[aria-expanded="true"] .np-chev{transform:scaleY(-1)}
+.np-set-b{padding:0 14px 10px}
+.np-sw{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;box-shadow:inset 0 -1px 0 rgba(16,17,20,.08)}
+.np-sw > span{flex:1;min-width:0;display:flex;flex-direction:column}
+.np-sw b{font-size:15px;font-weight:800}
+.np-sw small{font-size:14px;line-height:20px;color:#52525B}
+.np-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.np-sw i{position:relative;width:48px;height:28px;border-radius:999px;background:#D4D4D8;flex:0 0 auto;transition:background .2s}
+.np-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.np-sw input:checked + i{background:#101114}
+.np-sw input:checked + i::after{transform:translateX(20px);background:#FFE000}
+.np-sw input:focus-visible + i{outline:3px solid #101114;outline-offset:2px}
+.bl-app .np-set-n{margin:10px 0 4px;font-size:14px;line-height:21px;color:#52525B}
+@media (prefers-reduced-motion:reduce){.np-pop{animation:none}}
+@media (max-width:767px){
+.np-scrim{background:rgba(16,17,20,.5)}
+.np-pop{top:auto !important;right:0 !important;left:0;bottom:0;width:auto;max-height:86vh;border-radius:24px 24px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.3);animation:npUp .3s cubic-bezier(.22,1,.36,1)}
+.np-grab{display:block;width:44px;height:5px;margin:10px auto 0;border-radius:999px;background:#D4D4D8;flex:0 0 auto}
+.np-hd{padding:10px 16px 12px}
+.np-seg{padding:2px 16px 14px}
+.np-body{padding:0 8px calc(16px + env(safe-area-inset-bottom))}
+.bl-app .np-wk{flex-direction:column;align-items:stretch;gap:8px}
+.np-wk-r{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+/* ===== 球迷资料卡 ===== */
+.bl-app [data-up]{cursor:pointer}
+.bl-app [data-up]:focus-visible{outline:3px solid #FFE000;outline-offset:2px}
+.up-scrim{position:fixed;inset:0;z-index:600;background:rgba(16,17,20,.6)}
+.up-pop{position:fixed;z-index:610;top:50%;left:50%;transform:translate(-50%,-50%);width:540px;max-width:calc(100vw - 32px);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:28px;background:#FFFFFF;color:#101114;box-shadow:0 0 0 3px #101114,0 10px 0 3px #101114,0 30px 60px rgba(0,0,0,.45);overflow:hidden;font-family:"Noto Sans SC",sans-serif;animation:upIn .26s cubic-bezier(.22,1,.36,1)}
+@keyframes upIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes upUp{from{transform:translateY(100%)}to{transform:none}}
+.up-grab{display:none}
+.up-hd{position:relative;flex:0 0 auto;padding:24px 24px 20px;background:#FFE000;color:#101114;overflow:hidden}
+.up-wm{position:absolute;right:-28px;top:-24px;width:190px;height:190px;object-fit:contain;opacity:.16;pointer-events:none}
+.bl-app .up-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border:0;border-radius:999px;background:#101114;color:#FFE000;display:grid;place-items:center;cursor:pointer}
+.up-x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round}
+.up-me-row{position:relative;display:flex;align-items:center;gap:18px;padding-right:44px}
+.up-avw{position:relative;flex:0 0 auto;padding-bottom:10px}
+.up-av{width:80px;height:80px;border-radius:22px;display:grid;place-items:center;font-size:36px;font-weight:900;color:#FFFFFF;box-shadow:0 0 0 3px #101114,0 5px 0 3px #101114}
+.up-av.c1{background:#5B3E6E}.up-av.c2{background:#6E3B36}.up-av.c3{background:#2E5254}.up-av.c4{background:#6A5230}.up-av.c5{background:#384E6E}.up-av.c6{background:#5A2F45}
+.up-lv{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:999px;background:#101114;color:#FFE000;font-size:14px;line-height:24px;font-weight:900;white-space:nowrap}
+.up-id{position:relative;min-width:0;display:flex;flex-direction:column;gap:6px}
+.bl-app .up-nm{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:28px;line-height:34px;font-weight:900;color:#101114;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-club{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:700;color:#3F3F46}
+.up-club img{width:20px;height:20px;object-fit:contain}
+.up-tags{display:flex;flex-wrap:wrap;gap:6px}
+.up-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;color:#101114;font-size:14px;font-weight:800}
+.up-tag.k{background:#101114;color:#FFE000}
+.bl-app a.up-tag-a{gap:2px;text-decoration:none;transition:transform .15s}
+.bl-app a.up-tag-a:hover{transform:translateY(-1px);box-shadow:0 3px 0 rgba(16,17,20,.3)}
+.up-tag-a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.up-flash{animation:upFlash 1.8s ease-out}
+@keyframes upFlash{0%,40%{box-shadow:0 0 0 4px #FFE000,0 0 28px rgba(255,224,0,.8)}100%{box-shadow:0 0 0 0 rgba(255,224,0,0)}}
+.up-like-row{position:relative;display:flex;align-items:center;gap:12px;margin-top:18px}
+.bl-app .up-like{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(16,17,20,.25);transition:transform .15s,background .2s}
+.bl-app .up-like:active{transform:translateY(2px)}
+.up-like svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linejoin:round}
+.bl-app .up-like.on{background:#E31B23;color:#FFFFFF}
+.up-like.on svg{fill:currentColor;animation:upPop .35s cubic-bezier(.22,1.6,.36,1)}
+@keyframes upPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.bl-app .up-like[disabled]{background:rgba(16,17,20,.12);color:#3F3F46;box-shadow:none;cursor:default}
+.up-likes{display:inline-flex;align-items:baseline;gap:4px;font-size:14px;font-weight:700;color:#3F3F46}
+.up-likes b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:28px;line-height:28px;font-weight:900;color:#101114}
+.up-login{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:#101114;color:#F5F5F5;font-size:14px}
+.bl-app .up-login a{color:#FFE000;font-weight:900;text-decoration:none;white-space:nowrap}
+.up-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.up-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#101114;color:#F5F5F5;padding:20px 12px 14px}
+.up-st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+.up-st + .up-st{box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
+.bl-app .up-st b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:58px;line-height:56px;font-weight:900;color:#FFE000;text-shadow:0 0 20px rgba(255,224,0,.4)}
+.up-st b small{margin-left:3px;font-family:"Noto Sans SC",sans-serif;font-style:normal;font-size:18px;font-weight:900;color:#FFE000;text-shadow:none}
+.bl-app .up-st b span{font:inherit;color:inherit;margin:0;padding:0;text-shadow:inherit}
+.up-st > span{margin-top:4px;font-size:14px;line-height:20px;font-weight:700;color:#D4D4D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.up-8{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 4px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.up-8-k{font-size:14px;font-weight:900;white-space:nowrap;color:#F5F5F5}
+.up-8cks{gap:5px}
+.up-sec{padding:4px 24px 24px}
+.bl-app .up-h{display:flex;align-items:baseline;gap:8px;margin:20px 0 10px;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#101114}
+.up-h small{font-size:14px;font-weight:700;color:#71717A}
+.up-wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.up-wk-c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 12px;border-radius:18px;box-shadow:inset 0 0 0 2px #101114;text-align:center;min-width:0}
+.up-wk-k{font-size:14px;line-height:20px;font-weight:800;color:#52525B}
+.up-wk-m{display:flex;align-items:center;gap:10px}
+.up-wk-m img{width:34px;height:34px;object-fit:contain}
+.up-wk-m i{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:16px;font-weight:900;color:#A1A1AA}
+.up-wk-n{font-size:14px;line-height:20px;color:#52525B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.up-wk-a{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:4px;border-radius:12px;background:#FFE000;color:#101114;font-weight:900}
+.up-wk-a.t{font-size:18px}
+.up-wk-a.s{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:32px;letter-spacing:.02em}
+.up-wk-a.none{background:#F4F4F5;color:#71717A;font-size:15px;font-family:"Noto Sans SC",sans-serif;font-style:normal}
+.bl-app .up-note{margin:8px 0 0;font-size:14px;line-height:20px;color:#71717A}
+.up-hist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.up-hc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 8px;border-radius:14px;background:#F4F4F5}
+.up-hc:last-child{background:#FFFBE0;box-shadow:inset 0 0 0 2px #101114}
+.up-hc-r{font-size:14px;line-height:20px;font-weight:800;color:#52525B}
+.up-m{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;box-sizing:border-box}
+.up-m svg{width:16px;height:16px;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;display:none}
+.up-m.ok{background:#FFE000;border:2px solid #101114}
+.up-m.ok .i-ok{display:block;stroke:#101114}
+.up-m.bad{background:#E31B23;border:2px solid #E31B23}
+.up-m.bad .i-bad{display:block;stroke:#FFFFFF}
+.up-hc-s{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:20px;line-height:22px;font-weight:900;color:#101114}
+.bl-app .up-cta{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin-top:18px;border-radius:999px;background:#101114;color:#FFE000;font-size:15px;font-weight:900;text-decoration:none}
+.up-cta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.up-pop,.up-like.on svg{animation:none}}
+@media (max-width:767px){
+.up-pop{top:auto;left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;max-height:90vh;border-radius:24px 24px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.35);animation:upUp .3s cubic-bezier(.22,1,.36,1)}
+.up-grab{display:block;position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:999px;background:rgba(16,17,20,.35);z-index:3}
+.up-hd{padding:26px 16px 16px}
+.up-wm{width:150px;height:150px}
+.up-me-row{gap:14px}
+.up-av{width:64px;height:64px;font-size:28px;border-radius:18px}
+.bl-app .up-nm{font-size:22px;line-height:28px}
+.up-stats{padding:14px 4px 12px}
+.bl-app .up-st b{font-size:42px;line-height:42px}
+.up-st b small{font-size:15px}
+.up-8{flex-direction:column;align-items:stretch;gap:8px;padding:12px 10px 0}
+.up-8cks{justify-content:space-between}
+.up-sec{padding:2px 16px calc(20px + env(safe-area-inset-bottom))}
+.up-wk-c{padding:12px 8px 10px}
+.up-wk-m img{width:28px;height:28px}
+.up-wk-a.t{font-size:16px}
+.up-wk-a.s{font-size:28px}
+.up-hist{gap:4px}
+.up-m{width:26px;height:26px}
+}
+
+/* ===== 换页过场：黑色圆圈从中间展开 / 收开 ===== */
+.tr-ov{position:fixed;inset:0;z-index:2000;pointer-events:none;visibility:hidden;overflow:hidden}
+.tr-ov.on{visibility:visible;pointer-events:auto}
+.tr-c,.tr-h{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%)}
+.tr-c{background:#101114;box-shadow:0 0 0 14px #FFE000}
+.tr-h{display:none;background:transparent;box-shadow:0 0 0 14px #FFE000,0 0 0 200vmax #101114}
+/* 离开：黑色圆圈从中间撑满画面 */
+.tr-ov.cover .tr-c{animation:trGrow .5s cubic-bezier(.7,0,.25,1) forwards}
+/* 到达：黑幕中间开一个圆洞，越开越大露出新页面 */
+.tr-ov.reveal .tr-c{display:none}
+.tr-ov.reveal .tr-h{display:block;animation:trOpen .58s cubic-bezier(.65,0,.3,1) .08s forwards}
+@keyframes trGrow{from{width:0;height:0}to{width:170vmax;height:170vmax}}
+@keyframes trOpen{from{width:0;height:0}to{width:170vmax;height:170vmax}}
+@media (max-width:767px){
+.tr-c{box-shadow:0 0 0 10px #FFE000}
+.tr-h{box-shadow:0 0 0 10px #FFE000,0 0 0 200vmax #101114}
+}
+@media (prefers-reduced-motion:reduce){.tr-ov{display:none}}
+/* [/common-ui] */
 </style>
 </head>
 <body>
-<template id="dc-template" data-props='{"$preview":{"width":1440,"height":3150}}'>
-<div class="bl-app" style="background:#FFE000;color:#101114">
+<template id="dc-template" data-props='{"auth":{"editor":"enum","options":["auto","in","out"],"default":"auto"},"$preview":{"width":1440,"height":3150}}'>
+<div class="bl-app {{ authCls }}" style="background:#FFE000;color:#101114">
 
-<div class="bl-demo"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>原型演示 V1.0</b> · 排名、球迷身份与统计均为演示数据；榜单计算方式待主办方确认</span></div>
+<div class="bl-demo"><svg class="ic ic16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><b>原型演示 V1.0</b> · 8 连胜挑战：题目、人数、连胜与名单均为演示数据；活动日期与奖品细节待确认</span></div>
 
 <header class="bl-top">
 <div class="bl-top-in">
@@ -294,37 +561,33 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </a>
 <nav class="bl-nav" aria-label="主导航" onClick="{{ gnClick }}" onPointerOver="{{ gnOver }}" onPointerLeave="{{ gnLeave }}"><svg class="gn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gnGoo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"></feColorMatrix></filter></svg><span class="gn-goo" aria-hidden="true"><i class="gn-pill"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i><i class="gn-d"></i></span><i class="gn-hov" aria-hidden="true"></i>
 <a href="{{ L.Main }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a class="x-ugc" href="{{ L.Community }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
 <a href="{{ L.Predictions }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>预测</a>
-<a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>连胜榜</a>
+<a href="{{ L.Profile }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>个人</a>
 </nav>
 <div class="bl-top-r">
-<button class="bl-icon-btn" aria-label="通知，3 条未读" onClick="{{ notice }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bl-dot"></span></button>
-<a class="bl-me" href="{{ L.Profile }}" aria-label="我的主页"><span class="bl-av sm av5">凯</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">阿凯</span></a>
+<button class="bl-icon-btn need-auth np-bell" aria-label="{{ npBellLabel }}" aria-haspopup="dialog" aria-expanded="{{ npExp }}" onClick="{{ npToggle }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{ npHasUnread }}" hint-placeholder-val="{{ true }}"><span class="bl-dot"></span></sc-if></button>
+<a class="bl-me need-auth" href="{{ L.Profile }}" aria-label="我的战绩"><span class="bl-av sm av5">{{ meIni }}</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">{{ meName }}</span></a>
+<a class="bl-login guest-only" href="{{ L.Login }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>登录 / 注册</a>
 </div>
 </div>
 </header>
 
 <main class="bl-wrap lb-page">
 <div class="lb-cols">
-<section class="lb-main lb-arena" aria-label="排行榜">
-<span class="lb-ghost" aria-hidden="true">TOP OF THE CLASS</span>
+<section class="lb-main lb-arena" aria-label="当前连胜榜">
+<span class="lb-ghost" aria-hidden="true">8 IN A ROW</span>
 <div class="lb-a-top">
 <div class="lb-a-ttl"><h1 class="lb-logo">LEADERBOARD</h1></div>
-<button class="lb-filt" aria-label="筛选榜单，当前 {{ boardTitle }}" onClick="{{ openSheet }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10"></path><path d="M18 6h2"></path><circle cx="16" cy="6" r="2"></circle><path d="M4 12h4"></path><path d="M12 12h8"></path><circle cx="10" cy="12" r="2"></circle><path d="M4 18h10"></path><path d="M18 18h2"></path><circle cx="16" cy="18" r="2"></circle></svg>筛选</button>
-<div class="bl-seg lb-per" role="tablist" aria-label="榜单周期">
-<button class="{{ monCls }}" role="tab" aria-selected="{{ isMon }}" onClick="{{ setMon }}">月榜 · 12月</button>
-<button class="{{ seaCls }}" role="tab" aria-selected="{{ isSea }}" onClick="{{ setSea }}">赛季榜 · 2026/27</button>
-</div>
+<a class="lb-8link" href="{{ L.Rules }}">连胜怎么算<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
 </div>
 <div class="lb-a-sub">
-<h2 class="lb-glow">{{ boardTitle }}</h2>
-<p class="lb-upd">统计至 12月6日 23:00 · 每小时更新（演示）</p>
+<h2 class="lb-glow">当前连胜榜</h2>
+<p class="lb-upd">统计至英超第 17 轮 · 12月22日（周二）18:00 更新（演示）</p>
 </div>
 <div class="lb-podium" aria-label="前三名">
 <sc-for list="{{ podium }}" as="u" hint-placeholder-count="3">
-<article class="lb-pod {{ u.pcls }} border-glow-card {{ u.glowCls }}" aria-label="{{ u.aria }}" onPointerMove="{{ glowMove }}">
+<article class="lb-pod {{ u.pcls }} border-glow-card {{ u.glowCls }}" aria-label="{{ u.aria }}，查看资料" onPointerMove="{{ glowMove }}" data-up="{{ u.name }}" data-cl="{{ u.club }}" data-sn="{{ u.n }}" data-ok="{{ u.ok }}" data-rk="{{ u.rank }}" tabindex="0" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}">
 <span class="edge-light" aria-hidden="true"></span>
 <span class="lb-pod-ghost" aria-hidden="true">{{ u.ord }}</span>
 <div class="lb-pod-av">
@@ -333,70 +596,80 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <img class="lb-club" src="{{ u.logo }}" alt="{{ u.clubName }}队徽">
 </div>
 <div class="lb-pod-name bl-ell">{{ u.name }}</div>
-<div class="lb-pod-score"><div class="lb-pod-val">{{ u.val }}</div><span class="lb-pod-lab">{{ metricLabel }}</span></div>
-<div class="lb-pod-meta"><span class="lb-pod-lv">LV.{{ u.lv }}</span><span>{{ u.sub }}</span></div>
+<div class="lb-pod-score"><div class="lb-pod-val">{{ u.n }}<small>题</small></div><span class="lb-pod-lab">当前连胜</span></div>
+<div class="lb-pod-meta"><sc-if value="{{ u.hit }}" hint-placeholder-val="{{ true }}"><span class="lb-pod-lv">8 连胜达成</span></sc-if><span>{{ u.sub }}</span></div>
 </article>
 </sc-for>
 </div>
-<div class="lb-list" role="table" aria-label="第 4 至 20 名与我的排名">
+<div class="lb-list" role="table" aria-label="第 4 至 20 名与我的名次">
 <sc-for list="{{ rest }}" as="u" hint-placeholder-count="17">
-<div class="lb-row" role="row">
-<span class="lb-hex" role="cell"><b>{{ u.rank }}</b></span>
+<div class="lb-row" role="row" aria-label="查看 {{ u.name }} 的资料" data-up="{{ u.name }}" data-cl="{{ u.club }}" data-sn="{{ u.n }}" data-ok="{{ u.ok }}" data-rk="{{ u.rank }}" tabindex="0" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}">
+<span class="lb-hex" role="cell" aria-label="{{ u.rankAria }}"><b>{{ u.rank }}</b></span>
 <span class="bl-av lb-sq {{ u.avc }}">{{ u.ini }}</span>
-<span class="lb-who" role="cell"><span class="lb-nm"><b class="bl-ell">{{ u.name }}</b><span class="lb-lv">LV.{{ u.lv }}</span><span class="lb-tr {{ u.trCls }}" aria-label="{{ u.trAria }}">{{ u.tr }}</span></span><span class="lb-sub"><img class="lb-tl" src="{{ u.logo }}" alt="">{{ u.clubName }} · {{ u.sub }}</span></span>
-<span class="lb-score" role="cell"><small>{{ metricLabel }}</small><b>{{ u.val }}</b></span>
+<span class="lb-who" role="cell"><span class="lb-nm"><b class="bl-ell">{{ u.name }}</b><sc-if value="{{ u.tie }}" hint-placeholder-val="{{ false }}"><span class="lb-tie">并列</span></sc-if></span><span class="lb-sub"><img class="lb-tl" src="{{ u.logo }}" alt="">{{ u.clubName }} · {{ u.sub }}</span></span>
+<span class="lb-score" role="cell"><small>连胜</small><b>{{ u.n }}<span class="lb-u">题</span></b></span>
 </div>
 </sc-for>
-<div class="lb-gap" aria-hidden="true">• • •</div>
-<div class="lb-row me" role="row">
+<div class="lb-gap need-auth" aria-hidden="true">• • •</div>
+<div class="lb-row me need-auth" role="row" aria-label="查看我的资料卡" data-up="me" data-me="1" tabindex="0" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}">
 <span class="lb-you" aria-hidden="true">YOU</span>
-<span class="lb-hex" role="cell" aria-label="我的排名 {{ me.rank }}"><b>{{ me.rankN }}</b></span>
-<span class="bl-av lb-sq av5">凯</span>
-<span class="lb-who" role="cell"><span class="lb-nm"><b class="bl-ell">阿凯（我）</b><span class="lb-lv">LV.12</span></span><span class="lb-sub"><img class="lb-tl" src="assets/logos/MUN.webp" alt="">曼联 · {{ me.sub }}</span></span>
-<span class="lb-score" role="cell"><small>{{ metricLabel }}</small><b>{{ me.val }}</b></span>
+<span class="lb-hex" role="cell" aria-label="我的名次 第 {{ me.rank }} 名，并列"><b>{{ me.rank }}</b></span>
+<span class="bl-av lb-sq av5">{{ meIni }}</span>
+<span class="lb-who" role="cell"><span class="lb-nm"><b class="bl-ell">{{ meName }}（我）</b><span class="lb-tie">并列</span></span><span class="lb-sub"><img class="lb-tl" src="{{ me.logo }}" alt="">{{ me.clubName }} · {{ me.sub }}</span></span>
+<span class="lb-score" role="cell"><small>连胜</small><b>{{ me.n }}<span class="lb-u">题</span></b></span>
 </div>
 </div>
-<p class="lb-rule">{{ ruleLine }}</p>
-<div class="lb-tabs" role="tablist" aria-label="榜单类别">
-<button class="{{ catStreakCls }}" role="tab" aria-selected="{{ catIsStreak }}" onClick="{{ setStreak }}">连胜</button>
-<button class="{{ catAccCls }}" role="tab" aria-selected="{{ catIsAcc }}" onClick="{{ setAcc }}">胜率</button>
-<button class="x-ugc {{ catBoostCls }}" role="tab" aria-selected="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
-</div>
+<p class="lb-rule">按当前连胜排序，连胜相同名次并列。答错或漏答一题，连胜就归零。</p>
 </section>
 
 <aside class="lb-side">
-<div class="bl-card">
-<span class="bl-kicker">My rank · {{ periodShort }}</span>
+<div class="bl-card guest-only">
+<span class="bl-kicker">My streak</span>
+<h2 class="bl-zh-h3" style="font-size:20px;margin-top:6px">登录后看你的连胜</h2>
+<p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:8px">用手机号登录。每轮结算后，你的当前连胜和名次会显示在这里。</p>
+<div class="bl-row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
+<a class="bl-btn bl-btn-y bl-grow" href="{{ L.Login }}">手机号登录</a>
+<a class="bl-btn bl-btn-s" href="{{ L.Predictions }}">先看本周两题</a>
+</div>
+</div>
+<div class="bl-card need-auth">
+<span class="bl-kicker">My streak</span>
 <div class="bl-row" style="gap:16px;margin-top:14px">
-<span class="bl-av lg av5">凯</span>
-<div><div class="bl-zh-label bl-sec">我的{{ metricLabel }}排名</div><div class="bl-score-xl bl-y" style="margin-top:4px">{{ me.rank }}</div></div>
+<span class="bl-av lg av5">{{ meIni }}</span>
+<div><div class="bl-zh-label bl-sec">我的名次</div><div class="bl-row" style="gap:8px;align-items:baseline;margin-top:4px"><span class="bl-score-xl bl-y">#{{ me.rank }}</span><span class="lb-tie">并列</span></div></div>
 </div>
 <div class="bl-in" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px">
-<div><div class="bl-zh-label bl-sec">{{ metricLabel }}</div><div class="bl-stat" style="margin-top:6px">{{ me.val }}</div></div>
-<div><div class="bl-zh-label bl-sec">较上周</div><div class="bl-stat bl-ok" style="margin-top:6px"><span class="bl-row" style="gap:4px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>{{ me.up }}</span></div></div>
+<div><div class="bl-zh-label bl-sec">当前连胜</div><div class="bl-stat" style="margin-top:6px">{{ me.val }}</div></div>
+<div><div class="bl-zh-label bl-sec">距离 8 连胜</div><div class="bl-stat bl-y" style="margin-top:6px">还差 {{ me.left }} 题</div></div>
 </div>
-<p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:14px">{{ me.gap }}</p>
+<div class="ck-row lb-8cks" role="img" aria-label="连胜进度 {{ me.n }} / 8"><sc-for list="{{ me.slots }}" as="d" hint-placeholder-count="8"><span class="ck sm {{ d.cls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>{{ d.n }}</b></span></sc-for></div>
+<p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:12px">本周两题都答对，连胜就到 7；下周再对 1 题，就能参加 iPhone 18 Pro Max 抽奖。</p>
 <div class="bl-row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
-<a class="bl-btn bl-btn-y bl-grow" href="{{ L.Predictions }}">去预测，冲榜</a>
-<a class="x-ugc bl-btn bl-btn-s" href="{{ L.Composer }}">晒我的排名</a>
+<a class="bl-btn bl-btn-y bl-grow" href="{{ L.Predictions }}">去答本周两题</a>
+<a class="bl-btn bl-btn-s" href="{{ L.Profile }}">我的战绩</a>
 </div>
+</div>
+
+<div class="bl-card c lb-8card">
+<div class="bl-ch-t" style="margin-bottom:10px"><span class="bl-kicker">8 in a row</span><h2 class="bl-zh-h3" style="font-size:18px">8 连胜大奖</h2></div>
+<div class="lb-8prize"><div><b>iPhone 18 Pro Max 抽奖</b><span>共 1 部 · 抽奖时间待定</span></div><img class="lb-8ip" src="assets/img/prize-iphone-bust.webp" alt="阿碌学长举着 iPhone" draggable="false"></div>
+<p class="bl-zh bl-sec" style="font-size:14px;line-height:22px;margin-top:12px">连续答对 8 题即可参加抽奖。达成后资格会记录下来，之后连胜归零也不会取消。</p>
+<div class="lb-8hd"><span>已达成 8 连胜</span><b>{{ hitCount }} 位</b></div>
+<sc-for list="{{ hits }}" as="h" hint-placeholder-count="3">
+<div class="lb-8row" role="button" aria-label="查看 {{ h.name }} 的资料" data-up="{{ h.name }}" data-cl="{{ h.club }}" data-sn="{{ h.n }}" data-ok="{{ h.ok }}" data-rk="{{ h.rank }}" data-tag="8 连胜达成" tabindex="0" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}"><span class="bl-av sm {{ h.avc }}">{{ h.ini }}</span><b class="bl-ell">{{ h.name }}</b><span>{{ h.when }}</span></div>
+</sc-for>
+<p class="bl-cap bl-mut bl-zh" style="margin-top:10px">资格需经审核，名单为演示数据。</p>
 </div>
 
 <div class="bl-card c lb-rules">
 <div class="bl-ch-t" style="margin-bottom:10px"><span class="bl-kicker">How it ranks</span><h2 class="bl-zh-h3" style="font-size:18px">榜单说明</h2></div>
 <div class="bl-stack" style="gap:12px">
-<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>连胜：</b><span class="bl-sec">连续猜中比赛胜负的场次，猜错即重新计算。</span></p></div>
-<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>胜率：</b><span class="bl-sec">猜中胜负场次 ÷ 已结算预测场次；月榜需至少 20 场才上榜（演示门槛）。</span></p></div>
-<div class="x-ugc bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>助力（人气）：</b><span class="bl-sec">反映球迷在球迷区获得的支持，具体计算方式待定。</span></p></div>
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 auto;margin-top:2px;width:20px;height:20px;stroke:#FFE000;fill:none;stroke-width:2.4"><path d="M20 6 9 17l-5-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>当前连胜：</b><span class="bl-sec">按页面标明的题序，连续答对的题数。答错或漏答一题即归零。</span></p></div>
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 auto;margin-top:2px;width:20px;height:20px;stroke:#FFE000;fill:none;stroke-width:2.4"><path d="M20 6 9 17l-5-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>名次并列：</b><span class="bl-sec">连胜相同的球迷名次相同，下一个名次顺延。</span></p></div>
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 auto;margin-top:2px;width:20px;height:20px;stroke:#FFE000;fill:none;stroke-width:2.4"><path d="M20 6 9 17l-5-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>更新时间：</b><span class="bl-sec">每轮比赛结算后更新，一般在周二。</span></p></div>
+<div class="bl-row" style="align-items:flex-start;gap:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 auto;margin-top:2px;width:20px;height:20px;stroke:#FFE000;fill:none;stroke-width:2.4"><path d="M20 6 9 17l-5-5"></path></svg><p class="bl-zh" style="font-size:14px;line-height:22px"><b>显示内容：</b><span class="bl-sec">榜上只显示昵称和主队，不显示手机号和答案。</span></p></div>
 </div>
-</div>
-
-<div class="bl-card c">
-<div class="bl-ch-t" style="margin-bottom:6px"><span class="bl-kicker">Badges</span><h2 class="bl-zh-h3" style="font-size:18px">榜单徽章</h2></div>
-<div class="lb-badge"><span class="lb-badge-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span><div class="bl-grow"><b class="bl-zh" style="font-size:14px">月榜 Top 3</b><div class="bl-cap bl-mut">每月前三名获得限定徽章</div></div><span class="bl-tag">未获得</span></div>
-<div class="lb-badge"><span class="lb-badge-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span><div class="bl-grow"><b class="bl-zh" style="font-size:14px">月榜 Top 100</b><div class="bl-cap bl-mut">还差 28 名</div></div><span class="bl-tag">进行中</span></div>
-<div class="lb-badge"><span class="lb-badge-ic got"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><div class="bl-grow"><b class="bl-zh" style="font-size:14px">连胜达人</b><div class="bl-cap bl-mut">单月连胜达到 8 场</div></div><span class="bl-tag bl-tag-y">已获得</span></div>
-<p class="bl-cap bl-mut bl-zh" style="margin-top:8px">排名与徽章是荣誉奖励，不涉及任何现金或实物兑换。</p>
+<a class="bl-btn bl-btn-s" href="{{ L.Rules }}" style="margin-top:16px;width:100%">看完整规则</a>
 </div>
 </aside>
 </div>
@@ -413,51 +686,141 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="y-foot-r">
 <p class="y-ig-h">Follow us</p>
 <div class="y-soc">
-<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
+<div class="y-soc-card"><span class="y-ig-av"><img src="assets/img/epl-classmate-badge.png" alt=""></span><span class="y-soc-t"><b>英超同学会</b><small>@epl_classmate</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/epl_classmate/" target="_blank" rel="noopener" aria-label="英超同学会 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/EPLClassMate" target="_blank" rel="noopener" aria-label="英超同学会 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a><a class="y-soc-b tg" href="https://t.me/EPLClassmate" target="_blank" rel="noopener" aria-label="英超同学会 Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21.4 3.7 2.8 10.9c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.4-1.7Zm-3.9 3.7-8 7.2-.3 3.3-1.5-4.7 9.3-5.9c.4-.3.9-.2.5.1Z"></path></svg></a></span></div>
 <div class="y-soc-card"><span class="y-ig-av w"><img src="assets/img/ball-lah-mark.png" alt=""></span><span class="y-soc-t"><b>開波啦</b><small>@ball_lah</small></span><span class="y-soc-btns"><a class="y-soc-b ig" href="https://www.instagram.com/ball_lah/" target="_blank" rel="noopener" aria-label="開波啦 Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r=".6" fill="#FFFFFF"></circle></svg></a><a class="y-soc-b fb" href="https://www.facebook.com/footballlah" target="_blank" rel="noopener" aria-label="開波啦 Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"></path></svg></a></span></div>
 </div>
 </div>
 </div>
 <div class="y-foot-row">
-<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a class="x-ugc" href="{{ L.Community }}">球迷区</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">排行榜</a><a href="{{ L.Profile }}">我的</a></nav>
-<p class="bl-cap bl-zh" style="color:#A1A1AA">健康竞争 · 免费参与，无投注、无赔率、无现金奖励 · 原型演示数据</p>
+<nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">连胜榜</a><a href="{{ L.Profile }}">我的战绩</a><a href="{{ L.Rules }}">规则</a></nav>
+<p class="bl-cap bl-zh" style="color:#A1A1AA">免费参与，不涉及任何投注 · 题目、人数与名单为原型演示数据</p>
 </div>
 </div>
 </footer>
 
 <nav class="bl-bnav" aria-label="底部导航">
 <a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
-<a class="x-ugc" href="{{ L.Community }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>球迷区</a>
+<a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>连胜榜</a>
 <a class="mid-a" href="{{ L.Predictions }}"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
-<a class="on" href="{{ L.Leaderboard }}" aria-current="page"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>排行榜</a>
-<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>我的</a>
+<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>战绩</a>
+<a href="{{ L.Rules }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path></svg>规则</a>
 </nav>
 
-<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
-<div class="lb-sheet-wrap">
-<button class="lb-scrim" aria-label="关闭筛选" onClick="{{ closeSheet }}"></button>
-<div class="lb-sheet" role="dialog" aria-modal="true" aria-label="筛选榜单">
-<span class="lb-sh-grab" aria-hidden="true"></span>
-<div class="lb-sh-hd"><h2>筛选榜单</h2><button class="lb-sh-x" aria-label="关闭" onClick="{{ closeSheet }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
-<div class="lb-sh-lab">榜单周期</div>
-<div class="lb-sh-opts">
-<button class="{{ monCls }}" aria-pressed="{{ isMon }}" onClick="{{ setMon }}">月榜 · 12月</button>
-<button class="{{ seaCls }}" aria-pressed="{{ isSea }}" onClick="{{ setSea }}">赛季榜 · 2026/27</button>
-</div>
-<div class="lb-sh-lab">榜单类别</div>
-<div class="lb-sh-opts c3">
-<button class="{{ catStreakCls }}" aria-pressed="{{ catIsStreak }}" onClick="{{ setStreak }}">连胜</button>
-<button class="{{ catAccCls }}" aria-pressed="{{ catIsAcc }}" onClick="{{ setAcc }}">胜率</button>
-<button class="x-ugc {{ catBoostCls }}" aria-pressed="{{ catIsBoost }}" onClick="{{ setBoost }}">助力</button>
-</div>
-<button class="lb-sh-done" onClick="{{ closeSheet }}">完成</button>
-</div>
-</div>
-</sc-if>
 
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
 <div class="bl-toast" role="status"><svg class="ic bl-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{ toast }}</div>
 </sc-if>
+<!-- 通知弹窗（铃铛） -->
+<sc-if value="{{ npOpen }}" hint-placeholder-val="{{ false }}">
+<div class="np-scrim" onClick="{{ npClose }}"></div>
+<section class="np-pop" role="dialog" aria-labelledby="np-t" style="top: {{ npTop }}px; right: {{ npRight }}px">
+<span class="np-grab" aria-hidden="true"></span>
+<div class="np-hd">
+<div class="np-hd-t"><h2 class="np-t" id="np-t">通知</h2><span class="np-sub">{{ npLine }}</span></div>
+<button class="np-all {{ npAllCls }}" aria-disabled="{{ npNoUnread }}" onClick="{{ npReadAll }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg><span>全部已读</span></button>
+<button class="np-x" aria-label="关闭通知" onClick="{{ npClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div class="np-seg" role="tablist" aria-label="通知类型"><sc-for list="{{ npFilters }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}<sc-if value="{{ f.hasN }}" hint-placeholder-val="{{ false }}"><b>{{ f.n }}</b></sc-if></button></sc-for></div>
+<div class="np-body">
+<sc-for list="{{ npGroups }}" as="g" hint-placeholder-count="2">
+<div class="np-grp">
+<h3 class="np-grp-h">{{ g.label }}</h3>
+<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="2">
+<div class="np-item {{ n.cls }}" onClick="{{ n.read }}">
+<span class="np-ic {{ n.icCls }}">
+<sc-if value="{{ n.isClock }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>
+<sc-if value="{{ n.isFire }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></sc-if>
+<sc-if value="{{ n.isGift }}" hint-placeholder-val="{{ false }}"><img src="assets/img/prize-tng-bust.webp" alt="" draggable="false"></sc-if>
+<sc-if value="{{ n.isPhone }}" hint-placeholder-val="{{ false }}"><img src="assets/img/prize-iphone-product.webp" alt="" draggable="false"></sc-if>
+<sc-if value="{{ n.isList }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"></path><path d="M9 12h11"></path><path d="M9 18h11"></path><path d="m3 6 1 1 2-2"></path><path d="m3 12 1 1 2-2"></path><path d="m3 18 1 1 2-2"></path></svg></sc-if>
+<sc-if value="{{ n.isBell }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></sc-if>
+</span>
+<div class="np-tx">
+<div class="np-it"><b>{{ n.title }}</b><sc-if value="{{ n.unread }}" hint-placeholder-val="{{ true }}"><i class="np-dot" aria-label="未读"></i></sc-if></div>
+<p class="np-p">{{ n.body }}</p>
+<span class="np-meta">{{ n.time }} · {{ n.typeLabel }}</span>
+<sc-if value="{{ n.hasCta }}" hint-placeholder-val="{{ true }}"><a class="np-cta {{ n.ctaCls }}" href="{{ n.href }}">{{ n.cta }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ npEmpty }}" hint-placeholder-val="{{ false }}">
+<div class="np-empty"><span class="np-ic k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg></span><b>没有未读通知</b><p>新的截止提醒和结算结果会出现在这里。</p></div>
+</sc-if>
+<div class="np-set">
+<button class="np-set-h" aria-expanded="{{ npSetExp }}" onClick="{{ npSetToggle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>提醒设置</span><svg class="np-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{ npSetOpen }}" hint-placeholder-val="{{ false }}">
+<div class="np-set-b">
+<sc-for list="{{ npSets }}" as="t" hint-placeholder-count="4">
+<label class="np-sw"><span><b>{{ t.label }}</b><small>{{ t.hint }}</small></span><input type="checkbox" role="switch" checked="{{ t.on }}" onChange="{{ t.flip }}"><i aria-hidden="true"></i></label>
+</sc-for>
+<p class="np-set-n">提醒方式（站内、短信或 WhatsApp）待定，原型只做站内通知。通知保留 90 天。</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ upShow }}" hint-placeholder-val="{{ false }}">
+<div class="up-scrim" onClick="{{ upClose }}"></div>
+<section class="up-pop" role="dialog" aria-modal="true" aria-labelledby="up-t">
+<span class="up-grab" aria-hidden="true"></span>
+<div class="up-hd">
+<img class="up-wm" src="{{ upLogo }}" alt="" aria-hidden="true">
+<button class="up-x" aria-label="关闭资料卡" onClick="{{ upClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<div class="up-me-row">
+<div class="up-avw"><span class="up-av {{ upAvc }}" aria-hidden="true">{{ upIni }}</span><span class="up-lv">{{ upLv }}</span></div>
+<div class="up-id">
+<h2 class="up-nm" id="up-t">{{ upName }}</h2>
+<span class="up-club"><img src="{{ upLogo }}" alt="">{{ upClub }} · {{ upJoin }}</span>
+<span class="up-tags"><sc-if value="{{ upHasRank }}" hint-placeholder-val="{{ true }}"><a class="up-tag k up-tag-a" href="{{ L.Leaderboard }}" onClick="{{ upRankGo }}">连胜榜第 {{ upRank }} 名<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if><sc-if value="{{ upHasTag }}" hint-placeholder-val="{{ false }}"><span class="up-tag">{{ upTag }}</span></sc-if></span>
+</div>
+</div>
+<div class="up-like-row">
+<button class="up-like {{ upLikeCls }}" aria-pressed="{{ upLiked }}" aria-label="{{ upLikeAria }}" disabled="{{ upIsMe }}" onClick="{{ upLike }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>{{ upLikeBtn }}</span></button>
+<span class="up-likes"><b>{{ upLikes }}</b>人赞了{{ upWho }}</span>
+</div>
+<sc-if value="{{ upNeedLogin }}" hint-placeholder-val="{{ false }}"><div class="up-login">登录后才能点赞<a href="{{ L.Login }}">手机号登录 ›</a></div></sc-if>
+</div>
+<div class="up-body">
+<div class="up-stats">
+<div class="up-st"><b>{{ upSn }}<small>题</small></b><span>当前连胜</span></div>
+<div class="up-st"><b>{{ upBest }}<small>题</small></b><span>最长连胜</span></div>
+<div class="up-st"><b>{{ upRate }}<small>%</small></b><span>胜率 · {{ upOk }}/{{ upTot }}</span></div>
+<div class="up-st"><b>{{ upPart }}<small>轮</small></b><span>参与</span></div>
+<div class="up-8"><span class="up-8-k">8 连胜进度</span><span class="ck-row up-8cks" role="img" aria-label="连胜进度 {{ upSn8 }} / 8"><sc-for list="{{ upEight }}" as="e" hint-placeholder-count="8"><span class="ck dk sm {{ e.cls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>{{ e.n }}</b></span></sc-for></span></div>
+</div>
+<div class="up-sec">
+<h3 class="up-h">本周预测<small>第 18 轮</small></h3>
+<div class="up-wk">
+<sc-for list="{{ upWeek }}" as="w" hint-placeholder-count="2">
+<div class="up-wk-c" aria-label="{{ w.aria }}">
+<span class="up-wk-k">{{ w.no }} · {{ w.type }}</span>
+<span class="up-wk-m"><img src="{{ w.hl }}" alt=""><i>VS</i><img src="{{ w.al }}" alt=""></span>
+<span class="up-wk-n">{{ w.hn }} vs {{ w.an }}</span>
+<b class="up-wk-a {{ w.cls }}">{{ w.a }}</b>
+</div>
+</sc-for>
+</div>
+<p class="up-note">{{ upWkNote }}</p>
+<h3 class="up-h">参与历史<small>最近 6 轮</small></h3>
+<div class="up-hist" role="list">
+<sc-for list="{{ upHist }}" as="h" hint-placeholder-count="6">
+<div class="up-hc" role="listitem" aria-label="{{ h.aria }}"><span class="up-hc-r">{{ h.rd }}</span><span class="up-m {{ h.a }}"><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><svg class="i-bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><span class="up-m {{ h.b }}"><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><svg class="i-bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><b class="up-hc-s">{{ h.sn }}</b></div>
+</sc-for>
+</div>
+<p class="up-note">黄勾是答对、红叉是答错，最下面的数字是那轮结束后的连胜。</p>
+<sc-if value="{{ upIsMe }}" hint-placeholder-val="{{ false }}"><a class="up-cta" href="{{ L.Profile }}">去我的战绩<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+<div class="tr-ov" aria-hidden="true">
+<div class="tr-c"></div>
+<div class="tr-h"></div>
+</div>
+<!-- /通知弹窗 -->
 </div>
 </template>
 <script src="js/dc-lite.js"></script>
@@ -465,6 +828,238 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    // [np-js]
+    // 通知弹窗：铃铛打开，电脑在铃铛下方，手机从底部弹出
+    this.npToggle = () => {
+      if (this.state.npOpen) { this.npClose(); return; }
+      let top = 76, right = 24;
+      try {
+        const b = document.querySelector('.np-bell');
+        if (b) { const r = b.getBoundingClientRect(); top = Math.round(r.bottom + 12); right = Math.max(12, Math.round(window.innerWidth - r.right - 4)); }
+      } catch (x) {}
+      this.setState({ npOpen: true, npTop: top, npRight: right });
+      try { if (!this.npKey) { this.npKey = (ev) => { if (ev.key === 'Escape') this.npClose(); }; window.addEventListener('keydown', this.npKey); } } catch (x) {}
+    };
+    this.npShow = () => { if (!this.state.npOpen) this.npToggle(); };
+    // 画布上的「通知弹窗」画板：np="open" 时打开后直接展开
+    try { if (props && props.np === 'open') setTimeout(() => { if (!this.state.npOpen) this.npToggle(); }, 700); } catch (x) {}
+    this.npClose = () => {
+      if (this.state.npOpen) this.setState({ npOpen: false });
+      try { if (this.npKey) { window.removeEventListener('keydown', this.npKey); this.npKey = null; } } catch (x) {}
+    };
+    this.npVals = (L) => {
+      const s = this.state;
+      const read = s.npRead || {};
+      const sets0 = s.npSets || { a: true, b: true, c: true, d: false };
+      const filt = s.npFilt || 'all';
+      let P = { q1: 'H' };
+      try { const v = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null'); if (v && typeof v === 'object') P = v; } catch (e) {}
+      const has = (k) => P[k] !== undefined && P[k] !== null;
+      const done = (has('q1') ? 1 : 0) + (has('q2') ? 1 : 0);
+      // id, 分组, 类型, 图标, 标题, 内容, 时间, 按钮, 去哪里, 一开始是否未读
+      const N = [
+        done >= 2
+          ? ['n1', 'today', 'remind', 'clock', '本周两题已交齐', '你已列入第 18 轮 RM50 抽奖名单。12月26日（周六）20:30 截止前，还能修改答案。', '10:00', '查看答案', L.Predictions, true]
+          : ['n1', 'today', 'remind', 'clock', '本周两题还差 ' + (2 - done) + ' 题', '第 18 轮在 12月26日（周六）20:30 截止。交齐两题，就能参加本周 RM50 TNG Credit 抽奖。', '10:00', done === 1 ? '去答第 2 题' : '去答题', L.Predictions, true],
+        ['n2', 'today', 'result', 'phone', '第 17 轮已结算：两题都答对', '当前连胜 5 题，还差 3 题就能参加 iPhone 18 Pro Max 抽奖。', '09:30', '看我的战绩', L.Profile, true],
+        ['n3', 'yday', 'draw', 'gift', '已列入第 17 轮周抽奖', '你交齐了第 17 轮两题，12月23日–24日抽出 10 位，周五 Podcast 公布。', '12月21日 18:00', '', '', true],
+        ['n4', 'yday', 'remind', 'list', '第 18 轮题目已公布', '第 1 题：曼联 vs 纽卡斯尔（猜胜平负）。第 2 题：利物浦 vs 阿斯顿维拉（猜比分）。', '12月21日 12:00', '去看题目', L.Predictions, false],
+        ['n5', 'older', 'draw', 'gift', '第 16 轮周抽奖：这次没有抽中', '得奖名单已在 12月18日（周五）的 Podcast 公布。这周交齐两题，可以再抽一次。', '12月18日', '看得奖名单', L.Main, false],
+        ['n6', 'older', 'result', 'fire', '第 15 轮已结算：答对 1 题', '第 1 题答错，连胜归零后又从第 2 题重新开始，现在是 1 题。', '12月9日', '', '', false],
+        ['n7', 'older', 'remind', 'clock', '第 14 轮只交了 1 题', '这轮没交齐两题，所以不能参加周抽奖；漏答的第 2 题也让连胜归零。', '11月30日', '看规则', L.Rules, false],
+        ['n8', 'older', 'draw', 'gift', '恭喜！你抽中第 13 轮周抽奖', 'RM50 TNG Credit 已发放。领奖详情以主办方的通知为准。', '11月27日', '', '', false],
+        ['n9', 'older', 'sys', 'bell', '欢迎加入英超同学会', '每周两题，答齐就能抽 RM50；连续答对 8 题，参加 iPhone 18 Pro Max 抽奖。', '2026年8月', '看规则', L.Rules, false]
+      ];
+      const TYPES = { remind: '答题提醒', result: '结算与连胜', draw: '抽奖', sys: '系统' };
+      const IC = { clock: 'y', fire: 'k', gift: 'y ip', phone: 'ph ip', list: 'y', bell: '' };
+      const items = N.map(([id, grp, type, icon, title, body, time, cta, href, unread0]) => {
+        const unread = unread0 && !read[id];
+        return { id, grp, type, title, body, time, cta, href, unread, typeLabel: TYPES[type], icCls: IC[icon], cls: unread ? 'unread' : '',
+          isClock: icon === 'clock', isFire: icon === 'fire', isGift: icon === 'gift', isPhone: icon === 'phone', isList: icon === 'list', isBell: icon === 'bell',
+          hasCta: !!cta, ctaCls: unread ? 'y' : '', read: () => { const r0 = this.state.npRead || {}; if (!r0[id]) this.setState({ npRead: { ...r0, [id]: true } }); } };
+      });
+      const nUnread = items.filter((n) => n.unread).length;
+      const F = [['all', '全部'], ['unread', '未读'], ['remind', '提醒'], ['result', '结算'], ['draw', '抽奖']];
+      const npFilters = F.map(([id, label]) => ({ label, n: nUnread, hasN: id === 'unread' && nUnread > 0, on: filt === id ? 'true' : 'false', cls: filt === id ? 'on' : '', pick: () => this.setState({ npFilt: id }) }));
+      const shown = items.filter((n) => filt === 'all' || (filt === 'unread' ? n.unread : n.type === filt));
+      const npGroups = [['today', '今天 · 12月22日（周二）'], ['yday', '昨天'], ['older', '更早']]
+        .map(([g, label]) => ({ label, items: shown.filter((n) => n.grp === g) })).filter((g) => g.items.length);
+      const SET = [['a', '截止前提醒', '每轮截止前一天，没交齐会提醒你'], ['b', '结算与连胜', '每轮结算后，告诉你答对几题、连胜多少'], ['c', '抽奖结果', '周抽奖和 8 连胜大奖的结果与领奖'], ['d', 'Podcast 上线', '每周五节目上线时通知你']];
+      const npSets = SET.map(([k, label, hint]) => ({ label, hint, on: !!sets0[k], flip: () => { const c = this.state.npSets || { a: true, b: true, c: true, d: false }; this.setState({ npSets: { ...c, [k]: !c[k] } }); } }));
+      return {
+        npOpen: !!s.npOpen, npExp: s.npOpen ? 'true' : 'false', npTop: s.npTop || 76, npRight: s.npRight || 24,
+        npToggle: this.npToggle, npClose: this.npClose, npShow: this.npShow,
+        npHasUnread: nUnread > 0, npBellLabel: nUnread ? ('通知，' + nUnread + ' 条未读') : '通知',
+        npLine: nUnread ? ('你有 ' + nUnread + ' 条未读') : '全部都已读', npNoUnread: nUnread === 0 ? 'true' : 'false', npAllCls: nUnread === 0 ? 'off' : '',
+        npReadAll: () => { if (!nUnread) return; const r = {}; items.forEach((n) => { r[n.id] = true; }); this.setState({ npRead: r }); },
+        npFilters, npGroups, npEmpty: npGroups.length === 0, npSets,
+        npSetOpen: !!s.npSetOpen, npSetExp: s.npSetOpen ? 'true' : 'false', npSetToggle: () => this.setState({ npSetOpen: !this.state.npSetOpen }),
+        npDone: done, npDots: [1, 2].map((n) => ({ n, cls: done >= n ? 'on' : '' })),
+        npWkCta: done >= 2 ? '查看答案' : (done === 1 ? '去答第 2 题' : '去答题'),
+        npWkAria: '本周两题，已交 ' + done + ' 题，' + (done >= 2 ? '查看答案' : '去答题'),
+        ...(this.upVals ? this.upVals() : {})
+      };
+    };
+    // 球迷资料卡：点名单或连胜榜里的球迷（带 data-up 的元素）打开
+    this.upOpen = (e) => {
+      const el = e && e.target && e.target.closest ? e.target.closest('[data-up]') : null;
+      if (!el) return;
+      const d = el.dataset || {};
+      if (!d.up) return;
+      this.setState({ upU: { name: d.up, cl: d.cl || '', sn: d.sn || '', ok: d.ok || '', rk: d.rk || '', tag: d.tag || '', me: d.me === '1' }, upNeed: false });
+      try { if (!this.upEsc) { this.upEsc = (ev) => { if (ev.key === 'Escape') this.upClose(); }; window.addEventListener('keydown', this.upEsc); } } catch (x) {}
+    };
+    this.upRankGo = (e) => {
+      // 已经在连胜榜页：关掉资料卡，滚到这位球迷并闪一下；其他页照常跳到连胜榜
+      if (!document.querySelector('.lb-cols')) return;
+      try { e.preventDefault(); } catch (x) {}
+      const nm = this.state.upU && this.state.upU.name;
+      this.upClose();
+      setTimeout(() => {
+        const t = [...document.querySelectorAll('.lb-cols [data-up]')].find((x) => x.getAttribute('data-up') === nm);
+        if (!t) return;
+        try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { t.scrollIntoView(); }
+        t.classList.remove('up-flash'); void t.offsetWidth; t.classList.add('up-flash');
+        setTimeout(() => t.classList.remove('up-flash'), 1900);
+      }, 60);
+    };
+    this.upKey = (e) => { if (e && (e.key === 'Enter' || e.key === ' ')) { try { e.preventDefault(); } catch (x) {} this.upOpen(e); } };
+    this.upClose = () => {
+      if (this.state.upU) this.setState({ upU: null, upNeed: false });
+      try { if (this.upEsc) { window.removeEventListener('keydown', this.upEsc); this.upEsc = null; } } catch (x) {}
+    };
+    this.upVals = () => {
+      const base = { upOpen: this.upOpen, upKey: this.upKey, upClose: this.upClose, upRankGo: this.upRankGo };
+      const u = this.state.upU;
+      if (!u) return { ...base, upShow: false };
+      const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+      const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
+      let auth = this.state.auth || null;
+      if (!auth) { try { auth = JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); } catch (e) { auth = null; } }
+      const me = !!u.me;
+      const name = me ? ((auth && auth.name) || '同学') : u.name;
+      let h = 2166136261;
+      for (const ch of String(name)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+      const seed = h;
+      let xr = (seed % 2147483646) + 1;
+      const rnd = () => { xr = (xr * 16807) % 2147483647; return (xr - 1) / 2147483646; };
+      const codes = Object.keys(CN);
+      let cl = me ? ((auth && auth.club) || 'MUN') : u.cl;
+      if (!CN[cl]) cl = codes[seed % codes.length];
+      const sn = u.sn !== '' && !isNaN(+u.sn) ? +u.sn : (me ? 5 : Math.floor(rnd() * 6));
+      // 第 12–17 轮的 12 题，最新的在前：连胜的题都答对，之前一题答错，其余按种子分配
+      const okT0 = u.ok !== '' && !isNaN(+u.ok) ? +u.ok : (me ? 8 : Math.min(12, sn + Math.round(Math.max(0, 11 - sn) * (0.5 + rnd() * 0.3))));
+      const ans = [];
+      for (let i = 0; i < 12; i++) ans.push(i < sn ? 'ok' : (i === sn ? 'bad' : ''));
+      const restIdx = []; for (let i = sn + 1; i < 12; i++) restIdx.push(i);
+      let need = Math.max(0, Math.min(restIdx.length, okT0 - Math.min(sn, 12)));
+      for (let i = restIdx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = restIdx[i]; restIdx[i] = restIdx[j]; restIdx[j] = t; }
+      restIdx.forEach((k) => { ans[k] = need > 0 ? 'ok' : 'bad'; if (need > 0) need--; });
+      const ok12 = ans.filter((a) => a === 'ok').length;
+      // 连胜在每轮结束时的数值（从最旧往新算）
+      const chrono = ans.slice().reverse();
+      let run = sn > 12 ? sn - 12 : 0, best = run;
+      const after = [];
+      chrono.forEach((a, i) => { run = a === 'ok' ? run + 1 : 0; best = Math.max(best, run); if (i % 2 === 1) after.push(run); });
+      const hist = [];
+      for (let r = 0; r < 6; r++) {
+        const a = ans[r * 2 + 1], b = ans[r * 2];
+        const n = (a === 'ok' ? 1 : 0) + (b === 'ok' ? 1 : 0);
+        const rd = '第 ' + (17 - r) + ' 轮';
+        hist.push({ rd, a, b, sn: after[5 - r], txt: n === 2 ? '两题都答对' : (n === 1 ? '答对 1 题' : '两题都答错'), aria: rd + '，' + (n === 2 ? '两题都答对' : '答对 ' + n + ' 题') + '，之后连胜 ' + after[5 - r] + ' 题' });
+      }
+      const early = me ? 0 : (seed >>> 4) % 12;
+      const earlyOk = Math.round(early * 2 * (0.45 + rnd() * 0.3));
+      const tot = 12 + early * 2, okAll = ok12 + earlyOk;
+      best = Math.max(best, sn, me ? 5 : 3 + ((seed >>> 8) % 4));
+      const rk = u.rk !== '' && !isNaN(+u.rk) ? +u.rk : (me ? 33 : 0);
+      let likes = me ? 36 : 4 + ((seed >>> 3) % 120) + (rk && rk <= 20 ? (21 - rk) * 9 : 0);
+      let liked = false;
+      const lk = this.state.upLk || (() => { try { return JSON.parse(localStorage.getItem('bl_likes_v1') || '{}') || {}; } catch (e) { return {}; } })();
+      if (!me && lk[name]) { liked = true; likes += 1; }
+      // 本周预测
+      let q1 = ['曼联胜', '平局', '纽卡斯尔胜'][seed % 3];
+      let q2 = ((seed >>> 5) % 4) + ' : ' + ((seed >>> 7) % 3);
+      let q1c = '', q2c = '';
+      if (me) {
+        let P = {};
+        try { P = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null') || { q1: 'H' }; } catch (e) { P = { q1: 'H' }; }
+        q1 = P.q1 === 'H' ? '曼联胜' : (P.q1 === 'A' ? '纽卡斯尔胜' : (P.q1 === 'D' ? '平局' : '还没作答'));
+        q1c = P.q1 ? '' : 'none';
+        const v = P.q2;
+        q2 = v && typeof v === 'object' ? (v.h + ' : ' + v.a) : (v ? '已作答' : '还没作答');
+        q2c = v ? '' : 'none';
+      }
+      const like = () => {
+        if (me) return;
+        if (!auth) { this.setState({ upNeed: true }); return; }
+        const cur = this.state.upLk || lk;
+        const next = { ...cur };
+        if (next[name]) delete next[name]; else next[name] = 1;
+        try { localStorage.setItem('bl_likes_v1', JSON.stringify(next)); } catch (e) {}
+        this.setState({ upLk: next, upNeed: false });
+      };
+      return {
+        ...base, upShow: true, upIsMe: me,
+        upName: name + (me ? '（我）' : ''), upIni: String(name).charAt(0), upAvc: 'c' + ((seed % 6) + 1),
+        upLogo: LG[cl] || '', upClub: CN[cl], upJoin: '加入于 2026年' + (8 + (seed % 5)) + '月',
+        upHasRank: rk > 0, upRank: rk, upHasTag: !!u.tag, upTag: u.tag,
+        upLikes: likes, upLiked: liked ? 'true' : 'false', upLikeCls: liked ? 'on' : '', upWho: me ? '你' : 'TA',
+        upLikeBtn: me ? '这是你' : (liked ? '已赞' : '点赞'), upLikeAria: me ? '不能给自己点赞' : (liked ? '取消点赞' : '给 ' + name + ' 点赞'),
+        upLike: like, upNeedLogin: !!this.state.upNeed,
+        upLv: sn + ' 连胜', upSn: sn, upSn8: Math.min(sn, 8), upBest: best, upOk: okAll, upTot: tot, upRate: Math.round(okAll * 100 / Math.max(1, tot)), upPart: 6 + early,
+        upEight: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ n, cls: n <= sn ? 'on' : (n === 8 ? 'goal' : '') })),
+        upWeek: [{ no: '第 1 题', type: '猜胜平负', hl: LG.MUN, al: LG.NEW, hn: '曼联', an: '纽卡斯尔', a: q1, cls: q1c + ' t', aria: '第 1 题，曼联 vs 纽卡斯尔，猜' + q1 },
+                 { no: '第 2 题', type: '猜比分', hl: LG.LIV, al: LG.AVL, hn: '利物浦', an: '维拉', a: q2, cls: q2c + (q2c ? ' t' : ' s'), aria: '第 2 题，利物浦 vs 阿斯顿维拉，猜' + q2 }],
+        upWkNote: me ? '这是你本周的答案。截止前还能修改。' : '截止前 TA 还可以修改答案，仅供参考。',
+        upHist: hist.slice().reverse().map((x) => ({ ...x, rd: x.rd.replace('第 ', '').replace(' 轮', '轮') }))
+      };
+    };
+    // 换页过场：点站内链接时黑色圆圈从中间撑满画面；到新页面后圆圈从中间打开
+    try {
+      const trReduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+      // 幕布挂在 body 上（复制页面里的模板），页面重画时不会被重置
+      const trOv = () => {
+        let ov = document.querySelector('body > .tr-ov.tr-live');
+        if (ov) return ov;
+        const tpl = document.querySelector('.tr-ov');
+        if (!tpl) return null;
+        ov = tpl.cloneNode(true); ov.classList.add('tr-live'); document.body.appendChild(ov);
+        return ov;
+      };
+      if (!window.__blTr) {
+        window.__blTr = true;
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+          const href = a.getAttribute('href') || '';
+          if (!/\.html(\?|#|$)/.test(href) || /^([a-z]+:)?\/\//i.test(href)) return;
+          const here = location.pathname.split('/').pop() || 'index.html';
+          if (href.split('#')[0].split('?')[0] === here) return;
+          try { sessionStorage.setItem('bl_tr', String(Date.now())); } catch (x) {}
+          if (/\.dc\.html/.test(href) || trReduce()) return;
+          const ov = trOv();
+          if (!ov) return;
+          e.preventDefault();
+          ov.classList.remove('reveal'); ov.classList.add('on', 'cover');
+          setTimeout(() => { location.href = href; }, 540);
+        });
+        window.addEventListener('pageshow', (ev) => { if (!ev.persisted) return; const ov = document.querySelector('body > .tr-ov.tr-live'); if (ov) ov.classList.remove('on', 'cover', 'reveal'); });
+      }
+      const trReveal = (n) => {
+        if (!document.querySelector('.tr-ov')) { if (n < 40) requestAnimationFrame(() => trReveal(n + 1)); return; }
+        let t = 0;
+        try { t = +sessionStorage.getItem('bl_tr') || 0; if (t) sessionStorage.removeItem('bl_tr'); } catch (x) {}
+        if (!t || Date.now() - t > 3000 || trReduce()) return;
+        const ov = trOv();
+        if (!ov) return;
+        ov.classList.remove('cover'); ov.classList.add('on', 'reveal');
+        setTimeout(() => ov.classList.remove('on', 'reveal'), 720);
+      };
+      trReveal(0);
+    } catch (x) {}
+    // [/np-js]
     this.RV = [['.lb-row', 45], ['.lb-side > *', 140]];
     this.rvBoot = () => {
       const run = () => {
@@ -661,93 +1256,76 @@ class Component extends DCLogic {
         ];
       } catch (err) {}
     };
-    this.state = { cat: 'streak', per: 'm', toast: '', sheet: false };
+    this.state = { auth: this.readAuth(), toast: '' };
   }
-  componentDidMount() { this.gnBoot(); this.rvBoot(); this.sweepT = setTimeout(() => this.glowSweep(), 1100); }
-  componentWillUnmount() { clearTimeout(this.tt); clearTimeout(this.sweepT); (this.sweepStop || []).forEach((f) => { try { f(); } catch (err) {} }); }
+  componentDidMount() { this.authBoot(); this.gnBoot(); this.rvBoot(); this.sweepT = setTimeout(() => this.glowSweep(), 1100); }
+  componentWillUnmount() { this.authStop(); clearTimeout(this.tt); clearTimeout(this.sweepT); (this.sweepStop || []).forEach((f) => { try { f(); } catch (err) {} }); }
   say(msg) { this.setState({ toast: msg }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
   // inside a phone artboard (mobile="yes") links go to the phone artboards, not the desktop ones
   links() {
     const p = this.props || {};
     const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
-    return m ? { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' } : { Main: 'index.html', Community: 'community.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'profile.html', Composer: 'compose.html', PredictMatch: 'match.html' };
+    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
+             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
   }
+  // 登录状态：演示原型存在本机 localStorage；画板可用 auth 属性固定成已登录 / 未登录
+  readAuth() {
+    const a = (this.props || {}).auth;
+    if (a === 'in') return { phone: '+60 12-345 6789', cc: '60', name: '阿凯', club: 'MUN' };
+    if (a === 'out') return null;
+    try { const v = JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); return v && v.phone ? v : null; } catch (e) { return null; }
+  }
+  authBoot() {
+    this.onAuth = (e) => { if (!e || !('key' in e) || e.key === 'bl_auth_v1' || e.key === null) this.authChanged(this.readAuth()); };
+    try { window.addEventListener('storage', this.onAuth); window.addEventListener('pageshow', this.onAuth); } catch (e) {}
+  }
+  authStop() { try { window.removeEventListener('storage', this.onAuth); window.removeEventListener('pageshow', this.onAuth); } catch (e) {} }
+  authChanged(a) { this.setState({ auth: a }); }
   renderVals() {
+    const npV = this.npVals(this.links());
     const L = this.links();
     const s = this.state;
-    const CC = { MUN: '#DA291C', LIV: '#C8102E', ARS: '#EF0107', CHE: '#034694', MCI: '#6CABDD', TOT: '#9A9BA1', RMA: '#FEBE10', BAR: '#A50044', BAY: '#DC052D', BVB: '#FDE100', INT: '#0068A8', JUV: '#9A9BA1', PSG: '#004170' };
-    const CN = { MUN: '曼联', LIV: '利物浦', ARS: '阿森纳', CHE: '切尔西', MCI: '曼城', TOT: '热刺', NEW: '纽卡斯尔', NFO: '诺丁汉森林', AVL: '阿斯顿维拉', BHA: '布莱顿', EVE: '埃弗顿', SUN: '桑德兰', FUL: '富勒姆' };
-    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
-    const fmt = (n) => Number(n).toLocaleString('en-US');
-    // name, club, lv, streakM, bestM, streakS, bestS, accM, nM, accS, nS, boostM, postsM, boostS, postsS
+    const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
+    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+    // 昵称, 主队, 当前连胜, 共答对（已结算 12 题：第 12–17 轮）
     const U = [
-      ['球场诗人', 'ARS', 26, 14, 14, 16, 16, 78, 41, 72, 168, 2310, 18, 9820, 71],
-      ['胜负师阿龙', 'LIV', 22, 12, 12, 13, 13, 71, 38, 69, 152, 1880, 12, 7640, 54],
-      ['预测机器Jason', 'MCI', 24, 9, 11, 12, 15, 74, 46, 70, 171, 4206, 31, 15330, 120],
-      ['吉隆坡蓝月', 'MCI', 19, 9, 9, 11, 11, 69, 35, 66, 140, 980, 7, 4120, 30],
-      ['红魔老陈', 'MUN', 21, 8, 10, 12, 12, 65, 40, 64, 160, 3120, 26, 11870, 98],
-      ['槟城枪手', 'ARS', 17, 8, 8, 10, 10, 66, 33, 63, 129, 1260, 9, 5010, 41],
-      ['喜鹊迷Leo', 'NEW', 13, 7, 7, 9, 9, 62, 29, 61, 118, 2050, 15, 8140, 66],
-      ['Kopite阿伟', 'LIV', 10, 7, 7, 8, 8, 68, 31, 62, 121, 1410, 11, 6220, 52],
-      ['怡保蓝军', 'CHE', 15, 6, 8, 10, 10, 63, 30, 60, 133, 760, 5, 3390, 27],
-      ['战术板Ken', 'TOT', 20, 6, 9, 9, 11, 81, 26, 74, 110, 1930, 14, 7050, 60],
-      ['数据控小林', 'TOT', 9, 5, 6, 8, 8, 72, 25, 68, 98, 1640, 13, 6580, 57],
-      ['森林红军', 'NFO', 7, 5, 5, 7, 7, 64, 22, 61, 87, 640, 4, 2450, 19],
-      ['北伦敦炮手', 'ARS', 11, 5, 6, 9, 9, 60, 28, 59, 115, 2480, 17, 9110, 74],
-      ['安菲尔德小王子', 'LIV', 15, 4, 7, 8, 9, 59, 33, 58, 126, 2960, 22, 10020, 88],
-      ['红魔阿杰', 'MUN', 18, 4, 8, 11, 11, 63, 36, 62, 147, 3870, 29, 13640, 109],
-      ['维拉小马', 'AVL', 8, 4, 5, 7, 7, 58, 21, 57, 80, 420, 3, 1960, 15],
-      ['海鸥阿Paul', 'BHA', 6, 3, 4, 6, 6, 61, 18, 60, 66, 380, 3, 1540, 12],
-      ['太妃糖阿明', 'EVE', 12, 3, 5, 8, 8, 57, 27, 56, 104, 1720, 12, 6900, 58],
-      ['黑猫小黄', 'SUN', 9, 3, 4, 7, 7, 60, 20, 58, 79, 510, 4, 2080, 16],
-      ['富勒姆老王', 'FUL', 10, 3, 4, 6, 6, 56, 24, 57, 92, 470, 4, 2210, 18]
+      ['球场诗人', 'ARS', 10, 11], ['预测机器Jason', 'MCI', 9, 10], ['胜负师阿龙', 'LIV', 8, 9],
+      ['吉隆坡蓝月', 'MCI', 7, 9], ['红魔老陈', 'MUN', 7, 8], ['战术板Ken', 'TOT', 7, 10],
+      ['槟城枪手', 'ARS', 6, 9], ['喜鹊迷Leo', 'NEW', 6, 8], ['Kopite阿伟', 'LIV', 6, 7], ['怡保蓝军', 'CHE', 6, 9],
+      ['数据控小林', 'TOT', 6, 10], ['森林红军', 'NFO', 6, 6], ['北伦敦炮手', 'ARS', 6, 8], ['安菲尔德小王子', 'LIV', 6, 7],
+      ['红魔阿杰', 'MUN', 6, 9], ['维拉小马', 'AVL', 6, 6], ['海鸥阿Paul', 'BHA', 6, 8], ['太妃糖阿明', 'EVE', 6, 7],
+      ['黑猫小黄', 'SUN', 6, 6], ['富勒姆老王', 'FUL', 6, 8]
     ];
     const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
-    const m = s.per === 'm';
-    const rows = U.map((u, i) => {
-      const [name, club, lv, sM, bM, sS, bS, aM, nM, aS, nS, boM, pM, boS, pS] = u;
-      let key, val, sub;
-      if (s.cat === 'streak') { key = m ? sM : sS; val = key + ' 场'; sub = '最高 ' + (m ? bM : bS) + ' 场'; }
-      if (s.cat === 'acc') { key = m ? aM : aS; val = key + '%'; sub = '已结算 ' + (m ? nM : nS) + ' 场'; }
-      if (s.cat === 'boost') { key = m ? boM : boS; val = fmt(key); sub = '帖子 ' + (m ? pM : pS) + ' 篇'; }
-      const tie = s.cat === 'acc' ? (m ? nM : nS) : (s.cat === 'streak' ? (m ? aM : aS) : 0);
-      return { name, club, lv, key, tie, val, sub, cc: CC[club], logo: LG[club] || '', clubName: CN[club], ini: name.charAt(0), avc: avs[(name.length + i) % 8], idx: i };
-    }).sort((a, b) => (b.key - a.key) || (b.tie - a.tie));
-    const ci = { streak: 0, acc: 1, boost: 2 }[s.cat] + (m ? 0 : 3);
-    const ranked = rows.map((r, i) => {
-      const t = (r.idx * 7 + ci * 3) % 6;
-      const tr = ['↑2', '↓1', '–', '↑1', '↑3', '↓2'][t];
-      return { ...r, rank: i + 1, tr, trCls: tr.charAt(0) === '↑' ? 'bl-ok' : tr.charAt(0) === '↓' ? 'bl-err' : 'bl-mut', trAria: tr.charAt(0) === '↑' ? '上升 ' + tr.slice(1) + ' 名' : tr.charAt(0) === '↓' ? '下降 ' + tr.slice(1) + ' 名' : '排名不变' };
+    const cnt = {};
+    U.forEach((u) => { cnt[u[2]] = (cnt[u[2]] || 0) + 1; });
+    cnt[6] = 26; // 演示：同为 6 连胜的共 26 位，榜上只列到第 20 位
+    let prev = null, rank = 0;
+    const ranked = U.map((u, i) => {
+      const [name, club, n, ok] = u;
+      if (n !== prev) { rank = i + 1; prev = n; }
+      const tie = cnt[n] > 1;
+      return { name, club, n, ok, rank, tie, val: n + ' 题', sub: '共答对 ' + ok + ' 题', hit: n >= 8, logo: LG[club] || '', clubName: CN[club], ini: name.charAt(0), avc: avs[(name.length + i) % 8],
+        rankAria: '第 ' + rank + ' 名' + (tie ? '，并列' : '') };
     });
-    const top3 = ranked.slice(0, 3).map((r, i) => ({ ...r, rk: '0' + (i + 1), ord: ['1', '2', '3'][i], glowCls: i === 0 ? 'border-glow-card--light' : '', pcls: 'p' + (i + 1), isFirst: i === 0, aria: '第 ' + (i + 1) + ' 名 ' + r.name }));
+    const top3 = ranked.slice(0, 3).map((r, i) => ({ ...r, ord: String(r.rank), glowCls: i === 0 ? 'border-glow-card--light' : '', pcls: 'p' + (i + 1), isFirst: i === 0, aria: '第 ' + r.rank + ' 名 ' + r.name + '，当前连胜 ' + r.n + ' 题' }));
     const podium = [top3[1], top3[0], top3[2]];
     const rest = ranked.slice(3);
-    const ME = {
-      streak: { m: ['#128', '4 场', '最高 9 场', '12', '再连续猜中 2 场，就能进入月榜前 100。'], s: ['#342', '4 场', '最高 9 场', '35', '赛季榜按全季最长连胜计算，继续保持！'] },
-      acc: { m: ['#96', '61%', '已结算 23 场', '8', '胜率再提升 2%，有望进入前 80 名。'], s: ['#275', '61%', '已结算 85 场', '21', '赛季榜需至少 60 场已结算预测（演示门槛）。'] },
-      boost: { m: ['#210', '236', '帖子 6 篇', '17', '多发优质观点，获得更多球迷助力。'], s: ['#508', '1,180', '帖子 24 篇', '44', '人气榜计算方式待定，此处为演示数值。'] }
-    };
-    const mm = ME[s.cat][m ? 'm' : 's'];
-    const me = { rank: mm[0], rankN: mm[0].replace('#', ''), val: mm[1], sub: mm[2], up: mm[3], gap: mm[4] };
-    const labels = { streak: ['连胜', '最高连胜'], acc: ['胜率', '已结算场次'], boost: ['助力值', '发帖数'] };
-    const rule = { streak: '连胜相同时，按胜率排序。', acc: '胜率相同时，按已结算场次排序；未达最低场次的球迷不上榜。', boost: '助力（人气）的计算方式尚未确定，当前数值仅用于演示。' };
+    const myClub = (s.auth && s.auth.club && LG[s.auth.club]) ? s.auth.club : 'MUN';
+    const meN = 5;
+    const me = { rank: '33', n: meN, val: meN + ' 题', sub: '共答对 8 题', left: 8 - meN, logo: LG[myClub], clubName: CN[myClub],
+      slots: Array.from({ length: 8 }, (_, i) => ({ n: i + 1, cls: i < meN ? 'on' : (i === 7 ? 'goal' : '') })) };
+    const hits = [['球场诗人', '第 16 轮达成'], ['预测机器Jason', '第 17 轮达成'], ['胜负师阿龙', '第 17 轮达成']]
+      .map(([name, when], i) => { const r = ranked.find((x) => x.name === name) || {}; return { name, when, club: r.club, n: r.n, ok: r.ok, rank: r.rank, ini: name.charAt(0), avc: avs[(name.length + i) % 8] }; });
     return {
+      ...npV,
       L,
       gnClick: this.gnClick, gnOver: this.gnOver, gnLeave: this.gnLeave,
+      authIn: !!s.auth, authOut: !s.auth, authCls: s.auth ? 'auth-in' : 'auth-out', meName: ((s.auth && s.auth.name) || '同学'), meIni: String(((s.auth && s.auth.name) || '同学')).charAt(0),
       glowMove: this.glowMove,
-      podium, rest, me, boardTitle: (m ? '12月月榜' : '2026/27 赛季榜') + ' · ' + labels[s.cat][0], metricLabel: labels[s.cat][0],
-      goRules: () => { try { const el = document.querySelector('.lb-rules'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} }, subLabel: labels[s.cat][1], ruleLine: rule[s.cat] + (m ? ' 月榜每月 1 日重置。' : ' 赛季榜统计 2026/27 全季。'),
-      periodKick: m ? 'December 2026' : 'Season 2026/27', periodShort: m ? '12月月榜' : '2026/27 赛季',
-      catIsStreak: s.cat === 'streak' ? 'true' : 'false', catIsAcc: s.cat === 'acc' ? 'true' : 'false', catIsBoost: s.cat === 'boost' ? 'true' : 'false',
-      catStreakCls: s.cat === 'streak' ? 'on' : '', catAccCls: s.cat === 'acc' ? 'on' : '', catBoostCls: s.cat === 'boost' ? 'on' : '',
-      setStreak: () => this.setState({ cat: 'streak' }), setAcc: () => this.setState({ cat: 'acc' }), setBoost: () => this.setState({ cat: 'boost' }),
-      isMon: m ? 'true' : 'false', isSea: m ? 'false' : 'true', monCls: m ? 'on' : '', seaCls: m ? '' : 'on',
-      setMon: () => this.setState({ per: 'm' }), setSea: () => this.setState({ per: 's' }),
+      podium, rest, me, hits, hitCount: hits.length,
       notice: () => this.say('你有 3 条新通知（通知中心将在下一版设计）'),
-      toast: s.toast,
-      sheet: s.sheet,
-      openSheet: () => this.setState({ sheet: true }),
-      closeSheet: () => this.setState({ sheet: false })
+      toast: s.toast
     };
   }
 }
