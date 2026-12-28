@@ -313,6 +313,7 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 </template>
 <script src="js/dc-lite.js"></script>
+<script src="js/weekly.js"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
@@ -388,8 +389,8 @@ class Component extends DCLogic {
   links() {
     const p = this.props || {};
     const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
-    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
-             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
+    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'leaderboard.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
+             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'leaderboard.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
   }
   // demo only: the signed-in user lives in this browser's localStorage
   readAuth() { try { const v = JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); return v && v.phone ? v : null; } catch (e) { return null; } }
