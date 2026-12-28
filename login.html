@@ -100,6 +100,7 @@ a{color:inherit}a:hover{color:inherit}
 .lg-club{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:76px;padding:6px 4px;border:2px solid #E4E4E7;border-radius:16px;background:#FFFFFF;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;font-weight:700;color:#101114;transition:border-color .15s,background .15s}
 .lg-club img{width:30px;height:30px;object-fit:contain}
 .lg-club span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-clubs.err{border-radius:16px;box-shadow:0 0 0 2px #E31B23;outline-offset:4px}
 .lg-club:hover{border-color:#101114}
 .lg-club.on{border-color:#101114;background:#FFE000}
 .lg-two{display:flex;flex-direction:column;gap:2px;margin-top:20px}
@@ -167,6 +168,36 @@ a{color:inherit}a:hover{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){.tr-ov{display:none}}
 /* [/tr-only] */
+/* ===== 头像：全站统一圆形；外圈是主队颜色的围巾条纹 ===== */
+.lg .av{position:relative;--avp:2px;--avg:1.5px;padding:var(--avp) !important;border:0 !important;border-radius:999px !important;box-shadow:none !important;color:transparent !important;font-size:0 !important;overflow:visible !important;box-sizing:border-box;background:repeating-conic-gradient(from -15deg,var(--c1,#101114) 0 30deg,var(--c2,#FFE000) 30deg 60deg) !important}
+.lg .av img:not(.av-cr){display:block;width:100%;height:100%;border-radius:999px;object-fit:cover;box-sizing:border-box;border:var(--avg) solid #FFFFFF;background:#FFFFFF}
+.lg .bl-av.sm.av{--avp:1.5px;--avg:1px}
+.lg .bl-av.xl.av,.lg .up-av.av,.lg .ly-photo.av,.lg .lb-pod-av .av{--avp:3px;--avg:2px}
+.lg .bl-av.lg.av,.lg .lb-row .lb-sq.av{--avp:2.5px;--avg:1.5px}
+.lg .av .av-cr{position:absolute;right:-4px;top:-4px;width:34%;height:34%;min-width:22px;min-height:22px;padding:3px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 2px #101114;object-fit:contain;box-sizing:border-box}
+.cl-ARS{--c1:#EF0107;--c2:#FFFFFF}.cl-AVL{--c1:#670E36;--c2:#95BFE5}.cl-BOU{--c1:#DA291C;--c2:#101114}.cl-BRE{--c1:#E30613;--c2:#FFFFFF}.cl-BHA{--c1:#0057B8;--c2:#FFFFFF}.cl-BUR{--c1:#6C1D45;--c2:#99D6EA}.cl-CHE{--c1:#034694;--c2:#FFFFFF}.cl-COV{--c1:#59CBE8;--c2:#FFFFFF}.cl-CRY{--c1:#1B458F;--c2:#C4122E}.cl-EVE{--c1:#003399;--c2:#FFFFFF}.cl-FUL{--c1:#101114;--c2:#FFFFFF}.cl-HUL{--c1:#F5A12D;--c2:#101114}.cl-IPS{--c1:#3A64A3;--c2:#FFFFFF}.cl-LEE{--c1:#FFCD00;--c2:#1D428A}.cl-LEI{--c1:#003090;--c2:#FDBE11}.cl-LIV{--c1:#C8102E;--c2:#FFFFFF}.cl-MCI{--c1:#6CABDD;--c2:#FFFFFF}.cl-MUN{--c1:#DA291C;--c2:#101114}.cl-NEW{--c1:#101114;--c2:#FFFFFF}.cl-NFO{--c1:#DD0000;--c2:#FFFFFF}.cl-SOU{--c1:#D71920;--c2:#FFFFFF}.cl-SUN{--c1:#EB172B;--c2:#FFFFFF}.cl-TOT{--c1:#132257;--c2:#FFFFFF}.cl-WHU{--c1:#7A263A;--c2:#1BB1E7}.cl-WOL{--c1:#FDB913;--c2:#231F20}
+.lg-who-av.av{width:56px;height:56px}
+
+/* 选择头像（新用户资料） */
+.lg-avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lg-avs > sc-for{display:contents}
+.lg-avs.err{border-radius:16px;box-shadow:0 0 0 2px #E31B23;outline-offset:4px}
+.lg .lg-av{position:relative;display:block;width:100%;aspect-ratio:1;margin:0;padding:3px;border:0;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #E4E4E7;cursor:pointer;overflow:visible;box-sizing:border-box;transition:transform .15s ease}
+.lg .lg-av:hover{transform:translateY(-2px)}
+.lg-av img{display:block;width:100%;height:100%;border-radius:999px;object-fit:cover}
+.lg .lg-av.on{box-shadow:none}
+.lg .lg-av.on:not([class*="cl-"]){background:#101114 !important}
+.lg-av-ck{position:absolute;right:-3px;bottom:-3px;display:none;place-items:center;width:22px;height:22px;border-radius:999px;background:#FFE000;border:2px solid #101114;box-sizing:border-box}
+.lg-av-ck svg{width:12px;height:12px;stroke:#101114;fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.lg-av.on .lg-av-ck{display:grid}
+.lg-av-up{display:grid !important;place-items:center}
+.lg-av-up > sc-if{display:contents}
+.lg-av-up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.lg .lg-av-up:not(.on){background:#FAFAFA;box-shadow:inset 0 0 0 2px rgba(16,17,20,.3)}
+.lg-av-cam{display:flex;flex-direction:column;align-items:center;gap:1px;color:#101114;font-family:"Noto Sans SC",sans-serif}
+.lg-av-cam svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lg-av-cam small{font-size:14px;line-height:16px;font-weight:800}
+@media (max-width:900px){.lg-avs{gap:10px}}
 </style>
 </head>
 <body>
@@ -184,12 +215,7 @@ a{color:inherit}a:hover{color:inherit}
 <main class="lg-main">
 <section class="lg-art" aria-label="英超同学会">
 <span class="lg-art-k">英超同学会 · 開波啦！</span>
-<h2 class="lg-art-t">每周两题，<br><em>拼 8 连胜！</em></h2>
-<ul class="lg-perks">
-<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></i>每周两题，截止前可以改</li>
-<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></i>答齐两题，抽 RM50 TNG Credit</li>
-<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></i>连对 8 题，抽 iPhone 18 Pro Max</li>
-</ul>
+<h2 class="lg-art-t">每周课业，<br><em>等你来挑战！</em></h2>
 <div class="lg-chars" aria-hidden="true">
 <img src="assets/img/xuezhang-peek-login.webp" alt="">
 </div>
@@ -201,7 +227,6 @@ a{color:inherit}a:hover{color:inherit}
 <div class="lg-step">
 <p class="lg-k">登录 / 注册</p>
 <h1 class="lg-h">手机号登录</h1>
-<p class="lg-sub">未注册的手机号，验证后会自动创建账号。</p>
 <label class="lg-lab" for="lg-phone">手机号码</label>
 <div class="lg-phone {{ phoneCls }}">
 <button class="lg-cc {{ ccBtnCls }}" type="button" aria-haspopup="listbox" aria-expanded="{{ ccOpenA }}" aria-label="国家或地区区号，当前 {{ ccLabel }}" onClick="{{ toggleCc }}">{{ ccLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
@@ -224,7 +249,7 @@ a{color:inherit}a:hover{color:inherit}
 <div class="lg-step">
 <button class="lg-back" type="button" onClick="{{ backPhone }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>修改号码</button>
 <h1 class="lg-h">输入验证码</h1>
-<p class="lg-sub">6 位验证码已通过短信发送至 <b>{{ phoneFmt }}</b></p>
+<p class="lg-sub">已发送至 <b>{{ phoneFmt }}</b></p>
 <div class="lg-otp {{ otpCls }}">
 <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 位短信验证码" value="{{ otp }}" onChange="{{ onOtp }}" onFocus="{{ otpFocus }}" onBlur="{{ otpBlur }}">
 <sc-for list="{{ boxes }}" as="b" hint-placeholder-count="6"><span class="lg-ob {{ b.cls }}" aria-hidden="true">{{ b.ch }}</span></sc-for>
@@ -234,27 +259,30 @@ a{color:inherit}a:hover{color:inherit}
 <sc-if value="{{ cdOn }}" hint-placeholder-val="{{ true }}"><span><b>{{ cd }}</b> 秒后可重新发送</span></sc-if>
 <sc-if value="{{ cdOff }}" hint-placeholder-val="{{ false }}"><button class="lg-link" type="button" onClick="{{ resend }}">没收到？重新发送验证码</button></sc-if>
 </div>
-<p class="lg-demo">演示原型：输入任意 6 位数字即可通过；输入 <b>000000</b> 可查看验证码错误的样子。</p>
 <button class="lg-btn" disabled="{{ verifyDis }}" onClick="{{ verify }}">{{ verifyLabel }}</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
 <div class="lg-step">
-<p class="lg-k">最后一步 · 可跳过</p>
+<p class="lg-k">最后一步</p>
 <h1 class="lg-h">欢迎加入英超同学会！</h1>
-<p class="lg-sub">设置昵称和主队，学长好认识你。昵称会显示在名单和连胜榜上，之后也可以在「我的战绩」里修改。</p>
 <label class="lg-lab" for="lg-nick">昵称</label>
 <input id="lg-nick" class="lg-in {{ nickCls }}" maxlength="12" placeholder="例如：红魔阿凯" value="{{ nick }}" onChange="{{ onNick }}">
 <sc-if value="{{ hasNickErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>昵称需要 2–12 个字</p></sc-if>
-<sc-if value="{{ noNickErr }}" hint-placeholder-val="{{ true }}"><p class="lg-hint">2–12 个字，中英文和数字都可以</p></sc-if>
-<span class="lg-lab">选择主队</span>
-<div class="lg-clubs" role="radiogroup" aria-label="选择主队">
+<span class="lg-lab" id="lg-club-l">选择主队</span>
+<div class="lg-clubs {{ clubsCls }}" role="radiogroup" aria-labelledby="lg-club-l" aria-required="true">
 <sc-for list="{{ clubs }}" as="c" hint-placeholder-count="20"><button class="lg-club {{ c.cls }}" type="button" role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}"><img src="{{ c.logo }}" alt=""><span>{{ c.name }}</span></button></sc-for>
 </div>
+<sc-if value="{{ hasClubErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>请选择你的主队</p></sc-if>
+<span class="lg-lab" id="lg-av-l">选择头像</span>
+<div class="lg-avs {{ avsCls }}" role="radiogroup" aria-labelledby="lg-av-l" aria-required="true">
+<sc-for list="{{ lgAvs }}" as="a" hint-placeholder-count="8"><button class="lg-av {{ a.cls }}" type="button" role="radio" aria-checked="{{ a.on }}" aria-label="{{ a.label }}" onClick="{{ a.pick }}"><img src="{{ a.src }}" alt="" draggable="false"><i class="lg-av-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i></button></sc-for>
+<label class="lg-av lg-av-up {{ avUpCls }}" aria-label="上传自己的照片"><input type="file" accept="image/*" onChange="{{ onAvFile }}"><sc-if value="{{ hasAvUp }}" hint-placeholder-val="{{ false }}"><img src="{{ avUpSrc }}" alt="" draggable="false"><i class="lg-av-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i></sc-if><sc-if value="{{ noAvUp }}" hint-placeholder-val="{{ true }}"><span class="lg-av-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg><small>上传</small></span></sc-if></label>
+</div>
+<sc-if value="{{ hasAvErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{ avErrText }}</p></sc-if>
 <div class="lg-two">
 <button class="lg-btn" onClick="{{ saveProfile }}">完成，进入英超同学会</button>
-<button class="lg-link" type="button" onClick="{{ skipProfile }}">跳过，之后再设置</button>
 </div>
 </div>
 </sc-if>
@@ -264,7 +292,7 @@ a{color:inherit}a:hover{color:inherit}
 <span class="lg-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></span>
 <h1 class="lg-h" style="margin-top:22px">{{ doneTitle }}</h1>
 <p class="lg-sub">{{ doneSub }}</p>
-<div class="lg-who"><span class="lg-who-av">{{ meIni }}</span><div><b>{{ meName }}</b><small><sc-if value="{{ hasClub }}" hint-placeholder-val="{{ true }}"><img src="{{ meClubLogo }}" alt=""></sc-if>{{ meLine }}</small></div></div>
+<div class="lg-who"><span class="lg-who-av av {{ meAvCl }}"><img src="{{ meAvImg }}" alt=""></span><div><b>{{ meName }}</b><small><sc-if value="{{ hasClub }}" hint-placeholder-val="{{ true }}"><img src="{{ meClubLogo }}" alt=""></sc-if>{{ meLine }}</small></div></div>
 <div class="lg-btns">
 <a class="lg-btn" href="{{ goHref }}">{{ goLabel }}</a>
 <a class="lg-btn o" href="{{ L.Main }}">回首页</a>
@@ -415,7 +443,22 @@ class Component extends DCLogic {
 
     const ccs = this.ccList().map(([code, name]) => ({ code, name, on: code === cc ? 'true' : 'false', cls: code === cc ? 'on' : '', pick: () => this.setState({ cc: code, ccOpen: false, phoneErr: '' }) }));
     const boxes = [0, 1, 2, 3, 4, 5].map((i) => ({ ch: otp[i] || '', cls: (otp[i] ? 'fill' : '') + (s.otpFocus && i === Math.min(otp.length, 5) && otp.length < 6 ? ' cur' : '') }));
-    const clubs = Object.keys(CN).map((code) => ({ code, name: CN[code], logo: LG[code], on: s.club === code ? 'true' : 'false', cls: s.club === code ? 'on' : '', pick: () => this.setState({ club: s.club === code ? '' : code }) }));
+    const AVS = [['p1', 'assets/img/avatar-p1.jpg', '热血前锋'], ['p2', 'assets/img/avatar-p2.jpg', '肌肉后卫'], ['p3', 'assets/img/avatar-p3.jpg', '墨镜阔少'], ['p4', 'assets/img/avatar-p4.jpg', '战术眼镜仔'], ['p5', 'assets/img/avatar-p5.jpg', '时髦辣妹'], ['p6', 'assets/img/avatar-p6.jpg', '元气球迷妹'], ['p7', 'assets/img/avatar-p7.jpg', '丸子头少女'], ['p8', 'assets/img/avatar-p8.jpg', '老球迷阿伯']];
+    const ring = 'av ' + (s.club ? 'cl-' + s.club : '');
+    const lgAvs = AVS.map(([id, src, label]) => ({ id, src, label, on: s.avSel === id ? 'true' : 'false', cls: s.avSel === id ? 'on ' + ring : '', pick: () => this.setState({ avSel: id, avErr: '' }) }));
+    const onAvFile = (e) => {
+      const t = e && e.target, f = t && t.files && t.files[0];
+      if (!f) return;
+      const bad = () => this.setState({ avErr: '这张图片读不到，换一张试试' });
+      if (!/^image\//.test(f.type || '')) { this.setState({ avErr: '请选择图片文件' }); return; }
+      try {
+        const rd = new FileReader();
+        rd.onload = () => { const img = new Image(); img.onload = () => { try { const n = 320, c = document.createElement('canvas'), sz = Math.min(img.width, img.height); c.width = n; c.height = n; c.getContext('2d').drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, n, n); this.setState({ avUp: c.toDataURL('image/jpeg', 0.86), avSel: 'u', avErr: '' }); } catch (x) { bad(); } }; img.onerror = bad; img.src = rd.result; };
+        rd.onerror = bad; rd.readAsDataURL(f);
+      } catch (x) { bad(); }
+      try { t.value = ''; } catch (x) {}
+    };
+    const clubs = Object.keys(CN).map((code) => ({ code, name: CN[code], logo: LG[code], on: s.club === code ? 'true' : 'false', cls: s.club === code ? 'on' : '', pick: () => this.setState({ club: code, clubErr: false }) }));
 
     const sendCode = () => {
       if (!this.valid(cc, d)) { this.setState({ phoneErr: this.errText(cc), ccOpen: false }); return; }
@@ -440,7 +483,12 @@ class Component extends DCLogic {
     };
     const saveProfile = () => {
       const n = String(s.nick || '').trim();
-      if (n.length < 2) { this.setState({ nickErr: true }); return; }
+      const badN = n.length < 2, badC = !s.club, badA = !s.avSel;
+      if (badN || badC || badA) { this.setState({ nickErr: badN, clubErr: badC, avErr: badA ? '请选择一个头像' : '' }); return; }
+      try {
+        const v = s.avSel === 'u' ? { t: 'u', src: s.avUp } : { t: 'p', id: s.avSel };
+        localStorage.setItem('bl_avatar_v1', JSON.stringify(v));
+      } catch (e) { this.setState({ avErr: '头像保存失败，换一张小一点的图片试试' }); return; }
       const user = { phone: this.fmt(cc, d), cc, name: n, club: s.club };
       this.saveUser(key, { name: n, club: s.club });
       this.finish(user, true);
@@ -460,6 +508,8 @@ class Component extends DCLogic {
 
     return {
       L,
+      lgAvs, onAvFile, avsCls: s.avErr ? 'err' : '', hasAvErr: !!s.avErr, avErrText: s.avErr || '',
+      hasAvUp: !!s.avUp, noAvUp: !s.avUp, avUpSrc: s.avUp || '', avUpCls: s.avSel === 'u' ? 'on ' + ring : '',
       isPhone: s.step === 'phone', isOtp: s.step === 'otp', isProfile: s.step === 'profile', isDone: s.step === 'done', isSigned: s.step === 'done' && s.signed,
       ccLabel: '+' + cc, ccOpen: s.ccOpen, ccOpenA: s.ccOpen ? 'true' : 'false', ccBtnCls: s.ccOpen ? 'open' : '',
       toggleCc: () => this.setState({ ccOpen: !s.ccOpen }), ccs,
@@ -477,13 +527,14 @@ class Component extends DCLogic {
       resend: () => this.setState({ sentAt: Date.now(), now: Date.now(), otp: '', otpErr: '' }),
       verifyDis: otp.length < 6 || s.otpOk, verifyLabel: s.otpOk ? '验证中…' : '登录', verify: () => doVerify(otp),
       nick: s.nick, onNick: (e) => this.setState({ nick: String((e && e.target ? e.target.value : e) || '').slice(0, 12), nickErr: false }),
-      nickCls: s.nickErr ? 'err' : '', hasNickErr: s.nickErr, noNickErr: !s.nickErr,
+      nickCls: s.nickErr ? 'err' : '', hasNickErr: s.nickErr, noNickErr: !s.nickErr, hasClubErr: !!s.clubErr, clubsCls: s.clubErr ? 'err' : '',
       clubs, saveProfile, skipProfile,
       doneTitle: s.signed ? '你已经登录了' : (s.isNew ? '注册成功！' : '登录成功！'),
-      doneSub: s.signed ? '可以直接去答本周两题，也可以换个号码登录。' : (s.isNew ? '欢迎加入英超同学会，本周两题已经在等你了。' : '欢迎回来，本周两题已经更新。'),
+      doneSub: s.signed ? '可以直接去写本周功课，也可以换个号码登录。' : (s.isNew ? '欢迎加入英超同学会，本周功课已经在等你了。' : '欢迎回来，本周功课已经更新。'),
       meName, meIni: meName.charAt(0), hasClub: !!u.club, meClubLogo: u.club ? LG[u.club] : '',
+      meAvCl: 'cl-' + (u.club || ''), meAvImg: (() => { const A = [['p1', 'assets/img/avatar-p1.jpg', '热血前锋'], ['p2', 'assets/img/avatar-p2.jpg', '肌肉后卫'], ['p3', 'assets/img/avatar-p3.jpg', '墨镜阔少'], ['p4', 'assets/img/avatar-p4.jpg', '战术眼镜仔'], ['p5', 'assets/img/avatar-p5.jpg', '时髦辣妹'], ['p6', 'assets/img/avatar-p6.jpg', '元气球迷妹'], ['p7', 'assets/img/avatar-p7.jpg', '丸子头少女'], ['p8', 'assets/img/avatar-p8.jpg', '老球迷阿伯']]; let v = null; try { v = JSON.parse(localStorage.getItem('bl_avatar_v1') || 'null'); } catch (e) {} if (v && v.t === 'u' && v.src) return v.src; if (v && v.t === 'p') { const f = A.find((a) => a[0] === v.id); if (f) return f[1]; } let h = 7; const t = String(meName || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return A[h % A.length][1]; })(),
       meLine: (u.club ? CN[u.club] + ' · ' : '') + (u.phone || ''),
-      goHref: back || L.Predictions, goLabel: back ? '继续刚才的页面' : '去答本周两题',
+      goHref: back || L.Predictions, goLabel: back ? '继续刚才的页面' : '去写本周功课',
       logout: () => { this.writeAuth(null); this.setState({ user: null, step: 'phone', signed: false, phone: '', otp: '' }); }
     };
   }

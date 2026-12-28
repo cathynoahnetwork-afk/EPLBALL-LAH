@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Long+Cang&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFE000}
 a{color:inherit}a:hover{color:inherit}
@@ -83,7 +83,47 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .bl-app .pk a.pk-login{color:#FFE000}
 
 /* question cards */
-.pk-qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.pk-duo{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.pk-qc{display:flex;flex-direction:column;min-width:0;border-radius:28px;background:#FFFFFF;overflow:hidden}
+.pk-qc-hd{display:flex;align-items:center;gap:12px;padding:20px 24px 0}
+.bl-app .pk-qc-t{margin:0;flex:1;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900;color:#101114}
+.pk-qc-nav{display:flex;align-items:center;gap:8px}
+.pk-qc-dots{display:flex;gap:6px}
+.bl-app .pk-qc-dot{display:grid;place-items:center;min-width:36px;height:36px;margin:0;padding:0 10px;border:2px solid #E4E4E7;border-radius:999px;background:#FFFFFF;color:#52525B;font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:800;cursor:pointer;box-shadow:none}
+.bl-app .pk-qc-dot.on{border-color:#101114;background:#101114;color:#FFE000}
+.bl-app .pk-qc-ar{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:#F4F4F5;color:#101114;cursor:pointer;box-shadow:none}
+.bl-app .pk-qc-ar:hover{background:#FFE000}
+.bl-app .pk-qc-ar:disabled{opacity:.35;cursor:default;background:#F4F4F5}
+.pk-qc-ar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pk-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pk-track::-webkit-scrollbar{display:none}
+.pk-track > sc-for{display:contents}
+.pk-track .pk-q{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:0;background:none}
+.bl-app .pk-qc-hint{display:none;margin:0;padding:0 0 14px;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#71717A}
+.pk-tp{display:flex;flex-direction:column;gap:14px;min-width:0;padding:24px;border-radius:28px;background:#101114;color:#F5F5F5}
+.pk-tp-hd{display:flex;align-items:center;gap:10px}
+.pk-tp-k{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900}
+.pk-tp-k svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pk-tp-n{margin-left:auto;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#A1A1AA}
+.bl-app .pk-tp-t{margin:4px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:28px;line-height:38px;font-weight:900;color:#FFFFFF}
+.bl-app .pk-tp-d{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:26px;color:#C9CAD0}
+.pk-tp-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.pk-tp-c{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:18px;background:#1D1E22}
+.pk-tp-c > .bl-av{flex:none;color:#FFFFFF}
+.pk-tp-cb{flex:1;min-width:0}
+.pk-tp-who{display:flex;align-items:center;gap:6px;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px}
+.pk-tp-who > b{min-width:0;font-weight:900;color:#FFFFFF}
+.pk-tp-who img{flex:none;width:16px;height:16px;object-fit:contain}
+.pk-tp-cl{flex:none;color:#A1A1AA}
+.bl-app .pk-tp-tx{margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:24px;color:#E4E4E7}
+.pk-tp-lk{flex:none;display:inline-flex;align-items:center;gap:4px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:#FF6B72}
+.pk-tp-lk svg{width:16px;height:16px;stroke:currentColor;fill:currentColor;stroke-width:2}
+.bl-app .pk-tp-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:52px;padding:0 26px;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:900;text-decoration:none;transition:transform .2s ease}
+.bl-app .pk-tp-go:hover{transform:translateY(-2px)}
+.pk-tp-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.bl-app .pk-tp-acts .pk-tp-go{margin-top:0}
+.bl-app .pk-tp-go.o{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 2px #FFFFFF}
+.pk-tp-go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pk-q{border-radius:28px;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
 .pk-q-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pk-no{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900}
@@ -118,7 +158,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .pk-step output{min-width:56px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:56px;line-height:56px;color:#101114;font-variant-numeric:tabular-nums}
 .pk-step output.nil{color:#D4D4D8}
 .pk-colon{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;color:#A1A1AA}
-.pk-q-ft{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #F4F4F5}
+.pk-q-ft{margin-top:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:16px;border-top:1px solid #F4F4F5}
 .pk-q-msg{flex:1;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#55565C}
 .pk-q-msg b{color:#101114}
 .pk-q-msg.warn{color:#B4141B}
@@ -127,7 +167,13 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .bl-app .pk .pk-save:disabled{background:#E4E4E7;color:#71717A;cursor:not-allowed}
 
 /* streak + prizes */
-.pk-more2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pk-more2{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.bl-app .pk-ppl{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0;padding:0 20px;border:0;border-radius:20px;background:#FFFFFF;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;text-align:left;cursor:pointer;box-shadow:0 6px 0 rgba(140,70,0,.12);transition:transform .2s ease}
+.bl-app .pk-ppl:hover{transform:translateY(-2px)}
+.pk-ppl-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#FFE000;color:#101114}
+.pk-ppl-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pk-ppl-t{flex:1;min-width:0}
+.pk-ppl > svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pk-sk{border-radius:28px;background:#101114;color:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:14px}
 .pk-sk-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pk-sk-k{font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;color:#FFE000;display:flex;align-items:center;gap:6px}
@@ -206,15 +252,15 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:no-preference){
 .pk-hd{animation:ldUp .7s cubic-bezier(.22,1,.36,1) .05s backwards}
 .pk-bar{animation:ldUp .7s cubic-bezier(.22,1,.36,1) .15s backwards}
-.pk-qs > :nth-child(1){animation:ldUp .7s cubic-bezier(.22,1,.36,1) .25s backwards}
-.pk-qs > :nth-child(2){animation:ldUp .7s cubic-bezier(.22,1,.36,1) .35s backwards}
+.pk-duo > :nth-child(1){animation:ldUp .7s cubic-bezier(.22,1,.36,1) .25s backwards}
+.pk-duo > :nth-child(2){animation:ldUp .7s cubic-bezier(.22,1,.36,1) .35s backwards}
 }
 @media (prefers-reduced-motion:reduce){.pk-sheet,.pk-scrim{animation:none}}
 
 @media (max-width:1000px){
 .pk-hd{grid-template-columns:minmax(0,1fr)}
 .pk-dl{align-items:flex-start;text-align:left}
-.pk-bar,.pk-qs,.pk-more2{grid-template-columns:minmax(0,1fr)}
+.pk-bar,.pk-duo,.pk-more2{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:767px){
 .pk{padding:16px 12px 0;gap:16px}
@@ -235,6 +281,14 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .pk-crowd-t{flex:1 1 180px}
 .bl-app .pk .pk-crowd-btn,.pk-crowd .pk-login{width:100%;justify-content:center}
 .pk-q{border-radius:24px;padding:18px 16px}
+.pk-qc{border-radius:24px}
+.pk-qc-hd{padding:16px 16px 0}
+.bl-app .pk-qc-ar{display:none}
+.bl-app .pk-qc-hint{display:block}
+.pk-tp{padding:20px 16px;border-radius:24px}
+.bl-app .pk-tp-t{font-size:22px;line-height:30px}
+.bl-app .pk-tp-d{font-size:15px;line-height:24px}
+.bl-app .pk-tp-go{align-self:stretch;justify-content:center;flex:1 1 0;padding:0 16px}
 .pk-tm img{width:52px;height:52px}
 .pk-tm b{font-size:16px}
 .pk-ask{font-size:18px;line-height:26px}
@@ -368,8 +422,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 }
 .bl-app .pk .pr-hero{margin:0 0 12px}
 /* 奖品学长 */
-.pk-sk{position:relative;overflow:hidden;min-height:280px}
-.pk-sk > :not(.pk-sk-hd):not(.pk-sk-ip){margin-right:190px}
+.pk-sk{position:relative;overflow:hidden}
 .pk-sk-ip{position:absolute;right:18px;bottom:0;height:240px;width:auto;pointer-events:none;user-select:none}
 .pk-pz-r{align-items:center}
 .pk-pz-ip{flex:none;width:76px;height:76px;border-radius:20px;background:#FFE000;overflow:hidden;display:block}
@@ -581,7 +634,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .up-login{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:#101114;color:#F5F5F5;font-size:14px}
 .bl-app .up-login a{color:#FFE000;font-weight:900;text-decoration:none;white-space:nowrap}
 .up-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.up-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#101114;color:#F5F5F5;padding:20px 12px 14px}
+.up-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#101114;color:#F5F5F5;padding:20px 12px 14px}
 .up-st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
 .up-st + .up-st{box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
 .bl-app .up-st b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:58px;line-height:56px;font-weight:900;color:#FFE000;text-shadow:0 0 20px rgba(255,224,0,.4)}
@@ -660,7 +713,359 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 .tr-h{box-shadow:0 0 0 10px #FFE000,0 0 0 200vmax #101114}
 }
 @media (prefers-reduced-motion:reduce){.tr-ov{display:none}}
+
+/* ===== 本周功课：试卷画风，从底部弹出 ===== */
+.hw-wrap{position:fixed;inset:0;z-index:500;display:flex;align-items:flex-end;justify-content:center}
+.bl-app .hw-scrim{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:rgba(16,17,20,.62);cursor:pointer;box-shadow:none;animation:hwFade .25s ease both}
+.hw-sheet{position:relative;z-index:1;display:flex;flex-direction:column;width:min(760px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:28px 28px 0 0;overflow:hidden;background:#FFFDF4;box-shadow:0 -18px 60px rgba(0,0,0,.35);animation:hwUp .42s cubic-bezier(.22,1,.36,1) both}
+.hw-wrap.out .hw-scrim{animation:hwFadeOut .24s ease both}
+.hw-wrap.out .hw-sheet{animation:hwDown .24s cubic-bezier(.4,0,1,1) both}
+@keyframes hwFade{from{opacity:0}to{opacity:1}}
+@keyframes hwFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes hwUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes hwDown{from{transform:none}to{transform:translateY(100%)}}
+.hw-grab{position:absolute;top:10px;left:50%;z-index:3;width:44px;height:5px;margin-left:-22px;border-radius:999px;background:rgba(16,17,20,.2)}
+.bl-app .hw-x{position:absolute;top:14px;right:14px;z-index:4;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:rgba(16,17,20,.07);color:#101114;cursor:pointer;box-shadow:none}
+.bl-app .hw-x:hover{background:rgba(16,17,20,.13)}
+.hw-x svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.hw-paper{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.hw-in{position:relative;min-height:100%;padding:44px 44px 30px 96px;background-color:#FFFDF4;background-image:linear-gradient(rgba(27,79,216,.10) 1px,transparent 1px);background-size:100% 36px;background-position:0 26px}
+.hw-in::before{content:"";position:absolute;left:72px;top:0;bottom:0;width:2px;background:rgba(227,27,35,.45)}
+.hw-holes{position:absolute;left:26px;top:72px;display:flex;flex-direction:column;gap:200px;pointer-events:none}
+.hw-holes > i{display:block;width:20px;height:20px;border-radius:999px;background:#6B6C72;box-shadow:inset 0 3px 4px rgba(0,0,0,.45)}
+.hw-hd{position:relative;padding-right:150px}
+.bl-app .hw-school{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:15px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;color:#55565C}
+.bl-app .hw-title{margin:4px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:32px;line-height:42px;font-weight:900;letter-spacing:.04em;color:#101114}
+.hw-seal{position:absolute;right:58px;top:-4px;display:grid;place-items:center;width:84px;height:84px;border-radius:999px;border:5px double #E31B23;color:#E31B23;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:20px;font-weight:900;letter-spacing:.1em;opacity:.88;pointer-events:none}
+.hw-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 24px;margin-top:20px}
+.hw-f{display:flex;align-items:flex-end;gap:10px;min-width:0;min-height:48px;border-bottom:2px solid #101114}
+.hw-f > em{flex:none;padding-bottom:7px;font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:20px;font-weight:700;color:#45464C}
+.hw-hand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Long Cang","Noto Sans SC",cursive;font-weight:400;font-size:34px;line-height:44px;color:#1B4FD8}
+.hw-hand.guest{color:rgba(27,79,216,.5)}
+.hw-print{min-width:0;padding-bottom:6px;white-space:nowrap;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:900;color:#101114}
+.hw-stamp{position:absolute;right:40px;top:150px;z-index:3;padding:6px 18px;border:4px solid #E31B23;border-radius:12px;color:#E31B23;background:rgba(255,253,244,.55);font-family:"Noto Sans SC",sans-serif;font-size:28px;line-height:36px;font-weight:900;letter-spacing:.2em;opacity:.9;pointer-events:none}
+.hw-stamp.pop{animation:hwStamp .45s cubic-bezier(.2,1.6,.4,1) both}
+.hw-stamp.lock{border-color:#55565C;color:#55565C}
+@keyframes hwStamp{from{opacity:0;transform:scale(2.4)}to{opacity:.9;transform:none}}
+.hw-sec{position:relative;margin:30px -14px 0;padding:10px 14px 14px;border-radius:14px;transition:background .2s ease}
+.hw-sec.miss{background:rgba(227,27,35,.08)}
+.bl-app .hw-h3{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900;color:#101114}
+.hw-sec.miss .hw-h3{color:#E31B23}
+.bl-app .hw-qt{margin:8px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:28px;font-weight:700;color:#101114}
+.hw-qt > b{margin-right:8px;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:800}
+.bl-app .hw-when{margin:2px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#55565C}
+.hw-opts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:12px}
+.hw-opts.col{flex-direction:column;align-items:flex-start;gap:4px}
+.bl-app .hw-opt{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:0 10px 0 8px;border:0;border-radius:12px;background:none;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:700;text-align:left;cursor:pointer;box-shadow:none}
+.bl-app .hw-opt:hover{background:rgba(27,79,216,.07)}
+.bl-app .hw-opt:disabled{cursor:default;background:none}
+.bl-app .hw-opt.on{color:#1B4FD8}
+.hw-l{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:800}
+.hw-opt.on .hw-l::after{content:"";position:absolute;inset:-6px -8px;border:3px solid #1B4FD8;border-radius:52% 46% 55% 44%;animation:hwCircle .3s ease-out both}
+@keyframes hwCircle{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hw-ol{flex:none;width:26px;height:26px;object-fit:contain}
+.hw-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;max-width:440px;margin-top:16px}
+.hw-tm{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.hw-step{display:flex;align-items:center;gap:10px}
+.bl-app .hw-pm{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:2px solid #101114;border-radius:999px;background:#FFFDF4;color:#101114;cursor:pointer;box-shadow:none;transition:background .15s,transform .15s}
+.bl-app .hw-pm:hover{background:#FFE000}
+.bl-app .hw-pm:active{transform:scale(.92)}
+.bl-app .hw-pm:disabled{opacity:.35;cursor:default;background:#FFFDF4;transform:none}
+.hw-pm svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round}
+.bl-app output.hw-blank{display:grid;place-items:center}
+.bl-app .hw-blank.empty{font-family:"Barlow Condensed",sans-serif;font-size:30px;color:rgba(27,79,216,.3)}
+.hw-tm > img{width:44px;height:44px;object-fit:contain}
+.hw-tn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:22px;font-weight:900;color:#101114}
+.bl-app .hw-blank{width:84px;height:62px;margin:0;padding:0;border:0;border-bottom:3px solid #101114;border-radius:0;background:transparent;box-shadow:none;outline:none;font-family:"Long Cang",cursive;font-size:50px;line-height:62px;color:#1B4FD8;text-align:center}
+.bl-app .hw-blank::placeholder{font-family:"Barlow Condensed",sans-serif;font-size:30px;color:rgba(27,79,216,.3)}
+.bl-app .hw-blank:focus{border-bottom-color:#1B4FD8;background:rgba(27,79,216,.06)}
+.bl-app .hw-blank:disabled{opacity:1;color:#1B4FD8;-webkit-text-fill-color:#1B4FD8}
+.hw-colon{padding-bottom:10px;font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:40px;font-weight:800;color:#101114}
+.hw-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:28px;padding-top:20px;border-top:2px dashed rgba(16,17,20,.2)}
+.bl-app .hw-msg{flex:1;min-width:0;margin:0;font-family:"Long Cang","Noto Sans SC",cursive;font-size:30px;line-height:36px;font-weight:400;color:#E31B23}
+.bl-app .hw-msg.ok{color:#1B4FD8}
+.bl-app .hw-go{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 44px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:none;transition:transform .2s ease}
+.bl-app .hw-go:hover{transform:translateY(-2px)}
+@media (max-width:767px){
+.hw-sheet{width:100%;max-height:calc(100dvh - 12px);border-radius:24px 24px 0 0}
+.hw-in{padding:30px 16px calc(22px + env(safe-area-inset-bottom)) 50px;background-size:100% 34px}
+.hw-in::before{left:36px}
+.hw-holes{left:10px;top:64px;gap:170px}
+.hw-holes > i{width:14px;height:14px}
+.hw-hd{padding-right:44px}
+.bl-app .hw-school{font-size:14px;letter-spacing:.08em}
+.bl-app .hw-title{font-size:24px;line-height:32px}
+.hw-seal{top:auto;bottom:8px;right:0;width:64px;height:64px;border-width:4px;font-size:14px;line-height:16px}
+.hw-fields{grid-template-columns:minmax(0,1fr);gap:2px;margin-top:12px;margin-right:-44px;padding-right:78px}
+.hw-f{min-height:44px}
+.hw-hand{font-size:30px;line-height:40px}
+.hw-print{font-size:16px}
+.hw-stamp{right:12px;top:200px;font-size:22px;line-height:30px;padding:4px 12px;border-width:3px}
+.hw-sec{margin-top:22px}
+.bl-app .hw-h3{font-size:18px;line-height:26px}
+.bl-app .hw-qt{font-size:17px;line-height:26px}
+.hw-opts{flex-direction:column;align-items:stretch;gap:2px;margin-top:8px}
+.bl-app .hw-opt{width:100%}
+.hw-score{max-width:none;margin-top:12px}
+.hw-tm > img{width:38px;height:38px}
+.bl-app .hw-blank{width:46px;height:56px;font-size:44px;line-height:56px}
+.hw-step{gap:4px}
+.hw-foot{flex-direction:column;align-items:stretch;margin-top:22px}
+.bl-app .hw-msg{text-align:center;font-size:26px;line-height:32px}
+.bl-app .hw-go{width:100%;margin-left:0;height:56px;padding:0 20px}
+}
+@media (prefers-reduced-motion:reduce){.hw-sheet,.hw-scrim,.hw-stamp,.hw-opt.on .hw-l::after{animation:none}}
+/* ===== 底部导航「活动」：敬请期待 ===== */
+.bl-bnav .bn-ev{cursor:pointer}
+.bl-app .ev-pop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:520;display:flex;align-items:center;gap:14px;width:min(320px,calc(100vw - 32px));margin:0;padding:16px 18px;border:0;border-radius:20px;background:#101114;color:#F5F5F5;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:translateX(-50%);cursor:pointer;animation:evIn .35s cubic-bezier(.34,1.5,.64,1) both}
+@keyframes evIn{from{opacity:0;transform:translate(-50%,16px) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
+.ev-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#FFE000;color:#101114}
+.ev-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ev-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ev-t > b{font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:24px;font-weight:900;color:#FFE000}
+.ev-t > small{font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#C9CAD0}
+
+/* ===== 本周功课弹窗：和预测页同一款题卡 ===== */
+.hq-qc{display:flex;flex-direction:column;min-width:0;border-radius:28px;background:#FFFFFF;overflow:hidden}
+.hq-qc-hd{display:flex;align-items:center;gap:12px;padding:20px 24px 0}
+.bl-app .hq-qc-t{margin:0;flex:1;min-width:0;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900;color:#101114}
+.hq-qc-nav{display:flex;align-items:center;gap:8px}
+.hq-qc-dots{display:flex;gap:6px}
+.bl-app .hq-qc-dot{display:grid;place-items:center;min-width:36px;height:36px;margin:0;padding:0 10px;border:2px solid #E4E4E7;border-radius:999px;background:#FFFFFF;color:#52525B;font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:800;cursor:pointer;box-shadow:none}
+.bl-app .hq-qc-dot.on{border-color:#101114;background:#101114;color:#FFE000}
+.bl-app .hq-qc-ar{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:#F4F4F5;color:#101114;cursor:pointer;box-shadow:none}
+.bl-app .hq-qc-ar:hover{background:#FFE000}
+.bl-app .hq-qc-ar:disabled{opacity:.35;cursor:default;background:#F4F4F5}
+.hq-qc-ar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hq-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.hq-track::-webkit-scrollbar{display:none}
+.hq-track > sc-for{display:contents}
+.hq-track .hq-q{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:0;background:none}
+.bl-app .hq-qc-hint{display:none;margin:0;padding:0 0 14px;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#71717A}
+.hq-q{border-radius:28px;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.hq-q-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hq-no{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900}
+.hq-type{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#F4F4F5;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700}
+.hq-st{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:900;background:#F4F4F5;color:#55565C}
+.hq-st .ic{width:16px;height:16px}
+.hq-st.ok{background:#FFE000;color:#101114}
+.hq-st.warn{background:#FDE8E9;color:#B4141B}
+.hq-st.lock{background:#101114;color:#FFFFFF}
+.hq-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.hq-tm{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;text-align:center}
+.hq-tm img{width:64px;height:64px;object-fit:contain}
+.hq-tm b{font-family:"Noto Sans SC",sans-serif;font-size:18px;line-height:24px;font-weight:900;color:#101114;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hq-tm small{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#71717A}
+.hq-vs{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#A1A1AA}
+.bl-app .hq-when{margin:-6px 0 0;text-align:center;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#55565C}
+.hq-ask{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900;color:#101114}
+.hq-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hq-opts.col{grid-template-columns:minmax(0,1fr)}
+.bl-app .hq-sheet .hq-opt{min-height:60px;padding:8px 10px;border:2px solid #E4E4E7;border-radius:18px;background:#FFFFFF;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:22px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:border-color .15s,background .15s,transform .15s}
+.bl-app .hq-sheet .hq-opt img{width:26px;height:26px;object-fit:contain}
+.bl-app .hq-sheet .hq-opt:hover:not(:disabled){border-color:#101114}
+.bl-app .hq-sheet .hq-opt:active:not(:disabled){transform:scale(.97)}
+.bl-app .hq-sheet .hq-opt.on{border-color:#101114;background:#101114;color:#FFE000}
+.bl-app .hq-sheet .hq-opt:disabled{cursor:not-allowed;opacity:.55}
+.bl-app .hq-sheet .hq-opt.on:disabled{opacity:1}
+.hq-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.hq-step{display:flex;align-items:center;justify-content:center;gap:10px}
+.bl-app .hq-sheet .hq-step button{width:48px;height:48px;border:2px solid #E4E4E7;border-radius:999px;background:#FFFFFF;color:#101114;font-family:Inter,sans-serif;font-size:24px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+.bl-app .hq-sheet .hq-step button:hover:not(:disabled){border-color:#101114}
+.bl-app .hq-sheet .hq-step button:disabled{opacity:.4;cursor:not-allowed}
+.hq-step output{min-width:56px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:56px;line-height:56px;color:#101114;font-variant-numeric:tabular-nums}
+.hq-step output.nil{color:#D4D4D8}
+.hq-colon{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;color:#A1A1AA}
+.hq-q-ft{margin-top:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:16px;border-top:1px solid #F4F4F5}
+.bl-app .hq-sheet .hq-save{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:52px;min-width:136px;padding:0 22px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s}
+.bl-app .hq-sheet .hq-save:active:not(:disabled){transform:scale(.97)}
+.bl-app .hq-sheet .hq-save:disabled{background:#E4E4E7;color:#71717A;cursor:not-allowed}
+.hq-st .ck{margin-left:-4px}
+.hq-st .ck.on{border-color:#101114}
+.hq-st.lock .ck.on{border-color:#FFE000}
+@media (max-width:767px){
+.hq-q{border-radius:24px;padding:18px 16px}
+.hq-qc{border-radius:24px}
+.hq-qc-hd{padding:16px 16px 0}
+.bl-app .hq-qc-ar{display:none}
+.bl-app .hq-qc-hint{display:block}
+.hq-tm img{width:52px;height:52px}
+.hq-tm b{font-size:16px}
+.hq-ask{font-size:18px;line-height:26px}
+.bl-app .hq-sheet .hq-opt{min-height:56px;font-size:15px;padding:6px}
+.hq-step{gap:6px}
+.bl-app .hq-sheet .hq-step button{width:44px;height:44px}
+.hq-step output{min-width:40px;font-size:48px;line-height:48px}
+.hq-q-ft{flex-direction:column;align-items:stretch}
+.bl-app .hq-sheet .hq-save{width:100%}
+}
+.hq-sheet{background:#FFFFFF}
+.hq-sheet .hq-qc{flex:1;min-height:0;border-radius:0;background:#FFFFFF;overflow-y:auto;overscroll-behavior:contain}
+.hq-sheet .hq-qc-hd{padding:30px 24px 0}
+.bl-app .hq-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 0 0 4px;padding:0;border:0;border-radius:999px;background:#F4F4F5;color:#101114;cursor:pointer;box-shadow:none}
+.bl-app .hq-x:hover{background:#E4E4E7}
+.hq-x svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.hq-sheet .hq-track{flex:0 0 auto}
+.hq-sheet .hq-q{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.bl-app .hq-sheet .hq-qc-t{font-size:22px;line-height:30px}
+.bl-toast{z-index:560}
+.hq-q-ft > sc-if{display:contents}
+.hq-next svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:767px){
+.hq-sheet .hq-qc-hd{padding:26px 16px 0}
+.hq-sheet .hq-q{padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+}
+
+/* ===== 我的成绩（查看答案） ===== */
+.rs-sheet{background:#FFFFFF}
+.rs-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:30px 24px calc(26px + env(safe-area-inset-bottom));font-family:"Noto Sans SC",sans-serif;color:#101114}
+.rs-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bl-app .rs-t{margin:0;font-size:22px;line-height:30px;font-weight:900}
+.rs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.rs-sum > div{display:flex;flex-direction:column;gap:2px;padding:14px 12px;border-radius:18px;background:#101114;color:#FFFFFF}
+.rs-sum b{font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:36px;font-weight:900;color:#FFE000}
+.rs-sum b small{margin-left:3px;font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:700;color:#A1A1AA}
+.rs-sum span{font-size:14px;line-height:20px;color:#D4D4D8}
+.rs-tabs{display:flex;gap:8px;margin:16px -24px 0;padding:2px 24px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rs-tabs::-webkit-scrollbar{display:none}
+.rs-tabs > sc-for{display:contents}
+.bl-app .rs-tab{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:78px;margin:0;padding:10px 12px 9px;border:2px solid #E4E4E7;border-radius:16px;background:#FFFFFF;color:#101114;cursor:pointer;box-shadow:none;font-family:"Noto Sans SC",sans-serif}
+.bl-app .rs-tab:hover{border-color:#101114}
+.bl-app .rs-tab.on{border-color:#101114;background:#101114;color:#FFE000}
+.rs-tab b{font-size:14px;line-height:18px;font-weight:900;white-space:nowrap}
+.rs-dots{display:flex;gap:5px}
+.rs-dots i{display:block;width:10px;height:10px;border-radius:999px;background:#D4D4D8}
+.rs-dots i.ok{background:#16A34A}
+.rs-dots i.bad{background:#E31B23}
+.rs-dots i.wait{background:#FFE000;box-shadow:inset 0 0 0 2px #101114}
+.rs-tab.on .rs-dots i.wait{box-shadow:inset 0 0 0 2px #FFE000;background:#101114}
+.rs-card{margin-top:14px;padding:18px;border-radius:22px;background:#F7F7F8}
+.rs-card-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bl-app .rs-ct{margin:0;font-size:19px;line-height:26px;font-weight:900}
+.rs-dates{display:block;font-size:14px;line-height:20px;color:#71717A}
+.rs-badge{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#E4E4E7;font-size:14px;font-weight:900;white-space:nowrap}
+.rs-badge.ok{background:#16A34A;color:#FFFFFF}
+.rs-badge.half{background:#FFE000;color:#101114}
+.rs-badge.bad{background:#E31B23;color:#FFFFFF}
+.rs-q{margin-top:12px;padding:14px;border-radius:16px;background:#FFFFFF}
+.rs-q-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0}
+.rs-no{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#101114;color:#FFE000;font-size:14px;font-weight:900}
+.rs-m{order:3;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:6px;font-size:15px;line-height:22px;font-weight:900}
+.rs-m img{flex:none;width:20px;height:20px;object-fit:contain}
+.rs-st{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:14px;font-weight:900;background:#F4F4F5;color:#55565C}
+.rs-st.ok{background:#DCFCE7;color:#15803D}
+.rs-st.bad{background:#FDE8E9;color:#B4141B}
+.rs-st.wait{background:#FFF6B8;color:#101114}
+.bl-app .rs-ask{margin:4px 0 0;font-size:15px;line-height:22px;font-weight:700;color:#3F3F46}
+.rs-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rs-ans > div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#F4F4F5}
+.rs-ans small{font-size:14px;line-height:18px;color:#71717A}
+.rs-ans b{font-size:16px;line-height:22px;font-weight:900}
+.rs-ans > div.ok{background:#DCFCE7}
+.rs-ans > div.bad{background:#FDE8E9}
+.bl-app .rs-foot{margin:14px 0 0;font-size:14px;line-height:22px;color:#52525B}
+.bl-app .rs-edit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin:14px 0 0;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:900;cursor:pointer}
+.bl-app .rs-edit:hover{background:#E31B23;color:#FFFFFF}
+.rs-edit svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:767px){
+.rs-in{padding:26px 16px calc(22px + env(safe-area-inset-bottom))}
+.rs-tabs{margin:16px -16px 0;padding:2px 16px 4px}
+.rs-sum{gap:8px}
+.rs-sum > div{padding:12px 10px}
+.rs-sum b{font-size:30px;line-height:32px}
+.rs-card{padding:14px}
+.rs-q{padding:12px}
+}
+
+/* ===== 奖品卡 ===== */
+.pz-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pz-c{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:236px;padding:28px 240px 28px 28px;border-radius:28px}
+.pz-c.w{background:#FFFFFF;color:#101114;box-shadow:0 8px 0 rgba(140,70,0,.16)}
+.pz-c.k{background:#101114;color:#F5F5F5;box-shadow:0 8px 0 rgba(140,70,0,.25)}
+.pz-top{display:flex;align-items:center;gap:12px}
+.pz-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#101114;color:#FFE000}
+.pz-c.k .pz-ic{background:#FFE000;color:#101114}
+.pz-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pz-k{font-family:"Noto Sans SC",sans-serif;font-size:20px;line-height:28px;font-weight:900}
+.pz-big{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.pz-big > b{font-family:"Barlow Condensed",sans-serif;font-size:42px;line-height:46px;font-weight:900;color:#101114}
+.pz-c.k .pz-big > b{color:#FFE000}
+.pz-big > span{font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:800;color:#55565C}
+.pz-c.k .pz-big > span{color:#D4D4D8}
+.pz-ip{position:absolute;right:28px;bottom:24px;width:188px;height:188px;border-radius:999px;background:#FFE000;box-shadow:0 0 0 4px #101114;pointer-events:none;user-select:none;transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.pz-ip > img{position:absolute;left:0;bottom:0;width:100%;height:130%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#000,#000) top/100% 61.6% no-repeat,radial-gradient(circle closest-side at 50% 61.54%,#000 98%,transparent 100%);mask:linear-gradient(#000,#000) top/100% 61.6% no-repeat,radial-gradient(circle closest-side at 50% 61.54%,#000 98%,transparent 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.pz-c:hover .pz-ip{transform:translateY(-4px)}
+@media (max-width:1100px){
+.pz-c{min-height:200px;padding-right:196px}
+.pz-ip{width:150px;height:150px}
+.pz-big > b{font-size:34px;line-height:40px}
+}
+@media (max-width:767px){
+.pz-row{grid-template-columns:minmax(0,1fr);gap:16px}
+.pz-c{min-height:150px;padding:20px 142px 20px 20px;border-radius:24px;gap:12px}
+.pz-ic{width:40px;height:40px;border-radius:12px}
+.pz-ic svg{width:20px;height:20px}
+.pz-k{font-size:17px;line-height:24px}
+.pz-big > b{font-size:28px;line-height:32px}
+.pz-big > span{font-size:15px;line-height:22px}
+.pz-ip{right:18px;bottom:18px;width:112px;height:112px;box-shadow:0 0 0 3px #101114}
+}
+
+/* ===== 头像：全站统一圆形；外圈是主队颜色的围巾条纹 ===== */
+.bl-app .av{position:relative;--avp:2px;--avg:1.5px;padding:var(--avp) !important;border:0 !important;border-radius:999px !important;box-shadow:none !important;color:transparent !important;font-size:0 !important;overflow:visible !important;box-sizing:border-box;background:repeating-conic-gradient(from -15deg,var(--c1,#101114) 0 30deg,var(--c2,#FFE000) 30deg 60deg) !important}
+.bl-app .av img:not(.av-cr){display:block;width:100%;height:100%;border-radius:999px;object-fit:cover;box-sizing:border-box;border:var(--avg) solid #FFFFFF;background:#FFFFFF}
+.bl-app .bl-av.sm.av{--avp:1.5px;--avg:1px}
+.bl-app .bl-av.xl.av,.bl-app .up-av.av,.bl-app .ly-photo.av,.bl-app .lb-pod-av .av{--avp:3px;--avg:2px}
+.bl-app .bl-av.lg.av,.bl-app .lb-row .lb-sq.av{--avp:2.5px;--avg:1.5px}
+.bl-app .av .av-cr{position:absolute;right:-4px;top:-4px;width:34%;height:34%;min-width:22px;min-height:22px;padding:3px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 2px #101114;object-fit:contain;box-sizing:border-box}
+.cl-ARS{--c1:#EF0107;--c2:#FFFFFF}.cl-AVL{--c1:#670E36;--c2:#95BFE5}.cl-BOU{--c1:#DA291C;--c2:#101114}.cl-BRE{--c1:#E30613;--c2:#FFFFFF}.cl-BHA{--c1:#0057B8;--c2:#FFFFFF}.cl-BUR{--c1:#6C1D45;--c2:#99D6EA}.cl-CHE{--c1:#034694;--c2:#FFFFFF}.cl-COV{--c1:#59CBE8;--c2:#FFFFFF}.cl-CRY{--c1:#1B458F;--c2:#C4122E}.cl-EVE{--c1:#003399;--c2:#FFFFFF}.cl-FUL{--c1:#101114;--c2:#FFFFFF}.cl-HUL{--c1:#F5A12D;--c2:#101114}.cl-IPS{--c1:#3A64A3;--c2:#FFFFFF}.cl-LEE{--c1:#FFCD00;--c2:#1D428A}.cl-LEI{--c1:#003090;--c2:#FDBE11}.cl-LIV{--c1:#C8102E;--c2:#FFFFFF}.cl-MCI{--c1:#6CABDD;--c2:#FFFFFF}.cl-MUN{--c1:#DA291C;--c2:#101114}.cl-NEW{--c1:#101114;--c2:#FFFFFF}.cl-NFO{--c1:#DD0000;--c2:#FFFFFF}.cl-SOU{--c1:#D71920;--c2:#FFFFFF}.cl-SUN{--c1:#EB172B;--c2:#FFFFFF}.cl-TOT{--c1:#132257;--c2:#FFFFFF}.cl-WHU{--c1:#7A263A;--c2:#1BB1E7}.cl-WOL{--c1:#FDB913;--c2:#231F20}
+.av-wrap{position:fixed;inset:0;z-index:240;display:flex;align-items:center;justify-content:center;padding:24px}
+.bl-app .av-scrim{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:rgba(16,17,20,.55);cursor:pointer;animation:avFade .2s ease both}
+.av-sheet{position:relative;width:100%;max-width:460px;max-height:calc(100dvh - 48px);overflow:auto;display:flex;flex-direction:column;gap:18px;padding:22px 22px 24px;border-radius:28px;background:#FFFFFF;color:#101114;font-family:"Noto Sans SC",sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:avPop .32s cubic-bezier(.22,1,.36,1) both}
+.av-grab{display:none}
+.av-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.av-t{margin:0;font-size:22px;line-height:28px;font-weight:900}
+.bl-app .av-x{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:#F4F4F5;color:#101114;cursor:pointer}
+.av-x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.av-prev{display:flex;justify-content:center}
+.av-prev-c{display:grid;place-items:center;width:112px;height:112px;border-radius:999px;overflow:hidden;background:#FFE000;box-shadow:0 0 0 4px #FFFFFF,0 0 0 7px #101114}
+.av-prev-c img{display:block;width:100%;height:100%;object-fit:cover}
+.av-prev-c b{font-size:48px;line-height:1;font-weight:900;color:#101114}
+.av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.av-grid > sc-for{display:contents}
+.bl-app .av-opt{position:relative;display:block;width:100%;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:999px;background:#F4F4F5;cursor:pointer;box-shadow:0 0 0 2px rgba(16,17,20,.1);transition:transform .15s ease,box-shadow .15s ease}
+.av-opt img{display:block;width:100%;height:100%;border-radius:999px;object-fit:cover}
+.bl-app .av-opt:hover{transform:translateY(-2px)}
+.bl-app .av-opt.on{box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #101114}
+.av-ck{position:absolute;right:-2px;bottom:-2px;display:none;place-items:center;width:26px;height:26px;border-radius:999px;background:#FFE000;border:2px solid #101114}
+.av-ck svg{width:15px;height:15px;stroke:#101114;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.av-opt.on .av-ck{display:grid}
+.av-up{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 18px;border-radius:18px;border:2px dashed rgba(16,17,20,.35);background:#FAFAFA;cursor:pointer;font-size:16px;font-weight:800;transition:background .15s ease,border-color .15s ease}
+.av-up:hover{background:#FFF8C2;border-color:#101114}
+.av-up.on{border-style:solid;border-color:#101114;background:#FFF8C2}
+.av-up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.av-up-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:#101114;color:#FFE000}
+.av-up-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.av-err{margin:-6px 0 0;font-size:14px;line-height:20px;font-weight:700;color:#E31B23;text-align:center}
+.bl-app .av-save{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin:0;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:900;cursor:pointer;transition:background .15s ease}
+.bl-app .av-save:hover{background:#E31B23;color:#FFFFFF}
+.bl-app .av-save[aria-disabled="true"]{background:#E4E4E7;color:#71717A;cursor:default}
+@keyframes avFade{from{opacity:0}}
+@keyframes avPop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes avUp{from{transform:translateY(100%)}}
+@media (max-width:640px){
+.av-wrap{align-items:flex-end;padding:0}
+.av-sheet{max-width:none;max-height:92dvh;gap:16px;padding:10px 18px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;animation:avUp .36s cubic-bezier(.22,1,.36,1) both}
+.av-grab{display:block;align-self:center;width:44px;height:5px;border-radius:999px;background:#D4D4D8}
+.av-prev-c{width:96px;height:96px}
+.av-grid{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.av-sheet,.bl-app .av-scrim{animation:none}}
 /* [/common-ui] */
+
+/* 第 1 题 → 第 2 题 → 提交 */
+.pk-q-ft > sc-if{display:contents}
+.pk-next svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -684,7 +1089,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </nav>
 <div class="bl-top-r">
 <button class="bl-icon-btn need-auth np-bell" aria-label="{{ npBellLabel }}" aria-haspopup="dialog" aria-expanded="{{ npExp }}" onClick="{{ npToggle }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><sc-if value="{{ npHasUnread }}" hint-placeholder-val="{{ true }}"><span class="bl-dot"></span></sc-if></button>
-<a class="bl-me need-auth" href="{{ L.Profile }}" aria-label="我的战绩"><span class="bl-av sm av5">{{ meIni }}</span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">{{ meName }}</span></a>
+<a class="bl-me need-auth" href="{{ L.Profile }}" aria-label="我的战绩"><span class="bl-av sm av {{ meAvCl }}"><img src="{{ meAvImg }}" alt=""></span><span class="bl-me-t bl-zh" style="font-size:14px;font-weight:600">{{ meName }}</span></a>
 <a class="bl-login guest-only" href="{{ L.Login }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>登录 / 注册</a>
 </div>
 </div>
@@ -697,15 +1102,8 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="pr-hero-l">
 <span class="pr-hero-k">Predict · Matchweek 18</span>
 <h1 class="pr-hero-t" id="pk-h1">猜比分，<br><em>拼连胜！</em></h1>
-<p class="pr-hero-s">每周两题：猜胜平负、猜比分或选择题。截止前交齐两题就能抽 RM50，连续答对 8 题抽 iPhone 18 Pro Max。本轮 {{ deadline }} 截止（马来西亚时间）。</p>
-<p class="pr-guest guest-only">登录后，你的答案、连胜和抽奖记录都会保存在这里。<a href="{{ L.Login }}">手机号登录</a></p>
-<div class="pr-hero-stats need-auth">
-<div class="pr-hst"><span class="pr-hst-l">本周已交</span><b class="pr-hst-n">{{ nSaved }}<small>/ 2 题</small></b></div>
-<div class="pr-hst"><span class="pr-hst-l">当前连胜</span><b class="pr-hst-n">{{ streak }}<small>题</small></b></div>
-<div class="pr-hst" role="timer" aria-label="距离截止 {{ cdLabel }}"><span class="pr-hst-l">距离截止</span><b class="pr-hst-n cd">{{ hcA }}<small>{{ hcAu }}</small>{{ hcB }}<small>{{ hcBu }}</small></b></div>
-</div>
 <div class="pr-hero-cta">
-<button class="pr-pill y lg" onClick="{{ heroGo }}">{{ heroCta }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<a class="pr-pill y lg" href="#pk-q1" onClick="{{ hwCtaGo }}">{{ hwCta }}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
 <a class="pr-pill o lg" href="{{ L.Rules }}">看规则</a>
 </div>
 </div>
@@ -719,40 +1117,29 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </section>
 
-<div class="pk-bar">
-<div class="pk-prog {{ progCls }}" aria-live="polite">
-<sc-if value="{{ authIn }}" hint-placeholder-val="{{ true }}">
-<span class="pk-prog-n">{{ nSaved }}<small>/2</small></span>
-<div class="pk-prog-t"><b>{{ progTitle }}</b><span>{{ progText }}</span></div>
-<div class="ck-row pk-cks" aria-hidden="true"><span class="ck md {{ dot1 }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>1</b></span><span class="ck md {{ dot2 }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>2</b></span></div>
-</sc-if>
-<sc-if value="{{ authOut }}" hint-placeholder-val="{{ false }}">
-<div class="pk-prog-t" style="flex:1"><b>登录后作答，答齐两题就能参加本周抽奖</b><span>手机号 + 验证码登录，截止前可随时修改答案。</span></div>
-<a class="pk-login" href="{{ L.Login }}">手机号登录</a>
-</sc-if>
-</div>
-<div class="pk-crowd">
-<span class="pk-crowd-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
-<div class="pk-crowd-t">本周已有<b>{{ crowdCount }}</b>位球迷交齐两题<small>点昵称可以看 TA 的战绩和本周预测</small></div>
-<button class="pk-crowd-btn need-auth" onClick="{{ openList }}">查看名单<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
-<a class="pk-login guest-only" href="{{ L.Login }}">登录查看名单</a>
-</div>
-</div>
-
 <sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
 <div class="pk-locked" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>{{ lockedText }}</span><a href="{{ L.Profile }}">我的战绩 ›</a></div>
 </sc-if>
 
-<div class="pk-qs">
+<div class="pk-duo">
+<section class="pk-qc" aria-roledescription="carousel" aria-labelledby="pk-qc-t">
+<div class="pk-qc-hd">
+<h2 class="pk-qc-t" id="pk-qc-t">本周功课</h2>
+<div class="pk-qc-nav">
+<button class="pk-qc-ar" type="button" aria-label="上一题" disabled="{{ qPrevDis }}" onClick="{{ qPrev }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div class="pk-qc-dots" role="tablist" aria-label="选择题目"><sc-for list="{{ qDots }}" as="d" hint-placeholder-count="2"><button class="pk-qc-dot {{ d.cls }}" type="button" role="tab" aria-selected="{{ d.on }}" aria-label="第 {{ d.n }} 题" onClick="{{ d.go }}">{{ d.n }}</button></sc-for></div>
+<button class="pk-qc-ar" type="button" aria-label="下一题" disabled="{{ qNextDis }}" onClick="{{ qNext }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</div>
+<div class="pk-track" onScroll="{{ qScroll }}">
 <sc-for list="{{ qs }}" as="q" hint-placeholder-count="2">
 <article class="pk-q" id="pk-q{{ q.no }}" aria-label="第 {{ q.no }} 题">
-<div class="pk-q-top"><span class="pk-no">第 {{ q.no }} 题</span><span class="pk-type">{{ q.typeLabel }}</span><span class="pk-st {{ q.stCls }}"><span class="ck sm {{ q.ckCls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ q.stText }}</span></div>
+<div class="pk-q-top"><span class="pk-no">第 {{ q.no }} 题</span><span class="pk-st {{ q.stCls }}"><span class="ck sm {{ q.ckCls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ q.stText }}</span></div>
 <div class="pk-match">
 <div class="pk-tm"><img src="{{ q.homeLogo }}" alt=""><b>{{ q.home }}</b><small>主场</small></div>
 <span class="pk-vs" aria-hidden="true">VS</span>
 <div class="pk-tm"><img src="{{ q.awayLogo }}" alt=""><b>{{ q.away }}</b><small>客场</small></div>
 </div>
-<p class="pk-when">{{ q.when }}</p>
 <h2 class="pk-ask">{{ q.ask }}</h2>
 <sc-if value="{{ q.hasOpts }}" hint-placeholder-val="{{ true }}">
 <div class="pk-opts {{ q.optsCls }}" role="group" aria-label="{{ q.ask }}">
@@ -767,28 +1154,52 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 </sc-if>
 <div class="pk-q-ft">
-<p class="pk-q-msg {{ q.msgCls }}">{{ q.msg }}</p>
-<button class="pk-save need-auth" disabled="{{ q.saveDis }}" onClick="{{ q.save }}">{{ q.saveLabel }}</button>
-<a class="pk-save guest-only" href="{{ L.Login }}">登录后保存</a>
+<sc-if value="{{ q.isFirst }}" hint-placeholder-val="{{ true }}"><button class="pk-save pk-next" type="button" disabled="{{ q.nextDis }}" onClick="{{ q.next }}">下一题<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></sc-if>
+<sc-if value="{{ q.isLast }}" hint-placeholder-val="{{ false }}"><button class="pk-save need-auth" type="button" disabled="{{ q.saveDis }}" onClick="{{ q.save }}">{{ q.saveLabel }}</button><a class="pk-save guest-only" href="{{ L.Login }}">登录后提交</a></sc-if>
 </div>
 </article>
 </sc-for>
 </div>
+<p class="pk-qc-hint" aria-hidden="true">左右滑动切换题目</p>
+</section>
+<section class="pk-tp" aria-labelledby="pk-tp-t">
+<div class="pk-tp-hd"><span class="pk-tp-k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>本周话题</span><span class="pk-tp-n">{{ tpCount }} 条看法</span></div>
+<h2 class="pk-tp-t" id="pk-tp-t">冬窗开了，你的主队最该补哪个位置？</h2>
+<p class="pk-tp-d">1 月转会窗下周打开。说说你的主队最缺哪个位置、为什么。</p>
+<div class="pk-tp-list">
+<sc-for list="{{ tpTop }}" as="c" hint-placeholder-count="2">
+<div class="pk-tp-c"><span class="bl-av sm av {{ c.avCl }}" aria-hidden="true"><img src="{{ c.avImg }}" alt=""></span><div class="pk-tp-cb"><div class="pk-tp-who"><b class="bl-ell">{{ c.name }}</b><sc-if value="{{ c.hasLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ c.logo }}" alt=""></sc-if><span class="pk-tp-cl">{{ c.clubName }}</span></div><p class="pk-tp-tx">{{ c.text }}</p></div><span class="pk-tp-lk" aria-label="{{ c.likesN }} 个赞"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{{ c.likesN }}</span></div>
+</sc-for>
+</div>
+<div class="pk-tp-acts">
+<a class="pk-tp-go" href="{{ L.Topic }}#tp-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>写话题</a>
+<a class="pk-tp-go o" href="{{ L.Topic }}">查看话题<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div>
+</section>
+</div>
+<button class="pk-ppl need-auth" type="button" hidden style="display:none" onClick="{{ openList }}"><span class="pk-ppl-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="pk-ppl-t">看看同学们怎么猜</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
 
 <div class="pk-more2">
 <section class="pk-sk" aria-label="我的连胜">
-<img class="pk-sk-ip" src="assets/img/prize-iphone.webp" alt="阿碌学长举着 iPhone" draggable="false">
 <div class="pk-sk-hd"><span class="pk-sk-k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>8 连胜挑战</span><a class="need-auth" href="{{ L.Profile }}">我的战绩</a><a class="guest-only" href="{{ L.Rules }}">连胜怎么算</a></div>
 <div class="pk-sk-n need-auth">{{ streak }}<small>题连胜</small></div>
 <div class="pk-eight" aria-hidden="true"><sc-for list="{{ eight }}" as="e" hint-placeholder-count="8"><span class="ck dk lg {{ e.cls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>{{ e.n }}</b></span></sc-for></div>
 <p class="need-auth">{{ streakText }}</p>
 <p class="guest-only">每答对一题连胜 +1，答错或漏答归零，跨周累计。连续答对 <b>8 题</b>，就能参加 <b>iPhone 18 Pro Max</b> 抽奖。</p>
 </section>
-<section class="pk-pz" aria-labelledby="pk-pz">
-<h2 id="pk-pz">同一组预测，两种奖励</h2>
-<div class="pk-pz-r"><span class="pk-pz-ip"><img src="assets/img/prize-tng-bust.webp" alt="阿柒学长拿着 TNG 红包"></span><div><b>每周抽奖 · 10 位 × RM50 TNG Credit</b><span>截止前交齐两题就能参加，猜错也有机会。每个账号每周一次。</span></div></div>
-<div class="pk-pz-r"><span class="pk-pz-ip ph"><img src="assets/img/prize-iphone-product.webp" alt="iPhone 18 Pro Max"></span><div><b>8 连胜大奖 · iPhone 18 Pro Max 抽奖</b><span>连续答对 8 题即可参加抽奖，共 1 部。抽奖时间待定。</span></div></div>
-<a href="{{ L.Rules }}">看完整规则 ›</a>
+<section class="pk-pz2" aria-label="奖品">
+<div class="pz-row">
+<article class="pz-c w" aria-label="8 连胜大奖：iPhone 18 Pro Max，连对 8 题抽 1 部">
+<div class="pz-top"><span class="pz-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></span><span class="pz-k">8 连胜大奖</span></div>
+<div class="pz-big"><b>iPhone 18 Pro Max</b><span>连对 8 题 · 抽 1 部</span></div>
+<span class="pz-ip"><img src="assets/img/prize-iphone.webp" alt="" draggable="false"></span>
+</article>
+<article class="pz-c w" aria-label="每周抽奖：RM50 TNG Credit，交齐两题每周抽 10 位">
+<div class="pz-top"><span class="pz-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg></span><span class="pz-k">每周抽奖</span></div>
+<div class="pz-big"><b>RM50 TNG Credit</b><span>交齐两题 · 每周抽 10 位</span></div>
+<span class="pz-ip"><img src="assets/img/prize-tng.webp" alt="" draggable="false"></span>
+</article>
+</div>
 </section>
 </div>
 
@@ -811,7 +1222,6 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </div>
 <div class="y-foot-row">
 <nav class="y-foot-links" aria-label="页脚导航"><a href="{{ L.Main }}">首页</a><a href="{{ L.Predictions }}">预测</a><a href="{{ L.Leaderboard }}">连胜榜</a><a href="{{ L.Profile }}">我的战绩</a><a href="{{ L.Rules }}">规则</a></nav>
-<p class="bl-cap bl-zh" style="color:#A1A1AA">免费参与，不涉及任何投注 · 题目、人数与名单为原型演示数据</p>
 </div>
 </div>
 </footer>
@@ -820,7 +1230,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <a href="{{ L.Main }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>首页</a>
 <a href="{{ L.Leaderboard }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>连胜榜</a>
 <a class="mid-a on" href="{{ L.Predictions }}" aria-current="page"><span class="mid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>预测</a>
-<a href="{{ L.Profile }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>战绩</a>
+<a class="bn-ev" href="#" role="button" onClick="{{ evSoon }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"></path><path d="M4 3h.01"></path><path d="M22 8h.01"></path><path d="M15 2h.01"></path><path d="M22 20h.01"></path><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"></path><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98-.7.11-1.22.72-1.22 1.43V7"></path><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path></svg>活动</a>
 <a href="{{ L.Rules }}"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path></svg>规则</a>
 </nav>
 
@@ -832,13 +1242,13 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="pk-sh-hd"><div><h2 id="pk-sh-t">本周参与名单</h2><p>{{ roundName }} · <b>{{ crowdCount }}</b> 位球迷交齐两题</p></div><button class="pk-x" aria-label="关闭名单" onClick="{{ closeList }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
 <div class="pk-me {{ meCardCls }}">
 <sc-if value="{{ meIn }}" hint-placeholder-val="{{ true }}">
-<div class="pk-me-row" data-up="me" data-me="1" role="button" tabindex="0" aria-label="查看我的资料卡" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}"><span class="pk-me-av">{{ meAv }}</span><div><b>{{ meShown }}</b><small>你已列入本周名单，修改答案也只算 1 人</small></div><span class="pk-me-tag">我</span></div>
+<div class="pk-me-row" data-up="me" data-me="1" role="button" tabindex="0" aria-label="查看我的资料卡" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}"><span class="pk-me-av av {{ meAvCl }}"><img src="{{ meAvImg }}" alt=""></span><div><b>{{ meShown }}</b><small>你已列入本周名单，修改答案也只算 1 人</small></div><span class="pk-me-tag">我</span></div>
 </sc-if>
 <sc-if value="{{ meOut }}" hint-placeholder-val="{{ false }}"><b>你还没有列入本周名单</b><small>{{ meOutText }}</small></sc-if>
 </div>
 <label class="pk-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="sr">搜索昵称</span><input type="search" placeholder="搜昵称，例如 阿乐" value="{{ qText }}" onChange="{{ onQ }}"></label>
 <div class="pk-list" role="list" aria-label="已交齐两题的球迷">
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div class="pk-row" role="listitem" data-up="{{ r.name }}" data-cl="{{ r.cl }}" data-tag="本周已交齐两题" tabindex="0" aria-label="查看 {{ r.name }} 的资料" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}"><span class="pk-av {{ r.avCls }}" aria-hidden="true">{{ r.av }}</span><span class="pk-nm">{{ r.name }}</span><span class="pk-code">{{ r.clubName }}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div></sc-for>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div class="pk-row" role="listitem" data-up="{{ r.name }}" data-cl="{{ r.cl }}" data-tag="本周已交齐两题" tabindex="0" aria-label="查看 {{ r.name }} 的资料" onClick="{{ upOpen }}" onKeyDown="{{ upKey }}"><span class="pk-av av {{ r.avCl }}" aria-hidden="true"><img src="{{ r.avImg }}" alt=""></span><span class="pk-nm">{{ r.name }}</span><span class="pk-code">{{ r.clubName }}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div></sc-for>
 <sc-if value="{{ noHit }}" hint-placeholder-val="{{ false }}"><p class="pk-empty">没有找到这个昵称，换个关键字试试。</p></sc-if>
 </div>
 <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}"><button class="pk-more" onClick="{{ more }}">再加载 20 位（还有 {{ moreLeft }} 位）</button></sc-if>
@@ -859,7 +1269,6 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <button class="np-all {{ npAllCls }}" aria-disabled="{{ npNoUnread }}" onClick="{{ npReadAll }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg><span>全部已读</span></button>
 <button class="np-x" aria-label="关闭通知" onClick="{{ npClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 </div>
-<div class="np-seg" role="tablist" aria-label="通知类型"><sc-for list="{{ npFilters }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}<sc-if value="{{ f.hasN }}" hint-placeholder-val="{{ false }}"><b>{{ f.n }}</b></sc-if></button></sc-for></div>
 <div class="np-body">
 <sc-for list="{{ npGroups }}" as="g" hint-placeholder-count="2">
 <div class="np-grp">
@@ -909,7 +1318,7 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <img class="up-wm" src="{{ upLogo }}" alt="" aria-hidden="true">
 <button class="up-x" aria-label="关闭资料卡" onClick="{{ upClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 <div class="up-me-row">
-<div class="up-avw"><span class="up-av {{ upAvc }}" aria-hidden="true">{{ upIni }}</span><span class="up-lv">{{ upLv }}</span></div>
+<div class="up-avw"><span class="up-av av {{ upAvCl }}" aria-hidden="true"><img src="{{ upAvImg }}" alt=""><img class="av-cr" src="{{ upLogo }}" alt=""></span><span class="up-lv">{{ upLv }}</span></div>
 <div class="up-id">
 <h2 class="up-nm" id="up-t">{{ upName }}</h2>
 <span class="up-club"><img src="{{ upLogo }}" alt="">{{ upClub }} · {{ upJoin }}</span>
@@ -927,7 +1336,6 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="up-st"><b>{{ upSn }}<small>题</small></b><span>当前连胜</span></div>
 <div class="up-st"><b>{{ upBest }}<small>题</small></b><span>最长连胜</span></div>
 <div class="up-st"><b>{{ upRate }}<small>%</small></b><span>胜率 · {{ upOk }}/{{ upTot }}</span></div>
-<div class="up-st"><b>{{ upPart }}<small>轮</small></b><span>参与</span></div>
 <div class="up-8"><span class="up-8-k">8 连胜进度</span><span class="ck-row up-8cks" role="img" aria-label="连胜进度 {{ upSn8 }} / 8"><sc-for list="{{ upEight }}" as="e" hint-placeholder-count="8"><span class="ck dk sm {{ e.cls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><b>{{ e.n }}</b></span></sc-for></span></div>
 </div>
 <div class="up-sec">
@@ -943,13 +1351,11 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 </sc-for>
 </div>
 <p class="up-note">{{ upWkNote }}</p>
-<h3 class="up-h">参与历史<small>最近 6 轮</small></h3>
-<div class="up-hist" role="list">
+<div class="up-hist" role="list" hidden style="display:none">
 <sc-for list="{{ upHist }}" as="h" hint-placeholder-count="6">
 <div class="up-hc" role="listitem" aria-label="{{ h.aria }}"><span class="up-hc-r">{{ h.rd }}</span><span class="up-m {{ h.a }}"><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><svg class="i-bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><span class="up-m {{ h.b }}"><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><svg class="i-bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span><b class="up-hc-s">{{ h.sn }}</b></div>
 </sc-for>
 </div>
-<p class="up-note">黄勾是答对、红叉是答错，最下面的数字是那轮结束后的连胜。</p>
 <sc-if value="{{ upIsMe }}" hint-placeholder-val="{{ false }}"><a class="up-cta" href="{{ L.Profile }}">去我的战绩<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
 </div>
 </div>
@@ -959,6 +1365,102 @@ html[data-rvon] [data-rv][data-rv-in]{opacity:1;translate:0 0}
 <div class="tr-c"></div>
 <div class="tr-h"></div>
 </div>
+<!-- 本周功课（题卡） -->
+<sc-if value="{{ hwOpen }}" hint-placeholder-val="{{ false }}">
+<div class="hw-wrap {{ hwOutCls }}" role="dialog" aria-modal="true" aria-labelledby="hq-t">
+<button class="hw-scrim" type="button" aria-label="关闭本周功课" onClick="{{ hwClose }}"></button>
+<div class="hw-sheet hq-sheet">
+<span class="hw-grab" aria-hidden="true"></span>
+<section class="hq-qc" aria-roledescription="carousel" aria-labelledby="hq-t">
+<div class="hq-qc-hd">
+<h2 class="hq-qc-t" id="hq-t">本周功课</h2>
+<div class="hq-qc-nav">
+<button class="hq-qc-ar" type="button" aria-label="上一题" disabled="{{ hqPrevDis }}" onClick="{{ hqPrev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div class="hq-qc-dots" role="tablist" aria-label="选择题目"><sc-for list="{{ hqDots }}" as="d" hint-placeholder-count="2"><button class="hq-qc-dot {{ d.cls }}" type="button" role="tab" aria-selected="{{ d.on }}" aria-label="第 {{ d.n }} 题" onClick="{{ d.go }}">{{ d.n }}</button></sc-for></div>
+<button class="hq-qc-ar" type="button" aria-label="下一题" disabled="{{ hqNextDis }}" onClick="{{ hqNext }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+<button class="hq-x" type="button" aria-label="关闭本周功课" onClick="{{ hwClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div class="hq-track" onScroll="{{ hqScroll }}">
+<sc-for list="{{ hqs }}" as="q" hint-placeholder-count="2">
+<article class="hq-q" id="hq-q{{ q.no }}" aria-label="第 {{ q.no }} 题">
+<div class="hq-q-top"><span class="hq-no">第 {{ q.no }} 题</span><span class="hq-st {{ q.stCls }}"><span class="ck sm {{ q.ckCls }}"><svg class="ck-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ q.stText }}</span></div>
+<div class="hq-match">
+<div class="hq-tm"><img src="{{ q.homeLogo }}" alt=""><b>{{ q.home }}</b><small>主场</small></div>
+<span class="hq-vs" aria-hidden="true">VS</span>
+<div class="hq-tm"><img src="{{ q.awayLogo }}" alt=""><b>{{ q.away }}</b><small>客场</small></div>
+</div>
+<h3 class="hq-ask">{{ q.ask }}</h3>
+<sc-if value="{{ q.hasOpts }}" hint-placeholder-val="{{ true }}">
+<div class="hq-opts {{ q.optsCls }}" role="group" aria-label="{{ q.ask }}">
+<sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="3"><button class="hq-opt {{ o.cls }}" type="button" aria-pressed="{{ o.on }}" disabled="{{ q.locked }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ q.isScore }}" hint-placeholder-val="{{ false }}">
+<div class="hq-score">
+<div class="hq-step"><button type="button" aria-label="{{ q.home }}进球减 1" disabled="{{ q.hDecDis }}" onClick="{{ q.hDec }}">−</button><output class="{{ q.hCls }}" aria-label="{{ q.home }}进球">{{ q.hVal }}</output><button type="button" aria-label="{{ q.home }}进球加 1" disabled="{{ q.locked }}" onClick="{{ q.hInc }}">+</button></div>
+<span class="hq-colon" aria-hidden="true">:</span>
+<div class="hq-step"><button type="button" aria-label="{{ q.away }}进球减 1" disabled="{{ q.aDecDis }}" onClick="{{ q.aDec }}">−</button><output class="{{ q.aCls }}" aria-label="{{ q.away }}进球">{{ q.aVal }}</output><button type="button" aria-label="{{ q.away }}进球加 1" disabled="{{ q.locked }}" onClick="{{ q.aInc }}">+</button></div>
+</div>
+</sc-if>
+<div class="hq-q-ft">
+<sc-if value="{{ q.isFirst }}" hint-placeholder-val="{{ true }}"><button class="hq-save hq-next" type="button" disabled="{{ q.nextDis }}" onClick="{{ q.next }}">下一题<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></sc-if>
+<sc-if value="{{ q.isLast }}" hint-placeholder-val="{{ false }}"><button class="hq-save need-auth" type="button" disabled="{{ q.saveDis }}" onClick="{{ q.save }}">{{ q.saveLabel }}</button><a class="hq-save guest-only" href="{{ hwLogin }}" onClick="{{ hwToLogin }}">登录后提交</a></sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+<p class="hq-qc-hint" aria-hidden="true">左右滑动切换题目</p>
+</section>
+</div>
+</div>
+</sc-if>
+<!-- 我的成绩（查看答案） -->
+<sc-if value="{{ rsShow }}" hint-placeholder-val="{{ false }}">
+<div class="hw-wrap {{ rsOutCls }}" role="dialog" aria-modal="true" aria-labelledby="rs-t">
+<button class="hw-scrim" type="button" aria-label="关闭我的成绩" onClick="{{ rsClose }}"></button>
+<div class="hw-sheet rs-sheet">
+<span class="hw-grab" aria-hidden="true"></span>
+<div class="rs-in">
+<div class="rs-hd"><h2 class="rs-t" id="rs-t">我的成绩</h2><button class="hq-x" type="button" aria-label="关闭我的成绩" onClick="{{ rsClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div class="rs-tabs" role="tablist" aria-label="选择轮次">
+<sc-for list="{{ rsTabs }}" as="t" hint-placeholder-count="7"><button class="rs-tab {{ t.cls }}" type="button" role="tab" aria-selected="{{ t.on }}" aria-label="{{ t.aria }}" onClick="{{ t.go }}"><b>{{ t.label }}</b><span class="rs-dots"><i class="{{ t.d1 }}"></i><i class="{{ t.d2 }}"></i></span></button></sc-for>
+</div>
+<section class="rs-card" aria-labelledby="rs-ct">
+<div class="rs-card-hd"><div><h3 class="rs-ct" id="rs-ct">{{ rsTitle }}</h3><span class="rs-dates">{{ rsDates }}</span></div><span class="rs-badge {{ rsBadgeCls }}">{{ rsBadge }}</span></div>
+<sc-for list="{{ rsQs }}" as="q" hint-placeholder-count="2">
+<div class="rs-q">
+<div class="rs-q-top"><span class="rs-no">第 {{ q.no }} 题</span><span class="rs-m"><img src="{{ q.hl }}" alt="">{{ q.hn }} vs {{ q.an }}<img src="{{ q.al }}" alt=""></span><span class="rs-st {{ q.stCls }}">{{ q.st }}</span></div>
+<p class="rs-ask">{{ q.ask }}</p>
+<div class="rs-ans"><div class="{{ q.mineCls }}"><small>我的答案</small><b>{{ q.mine }}</b></div><div><small>正确答案</small><b>{{ q.right }}</b></div></div>
+</div>
+</sc-for>
+</section>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ evShow }}" hint-placeholder-val="{{ false }}">
+<button class="ev-pop" type="button" role="status" onClick="{{ evHide }}"><span class="ev-ic" aria-hidden="true"><svg class="ic ic24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"></path><path d="M4 3h.01"></path><path d="M22 8h.01"></path><path d="M15 2h.01"></path><path d="M22 20h.01"></path><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"></path><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98-.7.11-1.22.72-1.22 1.43V7"></path><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path></svg></span><span class="ev-t"><b>敬请期待</b><small>活动正在准备中</small></span></button>
+</sc-if>
+<!-- /本周功课 -->
+<!-- 换头像 -->
+<sc-if value="{{ avOpen }}" hint-placeholder-val="{{ false }}">
+<div class="av-wrap" role="dialog" aria-modal="true" aria-labelledby="av-t">
+<button class="av-scrim" type="button" aria-label="关闭" onClick="{{ avClose }}"></button>
+<section class="av-sheet">
+<span class="av-grab" aria-hidden="true"></span>
+<div class="av-hd"><h2 class="av-t" id="av-t">更换头像</h2><button class="av-x" type="button" aria-label="关闭" onClick="{{ avClose }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<div class="av-prev"><span class="av-prev-c"><sc-if value="{{ avHasPrev }}" hint-placeholder-val="{{ true }}"><img src="{{ avPrevSrc }}" alt="头像预览" draggable="false"></sc-if><sc-if value="{{ avNoPrev }}" hint-placeholder-val="{{ false }}"><b>{{ meIni }}</b></sc-if></span></div>
+<div class="av-grid" role="radiogroup" aria-label="预设头像">
+<sc-for list="{{ avPresets }}" as="a" hint-placeholder-count="8"><button class="av-opt {{ a.cls }}" type="button" role="radio" aria-checked="{{ a.on }}" aria-label="{{ a.label }}" onClick="{{ a.pick }}"><img src="{{ a.src }}" alt="" draggable="false"><i class="av-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i></button></sc-for>
+</div>
+<label class="av-up {{ avUpCls }}"><input type="file" accept="image/*" onChange="{{ avFile }}"><span class="av-up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span><b>{{ avUpLabel }}</b></label>
+<sc-if value="{{ hasAvErr }}" hint-placeholder-val="{{ false }}"><p class="av-err" role="alert">{{ avErr }}</p></sc-if>
+<button class="av-save" type="button" aria-disabled="{{ avNoDraft }}" onClick="{{ avSave }}">保存头像</button>
+</section>
+</div>
+</sc-if>
 <!-- /通知弹窗 -->
 </div>
 </template>
@@ -990,7 +1492,6 @@ class Component extends DCLogic {
       const s = this.state;
       const read = s.npRead || {};
       const sets0 = s.npSets || { a: true, b: true, c: true, d: false };
-      const filt = s.npFilt || 'all';
       let P = { q1: 'H' };
       try { const v = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null'); if (v && typeof v === 'object') P = v; } catch (e) {}
       const has = (k) => P[k] !== undefined && P[k] !== null;
@@ -998,8 +1499,8 @@ class Component extends DCLogic {
       // id, 分组, 类型, 图标, 标题, 内容, 时间, 按钮, 去哪里, 一开始是否未读
       const N = [
         done >= 2
-          ? ['n1', 'today', 'remind', 'clock', '本周两题已交齐', '你已列入第 18 轮 RM50 抽奖名单。12月26日（周六）20:30 截止前，还能修改答案。', '10:00', '查看答案', L.Predictions, true]
-          : ['n1', 'today', 'remind', 'clock', '本周两题还差 ' + (2 - done) + ' 题', '第 18 轮在 12月26日（周六）20:30 截止。交齐两题，就能参加本周 RM50 TNG Credit 抽奖。', '10:00', done === 1 ? '去答第 2 题' : '去答题', L.Predictions, true],
+          ? ['n1', 'today', 'remind', 'clock', '本周功课已交齐', '你已列入第 18 轮 RM50 抽奖名单。12月26日（周六）20:30 截止前，还能修改答案。', '10:00', '查看答案', L.Predictions, true]
+          : ['n1', 'today', 'remind', 'clock', '本周功课还差 ' + (2 - done) + ' 题', '第 18 轮在 12月26日（周六）20:30 截止。交齐两题，就能参加本周 RM50 TNG Credit 抽奖。', '10:00', done === 1 ? '去答第 2 题' : '去答题', L.Predictions, true],
         ['n2', 'today', 'result', 'phone', '第 17 轮已结算：两题都答对', '当前连胜 5 题，还差 3 题就能参加 iPhone 18 Pro Max 抽奖。', '09:30', '看我的战绩', L.Profile, true],
         ['n3', 'yday', 'draw', 'gift', '已列入第 17 轮周抽奖', '你交齐了第 17 轮两题，12月23日–24日抽出 10 位，周五 Podcast 公布。', '12月21日 18:00', '', '', true],
         ['n4', 'yday', 'remind', 'list', '第 18 轮题目已公布', '第 1 题：曼联 vs 纽卡斯尔（猜胜平负）。第 2 题：利物浦 vs 阿斯顿维拉（猜比分）。', '12月21日 12:00', '去看题目', L.Predictions, false],
@@ -1018,9 +1519,7 @@ class Component extends DCLogic {
           hasCta: !!cta, ctaCls: unread ? 'y' : '', read: () => { const r0 = this.state.npRead || {}; if (!r0[id]) this.setState({ npRead: { ...r0, [id]: true } }); } };
       });
       const nUnread = items.filter((n) => n.unread).length;
-      const F = [['all', '全部'], ['unread', '未读'], ['remind', '提醒'], ['result', '结算'], ['draw', '抽奖']];
-      const npFilters = F.map(([id, label]) => ({ label, n: nUnread, hasN: id === 'unread' && nUnread > 0, on: filt === id ? 'true' : 'false', cls: filt === id ? 'on' : '', pick: () => this.setState({ npFilt: id }) }));
-      const shown = items.filter((n) => filt === 'all' || (filt === 'unread' ? n.unread : n.type === filt));
+      const shown = items;
       const npGroups = [['today', '今天 · 12月22日（周二）'], ['yday', '昨天'], ['older', '更早']]
         .map(([g, label]) => ({ label, items: shown.filter((n) => n.grp === g) })).filter((g) => g.items.length);
       const SET = [['a', '截止前提醒', '每轮截止前一天，没交齐会提醒你'], ['b', '结算与连胜', '每轮结算后，告诉你答对几题、连胜多少'], ['c', '抽奖结果', '周抽奖和 8 连胜大奖的结果与领奖'], ['d', 'Podcast 上线', '每周五节目上线时通知你']];
@@ -1031,12 +1530,14 @@ class Component extends DCLogic {
         npHasUnread: nUnread > 0, npBellLabel: nUnread ? ('通知，' + nUnread + ' 条未读') : '通知',
         npLine: nUnread ? ('你有 ' + nUnread + ' 条未读') : '全部都已读', npNoUnread: nUnread === 0 ? 'true' : 'false', npAllCls: nUnread === 0 ? 'off' : '',
         npReadAll: () => { if (!nUnread) return; const r = {}; items.forEach((n) => { r[n.id] = true; }); this.setState({ npRead: r }); },
-        npFilters, npGroups, npEmpty: npGroups.length === 0, npSets,
+        npGroups, npEmpty: npGroups.length === 0, npSets,
         npSetOpen: !!s.npSetOpen, npSetExp: s.npSetOpen ? 'true' : 'false', npSetToggle: () => this.setState({ npSetOpen: !this.state.npSetOpen }),
         npDone: done, npDots: [1, 2].map((n) => ({ n, cls: done >= n ? 'on' : '' })),
         npWkCta: done >= 2 ? '查看答案' : (done === 1 ? '去答第 2 题' : '去答题'),
         npWkAria: '本周两题，已交 ' + done + ' 题，' + (done >= 2 ? '查看答案' : '去答题'),
-        ...(this.upVals ? this.upVals() : {})
+        ...(this.upVals ? this.upVals() : {}),
+        ...(this.hwVals ? this.hwVals(L) : {}),
+        ...(this.avVals ? this.avVals() : {})
       };
     };
     // 球迷资料卡：点名单或连胜榜里的球迷（带 data-up 的元素）打开
@@ -1140,7 +1641,7 @@ class Component extends DCLogic {
       };
       return {
         ...base, upShow: true, upIsMe: me,
-        upName: name + (me ? '（我）' : ''), upIni: String(name).charAt(0), upAvc: 'c' + ((seed % 6) + 1),
+        upName: name + (me ? '（我）' : ''), upIni: String(name).charAt(0), upAvc: 'c' + ((seed % 6) + 1), upAvCl: 'cl-' + cl, upAvImg: me ? (this.avMeImg ? this.avMeImg() : '') : (this.avPick ? this.avPick(name) : ''),
         upLogo: LG[cl] || '', upClub: CN[cl], upJoin: '加入于 2026年' + (8 + (seed % 5)) + '月',
         upHasRank: rk > 0, upRank: rk, upHasTag: !!u.tag, upTag: u.tag,
         upLikes: likes, upLiked: liked ? 'true' : 'false', upLikeCls: liked ? 'on' : '', upWho: me ? '你' : 'TA',
@@ -1198,6 +1699,353 @@ class Component extends DCLogic {
       };
       trReveal(0);
     } catch (x) {}
+    // 本周功课：试卷画风，从底部弹出，直接作答（答案存在 bl_picks_r18，和预测页同一份）
+    this.hwIsAuth = () => { if (this.state && this.state.auth) return true; try { return !!JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); } catch (x) { return false; } };
+    this.hwSaved = () => { let P = { q1: 'H' }; try { const v = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null'); if (v && typeof v === 'object') P = v; } catch (x) {} return P; };
+    this.hwCustom = () => !!(this.props && this.props.q2 === 'custom');
+    this.hwLocked = () => !!(this.props && this.props.phase === 'locked');
+    this.hwFrom = (P) => {
+      const q2 = P.q2;
+      return { q1: P.q1 || '', h: q2 && typeof q2 === 'object' ? String(q2.h) : '', a: q2 && typeof q2 === 'object' ? String(q2.a) : '', c: typeof q2 === 'string' ? q2 : '' };
+    };
+    this.hwOpen = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      clearTimeout(this.hwT);
+      const fresh = this.hwFrom(this.hwIsAuth() ? this.hwSaved() : {});
+      const d = this.state.hwDirty && this.state.hwD ? this.state.hwD : fresh;
+      this.setState({ hwOpen: true, hwOut: false, hwD: d, hwMsg: '', hwMiss: null, hwJust: false });
+      const P0 = this.hwIsAuth() ? this.hwSaved() : {};
+      const k0 = 0; // 每次都从第 1 题开始
+      this.setState({ hqi: k0 });
+      setTimeout(() => { if (this.hqGo) this.hqGo(k0, true); }, 60);
+      try { if (!this.hwKey) { this.hwKey = (ev) => { if (ev.key === 'Escape') this.hwClose(); }; window.addEventListener('keydown', this.hwKey); } } catch (x) {}
+    };
+    this.hwClose = () => {
+      clearTimeout(this.hwT);
+      if (!this.state.hwOpen) return;
+      this.setState({ hwOut: true });
+      this.hwT = setTimeout(() => this.setState({ hwOpen: false, hwOut: false, hwJust: false }), 230);
+      try { if (this.hwKey) { window.removeEventListener('keydown', this.hwKey); this.hwKey = null; } } catch (x) {}
+    };
+    this.hwSet = (k, v) => {
+      if (this.hwLocked()) return;
+      const d = { ...(this.state.hwD || this.hwFrom({})), [k]: v };
+      const m = { ...(this.state.hwMiss || {}) };
+      if (k === 'q1') m.q1 = false; else m.q2 = false;
+      this.setState({ hwD: d, hwDirty: true, hwMsg: '', hwMiss: m, hwJust: false });
+    };
+    this.hwNum = (e) => String((e && e.target && e.target.value) || '').replace(/\D/g, '').slice(0, 2);
+    this.hwOnH = (e) => this.hwSet('h', this.hwNum(e));
+    this.hwOnA = (e) => this.hwSet('a', this.hwNum(e));
+    this.hwStep = (k, d) => { const cur = (this.state.hwD || {})[k]; const n = cur === '' || cur == null ? 0 : +cur; this.hwSet(k, String(Math.max(0, Math.min(20, (cur === '' || cur == null) && d < 0 ? 0 : n + d)))); };
+    this.hwSubmit = () => {
+      if (this.hwLocked()) { this.hwClose(); return; }
+      const d = this.state.hwD || this.hwFrom({});
+      const custom = this.hwCustom();
+      const P = this.hwSaved();
+      const both = !!P.q1 && (custom ? typeof P.q2 === 'string' : !!(P.q2 && typeof P.q2 === 'object'));
+      if (both && !this.state.hwDirty) { this.hwClose(); return; }
+      const ok1 = !!d.q1;
+      const ok2 = custom ? !!d.c : (d.h !== '' && d.a !== '');
+      if (!ok1 || !ok2) {
+        this.setState({ hwMiss: { q1: !ok1, q2: !ok2 }, hwMsg: !ok1 && !ok2 ? '两题都还没写哦！' : '第 ' + (ok1 ? 2 : 1) + ' 题还没写哦！' });
+        return;
+      }
+      const next = { ...P, q1: d.q1, q2: custom ? d.c : { h: +d.h, a: +d.a } };
+      try { localStorage.setItem('bl_picks_r18', JSON.stringify(next)); } catch (x) {}
+      const patch = { hwDirty: false, hwJust: true, hwMiss: null, hwMsg: both ? '改好了，以最后一次为准。' : '交卷成功！本周抽奖有你一份。' };
+      if (this.state.picks !== undefined) patch.picks = next;
+      if (this.state.draft !== undefined) patch.draft = null;
+      this.setState(patch);
+      clearTimeout(this.hwT);
+      this.hwT = setTimeout(() => this.hwClose(), 1700);
+    };
+    this.hwToLogin = () => { try { sessionStorage.setItem('bl_hw_resume', JSON.stringify({ hq: this.state.hqDraft || {} })); } catch (x) {} };
+    // 访客写了一半去登录，回来后试卷自动打开，答案还在
+    try {
+      setTimeout(() => {
+        let r = null;
+        try { r = JSON.parse(sessionStorage.getItem('bl_hw_resume') || 'null'); } catch (x) {}
+        if (r && this.hwIsAuth()) {
+          try { sessionStorage.removeItem('bl_hw_resume'); } catch (x) {}
+          this.setState({ hqDraft: r.hq || {} });
+          this.hwOpen();
+        } else if (this.props && this.props.hw === 'open') this.hwOpen();
+      }, 500);
+    } catch (x) {}
+    this.evSoon = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      clearTimeout(this.evT);
+      this.setState({ evShow: true });
+      this.evT = setTimeout(() => this.setState({ evShow: false }), 2400);
+    };
+    this.evHide = () => { clearTimeout(this.evT); this.setState({ evShow: false }); };
+    this.hwVals = (L) => {
+      const s = this.state;
+      const auth = this.hwIsAuth();
+      const custom = this.hwCustom();
+      const locked = this.hwLocked();
+      const P = auth ? this.hwSaved() : {};
+      const d = s.hwD || this.hwFrom(P);
+      const miss = s.hwMiss || {};
+      const CN = { MUN: '曼联', NEW: '纽卡斯尔', LIV: '利物浦', AVL: '阿斯顿维拉', ARS: '阿森纳', CHE: '切尔西' };
+      const LG = { MUN: 'assets/logos/MUN.webp', NEW: 'assets/logos/NEW.webp', LIV: 'assets/logos/LIV.webp', AVL: 'assets/logos/AVL.webp', ARS: 'assets/logos/ARS.webp', CHE: 'assets/logos/CHE.webp' };
+      const K = ['A', 'B', 'C'];
+      const opt = (key, cur, list) => list.map(([v, label, logo], i) => ({ k: K[i], label, logo: logo || '', hasLogo: !!logo, on: cur === v ? 'true' : 'false', cls: cur === v ? 'on' : '', pick: () => this.hwSet(key, v) }));
+      const hasP1 = !!P.q1;
+      const hasP2 = custom ? typeof P.q2 === 'string' : !!(P.q2 && typeof P.q2 === 'object');
+      const n = (hasP1 ? 1 : 0) + (hasP2 ? 1 : 0);
+      const both = n === 2;
+      const stamp = s.hwJust ? '已交卷' : (locked ? '已截止' : (both && !s.hwDirty ? '已交卷' : ''));
+      const msg = s.hwMsg || '';
+      return {
+        ...(this.hqVals ? this.hqVals(L) : {}),
+        ...(this.rsVals ? this.rsVals() : {}),
+        hwOpen: !!s.hwOpen, hwOutCls: s.hwOut ? 'out' : '', hwClose: this.hwClose, hwGo: this.hwOpen,
+        hwName: auth ? (((s.auth && s.auth.name) || (() => { try { return (JSON.parse(localStorage.getItem('bl_auth_v1') || 'null') || {}).name; } catch (x) { return ''; } })()) || '同学') : '同学', hwNameCls: auth ? '' : 'guest',
+        hwT1: '猜胜平负', hwAsk1: '曼联主场迎战纽卡斯尔，谁会赢？', hwWhen1: '12月27日（周日）00:00 开球 · 老特拉福德',
+        hwO1: opt('q1', d.q1, [['H', CN.MUN + '胜', LG.MUN], ['D', '平局', ''], ['A', CN.NEW + '胜', LG.NEW]]),
+        hwT2: custom ? '选择题' : '猜比分',
+        hwAsk2: custom ? '阿森纳 vs 切尔西，哪队先进球？' : '利物浦 vs 阿斯顿维拉，全场比分是？',
+        hwWhen2: custom ? '12月27日（周日）21:00 开球 · 酋长球场' : '12月28日（周一）03:00 开球 · 安菲尔德',
+        hwIsScore: !custom, hwIsCustom: custom,
+        hwO2: opt('c', d.c, [['ARS', '阿森纳先进球'], ['CHE', '切尔西先进球'], ['NONE', '全场 0 : 0，没有进球']]),
+        hwHN: CN.LIV, hwAN: CN.AVL, hwHL: LG.LIV, hwAL: LG.AVL, hwSH: d.h, hwSA: d.a, hwOnH: this.hwOnH, hwOnA: this.hwOnA, hwHm: () => this.hwStep('h', -1), hwHp: () => this.hwStep('h', 1), hwAm: () => this.hwStep('a', -1), hwAp: () => this.hwStep('a', 1), hwSHv: d.h === '' || d.h == null ? '?' : d.h, hwSAv: d.a === '' || d.a == null ? '?' : d.a, hwSHc: d.h === '' || d.h == null ? 'empty' : '', hwSAc: d.a === '' || d.a == null ? 'empty' : '',
+        hwDis: locked, hwMiss1: miss.q1 ? 'miss' : '', hwMiss2: miss.q2 ? 'miss' : '',
+        hasHwStamp: !!stamp, hwStamp: stamp, hwStampCls: (s.hwJust ? 'pop' : '') + (locked ? ' lock' : ''),
+        hasHwMsg: !!msg, hwMsg: msg, hwMsgCls: s.hwJust ? 'ok' : '',
+        hwBtn: locked ? '关闭' : (both ? (s.hwDirty ? '保存修改' : '关闭') : '交卷'),
+        hwSubmit: this.hwSubmit, hwToLogin: this.hwToLogin, hwLogin: L.Login,
+        hwDone: auth ? n : 0, hwCta: auth && n >= 1 ? '查看答案' : '开始答题', hwCtaGo: auth && n >= 1 && this.rsOpen ? this.rsOpen : this.hwOpen,
+        evShow: !!s.evShow, evSoon: this.evSoon, evHide: this.evHide
+      };
+    };
+    // 本周功课弹窗：和预测页同一款题卡，两题左右滑，每题各自保存
+    this.hqGo = (i, instant) => {
+      const k = Math.max(0, Math.min(1, i));
+      try { const t = document.querySelector('.hq-track'); if (t) t.scrollTo({ left: k * t.clientWidth, behavior: instant ? 'auto' : 'smooth' }); } catch (e) {}
+      if ((this.state.hqi || 0) !== k) this.setState({ hqi: k });
+    };
+    this.hqScroll = (e) => {
+      const t = e && (e.currentTarget || e.target);
+      if (!t || !t.clientWidth) return;
+      const k = Math.round(t.scrollLeft / t.clientWidth);
+      if (k !== (this.state.hqi || 0)) this.setState({ hqi: k });
+    };
+    this.hqVals = (L) => {
+      const s = this.state;
+      const auth = this.hwIsAuth();
+      const locked = this.hwLocked();
+      const custom = this.hwCustom();
+      const CN = { MUN: '曼联', NEW: '纽卡斯尔', LIV: '利物浦', AVL: '阿斯顿维拉', ARS: '阿森纳', CHE: '切尔西' };
+      const LG = { MUN: 'assets/logos/MUN.webp', NEW: 'assets/logos/NEW.webp', LIV: 'assets/logos/LIV.webp', AVL: 'assets/logos/AVL.webp', ARS: 'assets/logos/ARS.webp', CHE: 'assets/logos/CHE.webp' };
+      const QD = [
+        { id: 'q1', no: 1, type: 'wdl', typeLabel: '猜胜平负', h: 'MUN', a: 'NEW', when: '12月27日（周日）00:00 开球 · 老特拉福德', ask: '曼联主场迎战纽卡斯尔，谁会赢？' },
+        custom
+          ? { id: 'q2', no: 2, type: 'custom', typeLabel: '选择题', h: 'ARS', a: 'CHE', when: '12月27日（周日）21:00 开球 · 酋长球场', ask: '阿森纳 vs 切尔西，哪队先进球？', opts: [['ARS', '阿森纳先进球'], ['CHE', '切尔西先进球'], ['NONE', '全场 0 : 0，没有进球']] }
+          : { id: 'q2', no: 2, type: 'score', typeLabel: '猜比分', h: 'LIV', a: 'AVL', when: '12月28日（周一）03:00 开球 · 安菲尔德', ask: '利物浦 vs 阿斯顿维拉，全场比分是？' }
+      ];
+      const saved = auth ? this.hwSaved() : {};
+      const draft = s.hqDraft || {};
+      const has = (v) => v !== undefined && v !== null;
+      const same = (x, y) => JSON.stringify(has(x) ? x : null) === JSON.stringify(has(y) ? y : null);
+      const setDraft = (id, v, adv) => { if (locked) return; this.setState({ hqDraft: { ...(this.state.hqDraft || {}), [id]: v } }); if (adv) setTimeout(() => this.hqGo(1), 400); };
+      const count = (P) => QD.filter((x) => has(P[x.id])).length;
+      // 答题顺序固定：第 1 题 → 第 2 题 → 提交（两题一起保存）
+      const doSubmit = () => {
+        if (locked) return;
+        const sv0 = this.hwSaved();
+        const d0 = this.state.hqDraft || {};
+        const v1 = d0.q1 !== undefined ? d0.q1 : sv0.q1, v2 = d0.q2 !== undefined ? d0.q2 : sv0.q2;
+        const say = (m) => { if (this.say) this.say(m); };
+        if (!has(v1)) { this.hqGo(0); say('第 1 题还没答'); return; }
+        if (!has(v2)) { this.hqGo(1); say('第 2 题还没答'); return; }
+        const before = count(sv0);
+        const next = { ...sv0, q1: v1, q2: v2 };
+        try { localStorage.setItem('bl_picks_r18', JSON.stringify(next)); } catch (e) {}
+        const patch = { hqDraft: {} };
+        if (this.state.picks !== undefined) patch.picks = next;
+        if (this.state.draft !== undefined) patch.draft = {};
+        this.setState(patch);
+        say(before === 2 ? '修改已提交，仍为 2/2' : '已交 2/2，已列入本周名单。');
+        clearTimeout(this.hqT);
+        this.hqT = setTimeout(() => this.hwClose(), 1100);
+      };
+      const v2c = draft.q2 !== undefined ? draft.q2 : saved.q2;
+      const nSaved = count(saved);
+      const anyChanged = QD.some((x) => draft[x.id] !== undefined && !same(draft[x.id], saved[x.id]));
+      const subLabel = locked ? '已锁定' : (nSaved === 2 && !anyChanged ? '已提交' : (nSaved === 2 ? '提交修改' : '提交答案'));
+      const subDis = locked || (nSaved === 2 && !anyChanged) || !has(v2c);
+      const hqs = QD.map((q) => {
+        const sv = saved[q.id];
+        const hasSv = has(sv);
+        const cur = draft[q.id] !== undefined ? draft[q.id] : sv;
+        const changed = draft[q.id] !== undefined && !same(draft[q.id], sv);
+        const b = { no: q.no, typeLabel: q.typeLabel, home: CN[q.h], away: CN[q.a], homeLogo: LG[q.h], awayLogo: LG[q.a], when: q.when, ask: q.ask, locked, ckCls: '' };
+        let opts = [];
+        if (q.type === 'wdl') opts = [['H', CN[q.h] + '胜'], ['D', '平局'], ['A', CN[q.a] + '胜']];
+        if (q.type === 'custom') opts = q.opts;
+        b.hasOpts = q.type !== 'score';
+        b.optsCls = q.type === 'custom' ? 'col' : '';
+        b.isScore = q.type === 'score';
+        b.opts = opts.map(([v, l]) => ({ label: l, on: cur === v ? 'true' : 'false', cls: cur === v ? 'on' : '', pick: () => setDraft(q.id, v) }));
+        if (q.type === 'score') {
+          const sc = has(cur) && typeof cur === 'object' ? cur : null;
+          const bump = (k, d) => { const c = ((this.state.hqDraft || {})[q.id]) || (sc || { h: 0, a: 0 }); const n = { h: c.h, a: c.a }; n[k] = Math.max(0, Math.min(9, n[k] + d)); setDraft(q.id, n); };
+          b.hVal = sc ? sc.h : '–'; b.aVal = sc ? sc.a : '–';
+          b.hCls = sc ? '' : 'nil'; b.aCls = sc ? '' : 'nil';
+          b.hInc = () => bump('h', 1); b.aInc = () => bump('a', 1);
+          b.hDec = () => bump('h', -1); b.aDec = () => bump('a', -1);
+          b.hDecDis = locked || !sc || sc.h <= 0; b.aDecDis = locked || !sc || sc.a <= 0;
+        }
+        if (locked) { b.stText = hasSv ? '已锁定' : '未作答'; b.stCls = hasSv ? 'lock' : 'warn'; b.ckCls = hasSv ? 'on' : ''; }
+        else if (!auth) { b.stText = '未作答'; b.stCls = ''; }
+        else if (changed && hasSv) { b.stText = '改了未提交'; b.stCls = 'warn'; }
+        else if (hasSv) { b.stText = '已提交'; b.stCls = 'ok'; b.ckCls = 'on'; }
+        else { b.stText = has(cur) ? '未提交' : '未作答'; b.stCls = ''; }
+        b.isFirst = q.no === 1; b.isLast = q.no === 2;
+        b.nextDis = !has(cur); b.next = () => this.hqGo(1);
+        b.saveLabel = subLabel; b.saveDis = subDis; b.save = doSubmit;
+        return b;
+      });
+      const qi = s.hqi || 0;
+      return {
+        hqs, hqScroll: this.hqScroll, hqPrevDis: !(qi > 0), hqNextDis: qi >= 1, hqPrev: () => this.hqGo(qi - 1), hqNext: () => this.hqGo(qi + 1),
+        hqDots: [1, 2].map((n) => ({ n, on: qi === n - 1 ? 'true' : 'false', cls: qi === n - 1 ? 'on' : '', go: () => this.hqGo(n - 1) }))
+      };
+    };
+    // 查看答案 → 我的成绩：本周答案 + 往轮有没有答对
+    this.rsOpen = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      clearTimeout(this.rsT);
+      this.setState({ rsShow: true, rsOut: false, rsR: '18' });
+      try { if (!this.rsKey) { this.rsKey = (ev) => { if (ev.key === 'Escape') this.rsClose(); }; window.addEventListener('keydown', this.rsKey); } } catch (x) {}
+    };
+    this.rsClose = () => {
+      clearTimeout(this.rsT);
+      if (!this.state.rsShow) return;
+      this.setState({ rsOut: true });
+      this.rsT = setTimeout(() => this.setState({ rsShow: false, rsOut: false }), 230);
+      try { if (this.rsKey) { window.removeEventListener('keydown', this.rsKey); this.rsKey = null; } } catch (x) {}
+    };
+    this.rsVals = () => {
+      const s = this.state;
+      if (!s.rsShow) return { rsShow: false, rsOpen: this.rsOpen, rsClose: this.rsClose };
+      const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+      const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
+      // 第 12–17 轮（已结算）：轮次, 日期, 周抽奖, 题目 [形式, 主队, 客队, 问法, 我的答案, 正确答案]
+      const W = [
+        ['12', '11月14日–16日', 'no', [['猜比分', 'ARS', 'NFO', '全场比分是？', '2 : 0', '3 : 1'], ['猜胜平负', 'BRE', 'BOU', '谁会赢？', '布伦特福德胜', '伯恩茅斯胜']]],
+        ['13', '11月21日–23日', 'win', [['猜胜平负', 'TOT', 'CRY', '谁会赢？', '热刺胜', '热刺胜'], ['选择题', 'LIV', 'EVE', '哪队角球更多？', '利物浦', '利物浦']]],
+        ['14', '11月28日–30日', 'none', [['猜胜平负', 'MCI', 'LEE', '谁会赢？', '曼城胜', '曼城胜'], ['猜比分', 'AVL', 'FUL', '全场比分是？', '', '1 : 1']]],
+        ['15', '12月5日–7日', 'no', [['猜胜平负', 'MUN', 'TOT', '谁会赢？', '曼联胜', '平局'], ['选择题', 'CHE', 'BHA', '半场哪队领先？', '切尔西领先', '切尔西领先']]],
+        ['16', '12月12日–14日', 'no', [['猜比分', 'LIV', 'BRE', '全场比分是？', '2 : 1', '2 : 1'], ['猜胜平负', 'NEW', 'EVE', '谁会赢？', '纽卡斯尔胜', '纽卡斯尔胜']]],
+        ['17', '12月19日–21日', 'wait', [['猜胜平负', 'ARS', 'CHE', '谁会赢？', '阿森纳胜', '阿森纳胜'], ['选择题', 'MCI', 'TOT', '哪队先进球？', '曼城先进球', '曼城先进球']]]
+      ];
+      const DRAW = { win: '周抽奖：抽中 RM50 TNG Credit，已发放。', no: '周抽奖：这轮没有抽中。', wait: '周抽奖：12月23日–24日抽出，周五 Podcast 公布。', none: '这轮没交齐两题，不能参加周抽奖。' };
+      let k = 0, ok = 0, tot = 0, win = 0;
+      const R = {};
+      W.forEach(([r, dates, draw, qq]) => {
+        const qs = qq.map(([type, h, a, ask, mine, right], i) => {
+          let st, stCls, mineCls;
+          tot += 1;
+          if (!mine) { k = 0; st = '漏答'; stCls = 'bad'; mineCls = 'bad'; }
+          else if (mine === right) { k += 1; ok += 1; st = '答对'; stCls = 'ok'; mineCls = 'ok'; }
+          else { k = 0; st = '答错'; stCls = 'bad'; mineCls = 'bad'; }
+          return { no: i + 1, hn: CN[h], an: CN[a], hl: LG[h] || '', al: LG[a] || '', ask: type + ' · ' + ask, mine: mine || '没有作答', right, st, stCls, mineCls };
+        });
+        if (draw === 'win') win += 1;
+        const n = qs.filter((q) => q.stCls === 'ok').length;
+        R[r] = { title: '第 ' + r + ' 轮', dates, qs, n, badge: n === 2 ? '两题都答对' : (n === 1 ? '答对 1 题' : '两题都没答对'), badgeCls: n === 2 ? 'ok' : (n === 1 ? 'half' : 'bad'),
+          foot: DRAW[draw] + ' 这轮结束时连胜 ' + k + ' 题。', d: qs.map((q) => q.stCls) };
+      });
+      const streak = k;
+      // 第 18 轮（本周）：还没开赛
+      const P = this.hwSaved ? this.hwSaved() : {};
+      const custom = this.hwCustom ? this.hwCustom() : false;
+      const locked = this.hwLocked ? this.hwLocked() : false;
+      const q1 = P.q1 === 'H' ? '曼联胜' : (P.q1 === 'A' ? '纽卡斯尔胜' : (P.q1 === 'D' ? '平局' : ''));
+      const v2 = P.q2;
+      const C2 = { ARS: '阿森纳先进球', CHE: '切尔西先进球', NONE: '全场 0 : 0，没有进球' };
+      const q2 = v2 && typeof v2 === 'object' ? (v2.h + ' : ' + v2.a) : (typeof v2 === 'string' ? (C2[v2] || '') : '');
+      const now = [
+        { no: 1, hn: CN.MUN, an: CN.NEW, hl: LG.MUN, al: LG.NEW, ask: '猜胜平负 · 谁会赢？', mine: q1 || '还没作答', right: '赛后公布', st: q1 ? '待开赛' : '未作答', stCls: q1 ? 'wait' : '', mineCls: '' },
+        custom
+          ? { no: 2, hn: CN.ARS, an: CN.CHE, hl: LG.ARS, al: LG.CHE, ask: '选择题 · 哪队先进球？', mine: q2 || '还没作答', right: '赛后公布', st: q2 ? '待开赛' : '未作答', stCls: q2 ? 'wait' : '', mineCls: '' }
+          : { no: 2, hn: CN.LIV, an: CN.AVL, hl: LG.LIV, al: LG.AVL, ask: '猜比分 · 全场比分是？', mine: q2 || '还没作答', right: '赛后公布', st: q2 ? '待开赛' : '未作答', stCls: q2 ? 'wait' : '', mineCls: '' }
+      ];
+      const nNow = (q1 ? 1 : 0) + (q2 ? 1 : 0);
+      R['18'] = { title: '第 18 轮 · 本周', dates: '12月26日–28日', qs: now, badge: '已交 ' + nNow + '/2', badgeCls: nNow === 2 ? 'half' : '',
+        foot: locked ? '本轮已截止，赛后公布结果。' : (nNow === 2 ? '已列入本周抽奖名单。12月26日（周六）20:30 截止前还能修改答案。' : '交齐两题才能参加本周抽奖。'),
+        d: now.map((q) => (q.stCls === 'wait' ? 'wait' : '')) };
+      const order = ['18', '17', '16', '15', '14', '13', '12'];
+      const cur = R[s.rsR] ? s.rsR : '18';
+      const r = R[cur];
+      return {
+        rsShow: true, rsOutCls: s.rsOut ? 'out' : '', rsOpen: this.rsOpen, rsClose: this.rsClose,
+        rsStreak: streak, rsOk: ok, rsTot: tot, rsWin: win,
+        rsTabs: order.map((id) => ({ label: id === '18' ? '本周' : '第 ' + id + ' 轮', aria: R[id].title, cls: id === cur ? 'on' : '', on: id === cur ? 'true' : 'false', d1: R[id].d[0] || '', d2: R[id].d[1] || '', go: () => this.setState({ rsR: id }) })),
+        rsTitle: r.title, rsDates: r.dates, rsBadge: r.badge, rsBadgeCls: r.badgeCls, rsQs: r.qs, rsFoot: r.foot,
+        rsCanEdit: cur === '18' && !locked, rsEditLabel: nNow === 0 ? '去答本周两题' : (nNow === 1 ? '继续答题' : '修改本周答案'),
+        rsEdit: () => { this.setState({ rsShow: false, rsOut: false }); if (this.hwOpen) this.hwOpen(); }
+      };
+    };
+    // 换头像：预设或上传，存在本机；<html> 上的 --me-av 给所有「我」的头像用
+    this.AVS = [['p1', 'assets/img/avatar-p1.jpg', '热血前锋'], ['p2', 'assets/img/avatar-p2.jpg', '肌肉后卫'], ['p3', 'assets/img/avatar-p3.jpg', '墨镜阔少'], ['p4', 'assets/img/avatar-p4.jpg', '战术眼镜仔'], ['p5', 'assets/img/avatar-p5.jpg', '时髦辣妹'], ['p6', 'assets/img/avatar-p6.jpg', '元气球迷妹'], ['p7', 'assets/img/avatar-p7.jpg', '丸子头少女'], ['p8', 'assets/img/avatar-p8.jpg', '老球迷阿伯']];
+    this.avRead = () => { try { const v = JSON.parse(localStorage.getItem('bl_avatar_v1') || 'null'); if (v && ((v.t === 'p' && v.id) || (v.t === 'u' && v.src))) return v; } catch (e) {} return null; };
+    this.avSrc = (v) => !v ? '' : (v.t === 'u' ? v.src : ((this.AVS.find((a) => a[0] === v.id) || [])[1] || ''));
+    // 每位用户的预设头像：按昵称固定挑一张；「我」用自己选的，没选就按昵称挑
+    this.avPick = (name) => { let h = 7; const t = String(name || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return this.AVS[h % this.AVS.length][1]; };
+    this.avAuth = () => { if (this.state && this.state.auth) return this.state.auth; try { return JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); } catch (e) { return null; } };
+    this.avMeImg = () => this.avSrc(this.avRead()) || this.avPick(((this.avAuth() || {}).name) || (this.state && this.state.name) || '同学');
+    this.avApply = () => { try { this.setState({ avTick: Date.now() }); } catch (e) {} };
+    try { if (!this.avSt) { this.avSt = (e) => { if (!e || e.key === 'bl_avatar_v1') this.avApply(); }; window.addEventListener('storage', this.avSt); } } catch (e) {}
+    this.avShow = () => this.setState({ avOpen: true, avDraft: this.avRead(), avErr: '' });
+    this.avClose = () => this.setState({ avOpen: false });
+    this.avFile = (e) => {
+      const t = e && e.target, f = t && t.files && t.files[0];
+      if (!f) return;
+      const bad = () => this.setState({ avErr: '这张图片读不到，换一张试试' });
+      if (!/^image\//.test(f.type || '')) { this.setState({ avErr: '请选择图片文件' }); return; }
+      try {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const n = 320, c = document.createElement('canvas'), sz = Math.min(img.width, img.height);
+              c.width = n; c.height = n;
+              c.getContext('2d').drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, n, n);
+              this.setState({ avDraft: { t: 'u', src: c.toDataURL('image/jpeg', 0.86) }, avErr: '' });
+            } catch (x) { bad(); }
+          };
+          img.onerror = bad;
+          img.src = rd.result;
+        };
+        rd.onerror = bad;
+        rd.readAsDataURL(f);
+      } catch (x) { bad(); }
+      try { t.value = ''; } catch (x) {}
+    };
+    this.avSave = () => {
+      const d = this.state.avDraft;
+      if (!d) return;
+      try { localStorage.setItem('bl_avatar_v1', JSON.stringify(d)); } catch (e) { this.setState({ avErr: '保存失败，换一张小一点的图片试试' }); return; }
+      this.avApply();
+      this.setState({ avOpen: false });
+      if (this.say) this.say('头像已更新');
+    };
+    this.avVals = () => {
+      const s = this.state, d = s.avDraft || null, prev = this.avSrc(d) || this.avMeImg();
+      const au = this.avAuth() || {};
+      return {
+        meAvImg: this.avMeImg(), meAvCl: 'cl-' + (s.club || au.club || 'MUN'),
+        avOpen: !!s.avOpen, avShow: this.avShow, avClose: this.avClose, avFile: this.avFile, avSave: this.avSave,
+        avPresets: this.AVS.map(([id, src, label]) => { const on = !!(d && d.t === 'p' && d.id === id); return { id, src, label, on: on ? 'true' : 'false', cls: on ? 'on' : '', pick: () => this.setState({ avDraft: { t: 'p', id }, avErr: '' }) }; }),
+        avUpCls: d && d.t === 'u' ? 'on' : '', avUpLabel: d && d.t === 'u' ? '已选你的照片 · 换一张' : '上传自己的照片',
+        avHasPrev: !!prev, avNoPrev: !prev, avPrevSrc: prev, avErr: s.avErr || '', hasAvErr: !!s.avErr, avNoDraft: d ? 'false' : 'true'
+      };
+    };
     // [/np-js]
     this.RV = [['.pk-more2 > *', 120]];
     this.rvBoot = () => {
@@ -1348,7 +2196,7 @@ class Component extends DCLogic {
     this.gnLeave = () => { const g = this.gn; if (g && g.hov) g.hov.style.opacity = '0'; };
 
     // BorderGlow: edge proximity + cursor angle drive the CSS glow
-    this.state = { auth: this.readAuth(), toast: '', ...{ sayl: '', sayr: '', nl: 0, nr: 0, jl: 0, jr: 0, hint: true, picks: this.loadPicks(), draft: null, listOpen: (this.props || {}).list === 'open', q: '', shown: 20, now: Date.now() } };
+    this.state = { auth: this.readAuth(), toast: '', ...{ sayl: '', sayr: '', nl: 0, nr: 0, jl: 0, jr: 0, hint: true, picks: this.loadPicks(), draft: null, listOpen: (this.props || {}).list === 'open', q: '', shown: 20, now: Date.now(), qi: 0, tp: this.tpLoad() } };
   }
   componentDidMount() { this.authBoot(); this.gnBoot(); this.rvBoot(); this.tick = setInterval(() => { if ((this.props || {}).phase !== 'locked') this.setState({ now: Date.now() }); }, 1000); }
   componentWillUnmount() { this.authStop(); clearTimeout(this.tt); clearInterval(this.tick); }
@@ -1357,8 +2205,8 @@ class Component extends DCLogic {
   links() {
     const p = this.props || {};
     const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
-    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
-             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
+    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Topic: 'topic.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
+             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Topic: 'topic.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'rules.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
   }
   // 登录状态：演示原型存在本机 localStorage；画板可用 auth 属性固定成已登录 / 未登录
   readAuth() {
@@ -1373,6 +2221,47 @@ class Component extends DCLogic {
   }
   authStop() { try { window.removeEventListener('storage', this.onAuth); window.removeEventListener('pageshow', this.onAuth); } catch (e) {} }
   authChanged(a) { this.setState({ auth: a }); }
+  // 本周话题：主办方出题，球迷留言。演示原型：自己的留言和点赞存在本机
+  tpLoad() {
+    try { const v = JSON.parse(localStorage.getItem('bl_topic_r18') || 'null'); if (v && typeof v === 'object') return { mine: Array.isArray(v.mine) ? v.mine : [], liked: v.liked && typeof v.liked === 'object' ? v.liked : {} }; } catch (e) {}
+    return { mine: [], liked: {} };
+  }
+  tpSave(v) { try { localStorage.setItem('bl_topic_r18', JSON.stringify(v)); } catch (e) {} }
+  tpAgo(m) {
+    if (m < 1) return '刚刚';
+    if (m < 60) return Math.floor(m) + ' 分钟前';
+    if (m < 1440) return Math.floor(m / 60) + ' 小时前';
+    if (m < 2880) return '昨天';
+    return Math.floor(m / 1440) + ' 天前';
+  }
+  tpList(s, CN, LG) {
+    const SEED = [["c1", "北区枪手阿豪", "ARS", 125, 86, "枪手最缺一个稳定进球的中锋。前锋状态起起伏伏，冬窗补一个 20 球级别的，冠军就有戏。"], ["c2", "槟城红魔仔", "MUN", 190, 64, "后腰！中场一被压就乱。买一个能扫荡又能出球的，曼联马上不一样。"], ["c3", "吉隆坡蓝月", "MCI", 260, 51, "不用买大牌，来一个能顶 20 场的轮换后腰就够了。主力一伤，整条中场就散。"], ["c12", "预测机器Jason", "MCI", 1500, 44, "冬窗补强成功的其实不多，补对位置比补大牌重要。"], ["c4", "怡保蓝军", "CHE", 340, 38, "切尔西不缺人，缺的是一个靠得住的门将。每场都在赌门将今天会不会送。"], ["c9", "红魔老陈", "MUN", 880, 31, "同意要补后腰，不过我更想补右后卫，现在右路防守太漏。"], ["c5", "喜鹊迷Leo", "NEW", 420, 27, "纽卡想两线作战，左后卫一定要补，不然伤一个就没人可换。"], ["c14", "胜负师阿龙", "LIV", 2300, 26, "利物浦最缺一个能接班的中卫，老将总有踢不动的一天。"], ["c6", "森林红军", "NFO", 515, 22, "森林已经很满意了，冬窗不乱卖人，就是最好的补强。"], ["c13", "数据控小林", "TOT", 1800, 18, "热刺伤病太多，冬窗应该补中卫，后防线快没人了。"], ["c7", "蜜蜂阿伟", "BRE", 600, 15, "布伦特福德永远是卖人的那个，我只求这次别再卖主力。"], ["c8", "海鸥阿Paul", "BHA", 730, 12, "布莱顿最该补右边锋，速度不够，反击总是慢半拍。"], ["c10", "水晶宫老张", "CRY", 1020, 9, "水晶宫先把主力留住再说，补人是其次。"], ["c11", "新山太妃糖", "EVE", 1260, 7, "埃弗顿缺前锋缺了好几个赛季了，来一个会射门的都好。"]];
+    const t = s.tp || this.tpLoad();
+    const now = s.now || Date.now();
+    const auth = s.auth;
+    const avs = ['av1', 'av2', 'av3', 'av4', 'av5', 'av6', 'av7', 'av8'];
+    const mine = (auth ? t.mine : []).map((m) => ({ id: m.id, name: auth.name || '同学', club: auth.club || '', ago: Math.max(0, (now - m.at) / 60000), likes: 0, text: m.text, mine: true }));
+    const seed = SEED.map(([id, name, club, ago, likes, text]) => ({ id, name, club, ago, likes, text, mine: false }));
+    return mine.concat(seed).map((c, i) => {
+      const liked = !!(auth && t.liked[c.id]);
+      const n = c.likes + (liked ? 1 : 0);
+      return { ...c, liked, likesN: n, clubName: CN[c.club] || '', logo: LG[c.club] || '', hasLogo: !!LG[c.club], ini: String(c.name).charAt(0),
+        avc: c.mine ? 'av5' : avs[(String(c.name).length + i) % 8], avImg: c.mine ? (this.avMeImg ? this.avMeImg() : '') : (this.avPick ? this.avPick(c.name) : ''), avCl: 'cl-' + (c.club || ''), time: this.tpAgo(c.ago), likeCls: liked ? 'on' : '', likeOn: liked ? 'true' : 'false',
+        likeAria: (liked ? '取消赞，' : '赞，') + '现在 ' + n + ' 个赞', upName: c.mine ? 'me' : c.name, upMe: c.mine ? '1' : '' };
+    });
+  }
+  // 两题放在同一张卡：左右滑动或点 1 / 2 切换
+  qGo(i) {
+    const k = Math.max(0, Math.min(1, i));
+    try { const t = document.querySelector('.pk-track'); if (t) t.scrollTo({ left: k * t.clientWidth, behavior: 'smooth' }); } catch (e) {}
+    this.setState({ qi: k });
+  }
+  qScroll(e) {
+    const t = e && (e.currentTarget || e.target);
+    if (!t || !t.clientWidth) return;
+    const k = Math.round(t.scrollLeft / t.clientWidth);
+    if (k !== this.state.qi) this.setState({ qi: k });
+  }
   // demo: this week's saved answers live in localStorage so 首页 / 我的战绩 can show the same progress
   loadPicks() {
     try { const v = JSON.parse(localStorage.getItem('bl_picks_r18') || 'null'); if (v && typeof v === 'object') return v; } catch (e) {}
@@ -1419,6 +2308,7 @@ class Component extends DCLogic {
     const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
     const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
     const P = this.props || {};
+    const tpAll = this.tpList(s, CN, LG);
     const locked = P.phase === 'locked';
     const custom = P.q2 === 'custom';
     if (!this.dl) this.dl = Date.now() + (((4 * 24 + 10) * 60 + 26) * 60 + 3) * 1000;
@@ -1441,20 +2331,25 @@ class Component extends DCLogic {
       const o = (q.opts || []).find((x) => x[0] === v); return o ? o[1] : '';
     };
     const nSaved = QD.filter((q) => saved[q.id] !== undefined && saved[q.id] !== null).length;
-    const setDraft = (id, v) => { if (locked) return; this.setState({ draft: { ...(this.state.draft || {}), [id]: v } }); };
-    const doSave = (q) => {
-      const cur = draft[q.id] !== undefined ? draft[q.id] : saved[q.id];
-      if (cur === undefined || cur === null || locked) return;
-      const before = QD.filter((x) => saved[x.id] !== undefined && saved[x.id] !== null).length;
-      const next = { ...saved, [q.id]: cur };
-      const nd = { ...draft }; delete nd[q.id];
+    const setDraft = (id, v, adv) => { if (locked) return; this.setState({ draft: { ...(this.state.draft || {}), [id]: v } }); if (adv) setTimeout(() => this.qGo(1), 400); };
+    // 答题顺序固定：第 1 题 → 第 2 题 → 提交（两题一起保存）
+    const doSubmit = () => {
+      if (locked) return;
+      const sv0 = this.state.auth ? (this.state.picks || {}) : {};
+      const d0 = this.state.draft || {};
+      const v1 = d0.q1 !== undefined ? d0.q1 : sv0.q1, v2 = d0.q2 !== undefined ? d0.q2 : sv0.q2;
+      if (v1 === undefined || v1 === null) { this.qGo(0); this.say('第 1 题还没答'); return; }
+      if (v2 === undefined || v2 === null) { this.qGo(1); this.say('第 2 题还没答'); return; }
+      const before = QD.filter((x) => sv0[x.id] !== undefined && sv0[x.id] !== null).length;
+      const next = { ...sv0, q1: v1, q2: v2 };
       this.savePicks(next);
-      this.setState({ picks: next, draft: nd });
-      const after = QD.filter((x) => next[x.id] !== undefined && next[x.id] !== null).length;
-      if (after === 2 && before < 2) this.say('已交 2/2，已列入本周名单。');
-      else if (after === 2) this.say('修改已保存，仍为 2/2');
-      else this.say('第 ' + q.no + ' 题已保存。已交 1/2，再答 1 题就能参加周抽奖');
+      this.setState({ picks: next, draft: {} });
+      this.say(before === 2 ? '修改已提交，仍为 2/2' : '已交 2/2，已列入本周名单。');
     };
+    const v2c = draft.q2 !== undefined ? draft.q2 : saved.q2;
+    const anyChanged = QD.some((x) => draft[x.id] !== undefined && !same(draft[x.id], saved[x.id]));
+    const subLabel = locked ? '已锁定' : (nSaved === 2 && !anyChanged ? '已提交' : (nSaved === 2 ? '提交修改' : '提交答案'));
+    const subDis = locked || (nSaved === 2 && !anyChanged) || v2c === undefined || v2c === null;
     const qs = QD.map((q) => {
       const sv = saved[q.id];
       const hasSv = sv !== undefined && sv !== null;
@@ -1488,19 +2383,22 @@ class Component extends DCLogic {
         base.msgCls = '';
         base.saveDis = true; base.saveLabel = '保存答案';
       } else if (changed && hasSv) {
-        base.stText = '改了未保存'; base.stCls = 'warn';
+        base.stText = '改了未提交'; base.stCls = 'warn';
         base.msg = '已保存的是「' + label(q, sv) + '」，按保存才会改成「' + label(q, cur) + '」';
         base.msgCls = 'warn'; base.saveDis = false; base.saveLabel = '保存修改';
       } else if (hasSv) {
-        base.stText = '已保存'; base.stCls = 'ok'; base.ckCls = 'on';
+        base.stText = '已提交'; base.stCls = 'ok'; base.ckCls = 'on';
         base.msg = '已保存：' + label(q, sv) + '。截止前可随时修改，以最后一次保存为准。';
         base.msgCls = ''; base.saveDis = true; base.saveLabel = '已保存';
       } else {
-        base.stText = '未作答'; base.stCls = '';
+        base.stText = cur !== undefined && cur !== null ? '未提交' : '未作答'; base.stCls = '';
         base.msg = cur !== undefined && cur !== null ? '已选：' + label(q, cur) + '，记得按保存' : '选好答案后按保存。';
         base.msgCls = ''; base.saveDis = cur === undefined || cur === null; base.saveLabel = '保存答案';
       }
-      base.save = () => doSave(q);
+      base.isFirst = q.no === 1; base.isLast = q.no === 2;
+      base.nextDis = cur === undefined || cur === null; base.next = () => this.qGo(1);
+      base.saveLabel = subLabel; base.saveDis = subDis;
+      base.save = doSubmit;
       return base;
     });
     // participant list
@@ -1509,7 +2407,7 @@ class Component extends DCLogic {
     const meName = (s.auth && s.auth.name) || '球迷';
     const term = String(s.q || '').trim().toUpperCase();
     const hits = term ? crowd.filter((c) => c.nick.toUpperCase().includes(term)) : crowd;
-    const rows = hits.slice(0, s.shown).map((c) => ({ name: c.nick, cl: c.cl, clubName: CN[c.cl] || '', av: c.nick.charAt(0), avCls: 'n' }));
+    const rows = hits.slice(0, s.shown).map((c) => ({ name: c.nick, cl: c.cl, clubName: CN[c.cl] || '', av: c.nick.charAt(0), avCls: 'n', avImg: this.avPick(c.nick), avCl: 'cl-' + c.cl }));
     const progTitle = locked ? (nSaved === 2 ? '本轮已截止，你已交齐两题' : '本轮已截止') : (nSaved === 2 ? '已交 2/2，已列入本周名单' : (nSaved === 1 ? '已交 1/2，再答 1 题就能参加周抽奖' : '还没交题'));
     const progText = locked ? (nSaved === 2 ? '到「我的战绩」查看抽奖进度。' : '本周没有答齐两题，不能参加本周抽奖。') : (nSaved === 2 ? '截止前还能修改答案，修改不会增加抽奖机会。' : '两题都交了，就能参加本周抽奖（猜错也有机会）。');
     const streak = 5;
@@ -1532,6 +2430,9 @@ class Component extends DCLogic {
       qText: s.q, onQ: (e) => this.setState({ q: (e && e.target ? e.target.value : e) || '', shown: 20 }),
       rows, noHit: !!term && hits.length === 0, hasMore: hits.length > s.shown, moreLeft: Math.max(0, hits.length - s.shown), more: () => this.setState({ shown: s.shown + 20 }),
       qs,
+      qi: s.qi || 0, qPrevDis: !(s.qi > 0), qNextDis: (s.qi || 0) >= 1, qPrev: () => this.qGo((s.qi || 0) - 1), qNext: () => this.qGo((s.qi || 0) + 1),
+      qScroll: (e) => this.qScroll(e), qDots: [1, 2].map((n) => ({ n, on: (s.qi || 0) === n - 1 ? 'true' : 'false', cls: (s.qi || 0) === n - 1 ? 'on' : '', go: () => this.qGo(n - 1) })),
+      tpCount: tpAll.length, tpTop: tpAll.filter((c) => !c.mine).slice().sort((x, y) => y.likesN - x.likesN).slice(0, 2),
       hcA: locked ? '' : cd.d, hcAu: locked ? '已截止' : '天', hcB: locked ? '' : cd.h, hcBu: locked ? '' : '时',
       heroCta: locked || nSaved === 2 ? '查看我的答案' : (nSaved === 1 ? '继续答第 2 题' : '开始答题'),
       heroGo: () => { const id = (!locked && nSaved === 1 && saved.q1 !== undefined && saved.q1 !== null) ? 'pk-q2' : 'pk-q1'; try { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} },
